@@ -83,19 +83,11 @@ if [[ ${#ENROLL_PATHS[@]} -eq 0 ]]; then
   exit 1
 fi
 
-# Enrollment runs each service binary with --print-registration, so the
-# build output dirs must be discoverable (the group Makefile exports the
-# same colon-separated chain as SENTIN8_CAPTAIN_BINARY_PREFIX).
-BINARY_PREFIX=""
-for d in "$GROUP_ROOT"/sentin8-*/; do
-  for prof in debug release; do
-    [[ -d "$d/target/$prof" ]] || continue
-    BINARY_PREFIX="${BINARY_PREFIX:+$BINARY_PREFIX:}${d%/}/target/$prof"
-  done
-done
-
+# Enrollment runs each service binary with --print-registration; the
+# binary path resolves from each fragment's own repo dir (BINPATH-1 -
+# enrollment records it under captain:binary:{service_type}; no env-var
+# search chain exists).
 echo "[reset-db] enrolling ${#ENROLL_PATHS[@]} service fragment(s) ..."
-SENTIN8_CAPTAIN_BINARY_PREFIX="$BINARY_PREFIX" \
-  "$CLI_BIN" vertical enroll "${ENROLL_PATHS[@]}"
+"$CLI_BIN" vertical enroll "${ENROLL_PATHS[@]}"
 
 echo "[reset-db] database reset and every platform fragment enrolled."
