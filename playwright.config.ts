@@ -7,7 +7,7 @@
 //
 // Covers the Sentin8 platform admin surfaces:
 //   tests/cli/  - sentin8-cli subprocess suites (no browser)
-//   tests/ui/   - Dash RFW page suites (browser, future)
+//   tests/ui/   - Dash SDUI page suites (browser, future)
 
 import { defineConfig, devices } from '@playwright/test';
 import { join } from 'node:path';

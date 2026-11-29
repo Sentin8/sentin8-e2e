@@ -84,7 +84,7 @@ graph TD
    of the fleet env.
 8. **Semantics presence is not content presence** - `waitForFlutterSemantics`
    only waits for the FIRST `flt-semantics` node to exist (the shell:
-   sidebar, breadcrumbs, header). RFW page content (the service's admin
+   sidebar, breadcrumbs, header). SDUI page content (the service's admin
    cards/tables) lands asynchronously AFTER that, once
    `GET /v1/admin/ui/{page}` resolves and the canvas paints. Any test
    that asserts page content must therefore call `waitForFlutterContent`

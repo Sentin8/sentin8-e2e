@@ -21,8 +21,8 @@ import { URLs, Personas, RUN_ID } from '../../fixtures/testdata.js';
 import {
   signInToDash, waitForFlutterSemantics, waitForFlutterText,
   clickFlutterButton, typeFlutterField, navigateViaSidebar,
-  createUserViaUI, getFlutterTexts, rfwCreateViaForm, rfwVerifyInList,
-  rfwRowAction,
+  createUserViaUI, getFlutterTexts, sduiCreateViaForm, sduiVerifyInList,
+  sduiRowAction,
 } from '../../fixtures/harness.js';
 import { StrictPage } from '../../fixtures/strictpage.js';
 import { ensureSignedIn, getTestOrgId, getTestEnvId, navigateToDashPage } from './_setup.js';
@@ -190,13 +190,13 @@ test.describe('UI - auth (full functional)', () => {
     const rolesUrl = `${URLs.dash}/#/auth/roles?env=${envId}`;
 
     // Create role via UI form (like a human: click Create Role, fill fields, submit).
-    await rfwCreateViaForm(page, rolesUrl, 'Create Role', [
+    await sduiCreateViaForm(page, rolesUrl, 'Create Role', [
       { label: 'Role Name', value: roleName },
       { label: 'Permissions (comma-separated scopes)', value: 'auth:users:read' },
     ], 'Create Role');
 
     // UI verify: role appears in the list.
-    const inUi = await rfwVerifyInList(page, rolesUrl, roleName, 5_000);
+    const inUi = await sduiVerifyInList(page, rolesUrl, roleName, 5_000);
     expect(inUi).toBe(true);
 
     // CLI verify: role appears in CLI output.
@@ -212,12 +212,12 @@ test.describe('UI - auth (full functional)', () => {
     const groupsUrl = `${URLs.dash}/#/auth/groups?env=${envId}`;
 
     // Create group via UI form.
-    await rfwCreateViaForm(page, groupsUrl, 'Create Group', [
+    await sduiCreateViaForm(page, groupsUrl, 'Create Group', [
       { label: 'Group Name', value: groupName },
     ], 'Create Group');
 
     // UI verify: group appears in the list.
-    const inUi = await rfwVerifyInList(page, groupsUrl, groupName, 5_000);
+    const inUi = await sduiVerifyInList(page, groupsUrl, groupName, 5_000);
     expect(inUi).toBe(true);
 
     // CLI verify: group appears in CLI output.
@@ -233,7 +233,7 @@ test.describe('UI - auth (full functional)', () => {
     const usersUrl = `${URLs.dash}/#/auth/users?env=${envId}`;
 
     // Create user via UI form (like a human: fill First Name, Last Name, Email, Password, select Status).
-    await rfwCreateViaForm(page, usersUrl, 'Create User', [
+    await sduiCreateViaForm(page, usersUrl, 'Create User', [
       { label: 'First Name', value: 'E2E' },
       { label: 'Last Name', value: 'User' },
       { label: 'Email', value: userEmail },
@@ -243,7 +243,7 @@ test.describe('UI - auth (full functional)', () => {
     ]);
 
     // UI verify: user appears in the list.
-    const inUi = await rfwVerifyInList(page, usersUrl, userEmail, 5_000);
+    const inUi = await sduiVerifyInList(page, usersUrl, userEmail, 5_000);
     expect(inUi).toBe(true);
 
     // CLI verify: user appears in CLI output.
@@ -268,19 +268,19 @@ test('auth/api-keys - create via form, verify, revoke via row action', async () 
   // (…#/auth/api-keys/new?env=X), otherwise the hash router treats the
   // whole thing as the `api-keys` list route with a garbage env value.
   const newKeyUrl = `${URLs.dash}/#/auth/api-keys/new?env=${envId}`;
-  await rfwCreateViaForm(page, newKeyUrl, 'Create API Key', [
+  await sduiCreateViaForm(page, newKeyUrl, 'Create API Key', [
     { label: 'Key Name', value: keyName },
     { label: 'Scopes (comma-separated)', value: 'auth:users:read' },
   ], 'Create API Key');
-  expect(await rfwVerifyInList(page, keysUrl, keyName, 5_000)).toBe(true);
+  expect(await sduiVerifyInList(page, keysUrl, keyName, 5_000)).toBe(true);
 
   // CLI verify + capture the key id for the row action.
   const created = await cliCall('auth', 'GET', '/v1/admin/api-keys', undefined, envId);
   assertCliOk(created, 'auth api-key list (CLI verify)');
   expect(created.stdout).toContain(keyName);
 
-  // Revoke via the row action (POST endpoint on the RFW definition).
-  await rfwRowAction(page, keysUrl, keyName, 'Revoke');
+  // Revoke via the row action (POST endpoint on the SDUI definition).
+  await sduiRowAction(page, keysUrl, keyName, 'Revoke');
 
   // Verify revoked: the list keeps a soft-revoked row (status changes to
   // 'revoked' - the row is retained for audit), so "gone" means the CLI
@@ -299,16 +299,16 @@ test('auth/connections - create via form, verify, delete via row action', async 
   const connName = `e2e-conn-${RUN_ID}`;
   const connsUrl = `${URLs.dash}/#/auth/connections?env=${envId}`;
 
-  await rfwCreateViaForm(page, `${URLs.dash}/#/auth/connections/new?env=${envId}`, 'Add Connection', [
+  await sduiCreateViaForm(page, `${URLs.dash}/#/auth/connections/new?env=${envId}`, 'Add Connection', [
     { label: 'Connection Name', value: connName },
   ], 'Add Connection', [
     { label: 'Strategy', option: 'OIDC' },
   ]);
 
-  expect(await rfwVerifyInList(page, connsUrl, connName, 5_000)).toBe(true);
+  expect(await sduiVerifyInList(page, connsUrl, connName, 5_000)).toBe(true);
 
   // Delete via row action.
-  await rfwRowAction(page, connsUrl, connName, 'Delete');
+  await sduiRowAction(page, connsUrl, connName, 'Delete');
   strict.assertNoFailures();
 });
 
@@ -319,19 +319,19 @@ test('auth/applications - register via form, verify, delete', async () => {
   const appName = `e2e-ui-app-${RUN_ID}`;
   const appsUrl = `${URLs.dash}/#/auth/applications?env=${envId}`;
 
-  await rfwCreateViaForm(page, `${URLs.dash}/#/auth/applications/new?env=${envId}`, 'Register Application', [
+  await sduiCreateViaForm(page, `${URLs.dash}/#/auth/applications/new?env=${envId}`, 'Register Application', [
     { label: 'Application Name', value: appName },
     { label: 'Client ID', value: appName },
     { label: 'Redirect URIs (comma-separated)', value: 'https://app.example.com/callback' },
     { label: 'Scopes (comma-separated)', value: 'openid,profile' },
   ], 'Register Application');
 
-  expect(await rfwVerifyInList(page, appsUrl, appName, 5_000)).toBe(true);
+  expect(await sduiVerifyInList(page, appsUrl, appName, 5_000)).toBe(true);
 
   const r = await cliCall('auth', 'GET', '/v1/admin/oauth-clients', undefined, envId);
   assertCliOk(r, 'auth oauth-clients list (CLI verify)');
 
-  await rfwRowAction(page, appsUrl, appName, 'Delete');
+  await sduiRowAction(page, appsUrl, appName, 'Delete');
   strict.assertNoFailures();
 });
 
@@ -340,7 +340,7 @@ test('auth/users/invite - fill invite form, submit, verify', async () => {
   const inviteEmail = `e2e-invite-${RUN_ID}@a.co`;
   const inviteUrl = `${URLs.dash}/#/auth/users/invite?env=${envId}`;
 
-  await rfwCreateViaForm(page, inviteUrl, 'Send Invitation', [
+  await sduiCreateViaForm(page, inviteUrl, 'Send Invitation', [
     { label: 'Email', value: inviteEmail },
   ], 'Send Invitation', [
     { label: 'Role', option: 'Sentin8or (standard access)' },

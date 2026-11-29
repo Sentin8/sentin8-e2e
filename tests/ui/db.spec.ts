@@ -13,7 +13,7 @@
 
 import { test, expect, type BrowserContext, type Page } from '@playwright/test';
 import { URLs } from '../../fixtures/testdata.js';
-import { waitForFlutterSemantics, waitForFlutterText, getFlutterTexts, waitForFlutterContent, rfwCreateViaForm, rfwVerifyInList } from '../../fixtures/harness.js';
+import { waitForFlutterSemantics, waitForFlutterText, getFlutterTexts, waitForFlutterContent, sduiCreateViaForm, sduiVerifyInList } from '../../fixtures/harness.js';
 import { StrictPage } from '../../fixtures/strictpage.js';
 import { ensureSignedIn, getTestOrgId, getTestEnvId, navigateToDashPage } from './_setup.js';
 import { cliCall, assertCliOk } from '../../fixtures/cli.js';
@@ -95,13 +95,13 @@ test.describe('UI - db (full functional)', () => {
     const tablesUrl = `${URLs.dash}/#/sentin8-db/tables?env=${envId}`;
 
     // Create table via UI form (like a human: click Create Table, fill fields, submit).
-    await rfwCreateViaForm(page, tablesUrl, 'Create Table', [
+    await sduiCreateViaForm(page, tablesUrl, 'Create Table', [
       { label: 'Table Name', value: tableName },
       { label: 'Display Name', value: displayName },
     ], 'Create Table');
 
     // UI verify: table appears in the list.
-    const inUi = await rfwVerifyInList(page, tablesUrl, tableName, 5_000);
+    const inUi = await sduiVerifyInList(page, tablesUrl, tableName, 5_000);
     expect(inUi).toBe(true);
 
     // CLI verify: table appears in CLI output.

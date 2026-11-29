@@ -9,7 +9,7 @@
 
 import { test, expect, type BrowserContext, type Page } from '@playwright/test';
 import { URLs, RUN_ID } from '../../fixtures/testdata.js';
-import { waitForFlutterSemantics, getFlutterTexts, waitForFlutterContent, rfwCreateViaForm, rfwVerifyInList, clickFlutterButton } from '../../fixtures/harness.js';
+import { waitForFlutterSemantics, getFlutterTexts, waitForFlutterContent, sduiCreateViaForm, sduiVerifyInList, clickFlutterButton } from '../../fixtures/harness.js';
 import { ensureSignedIn, getTestOrgId, getTestEnvId, navigateToDashPage } from './_setup.js';
 import { StrictPage } from '../../fixtures/strictpage.js';
 import { cliDo, cliCall, assertCliOk } from '../../fixtures/cli.js';
@@ -74,7 +74,7 @@ test.describe('UI - post (full functional)', () => {
     const gatewaysUrl = `${URLs.dash}/#/sentin8-post/gateways?env=${envId}`;
 
     // Create gateway via UI form (like a human: select Scope, Channel, type Provider, submit).
-    await rfwCreateViaForm(page, gatewaysUrl, 'Create Gateway', [
+    await sduiCreateViaForm(page, gatewaysUrl, 'Create Gateway', [
       { label: 'Provider', value: provider },
     ], 'Create Gateway', [
       { label: 'Scope', option: 'Environment' },
@@ -82,7 +82,7 @@ test.describe('UI - post (full functional)', () => {
     ]);
 
     // UI verify: gateway appears in the list.
-    const inUi = await rfwVerifyInList(page, gatewaysUrl, provider, 5_000);
+    const inUi = await sduiVerifyInList(page, gatewaysUrl, provider, 5_000);
     expect(inUi).toBe(true);
 
     // CLI verify: gateway appears in CLI output.

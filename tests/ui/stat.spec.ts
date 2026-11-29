@@ -8,7 +8,7 @@
 
 import { test, expect, type BrowserContext, type Page } from '@playwright/test';
 import { URLs, RUN_ID } from '../../fixtures/testdata.js';
-import { waitForFlutterSemantics, getFlutterTexts, waitForFlutterContent, waitForFlutterText, rfwCreateViaForm, rfwVerifyInList, clickFlutterButton } from '../../fixtures/harness.js';
+import { waitForFlutterSemantics, getFlutterTexts, waitForFlutterContent, waitForFlutterText, sduiCreateViaForm, sduiVerifyInList, clickFlutterButton } from '../../fixtures/harness.js';
 import { ensureSignedIn, getTestOrgId, getTestEnvId, navigateToDashPage } from './_setup.js';
 import { StrictPage } from '../../fixtures/strictpage.js';
 import { cliCall, assertCliOk } from '../../fixtures/cli.js';
@@ -94,13 +94,13 @@ test.describe('UI - stat (full functional)', () => {
     const propsUrl = `${URLs.dash}/#/sentin8-stat/properties?env=${envId}`;
 
     // Create property via UI form (like a human: click Create Property, fill fields, submit).
-    await rfwCreateViaForm(page, propsUrl, 'Create Property', [
+    await sduiCreateViaForm(page, propsUrl, 'Create Property', [
       { label: 'Property Name', value: propName },
       { label: 'Slug', value: slug },
     ], 'Create Property');
 
     // UI verify: property appears in the list.
-    const inUi = await rfwVerifyInList(page, propsUrl, propName, 5_000);
+    const inUi = await sduiVerifyInList(page, propsUrl, propName, 5_000);
     expect(inUi).toBe(true);
 
     // CLI verify: property appears in CLI output.

@@ -68,7 +68,7 @@ export function getTestEnvId(): string {
   return _envId;
 }
 
-/** Navigate to a Dash RFW page via the sidebar (like a human user).
+/** Navigate to a Dash SDUI page via the sidebar (like a human user).
  *  Uses navigateViaSidebar to click through the sidebar menu instead of
  *  navigating directly via URL. Falls back to direct URL if sidebar
  *  navigation fails (e.g. on first load when sidebar isn't ready).
@@ -153,7 +153,7 @@ export async function navigateToDashPage(
     // Sys native pages (home/settings/audit/branding) live at TOP-LEVEL
     // hash paths (#/audit, not #/sys/audit - the dash main.dart treats
     // single-segment routes as native pages; #/sys/audit falls into the
-    // RFW catch-all where sys has no admin UI and 404s).
+    // SDUI catch-all where sys has no admin UI and 404s).
     const params = new URLSearchParams();
     if (envId) params.set('env', envId);
     const query = params.toString();

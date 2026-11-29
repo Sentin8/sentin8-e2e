@@ -9,7 +9,7 @@
 
 import { test, expect, type BrowserContext, type Page } from '@playwright/test';
 import { URLs } from '../../fixtures/testdata.js';
-import { waitForFlutterSemantics, getFlutterTexts, waitForFlutterContent, rfwCreateViaForm } from '../../fixtures/harness.js';
+import { waitForFlutterSemantics, getFlutterTexts, waitForFlutterContent, sduiCreateViaForm } from '../../fixtures/harness.js';
 import { ensureSignedIn, getTestOrgId, getTestEnvId, navigateToDashPage } from './_setup.js';
 import { StrictPage } from '../../fixtures/strictpage.js';
 import { cliCall, assertCliOk } from '../../fixtures/cli.js';
@@ -77,7 +77,7 @@ test.describe('UI - flow (full functional)', () => {
     const logicJson = JSON.stringify({ logic_id: logicId, version: 1, steps: [{ name: 'step1', kind: 'noop' }] });
 
     // Create workflow via UI form (like a human: click Create Workflow, fill fields, submit).
-    await rfwCreateViaForm(page, workflowsUrl, 'Create Workflow', [
+    await sduiCreateViaForm(page, workflowsUrl, 'Create Workflow', [
       { label: 'Domain', value: 'e2e' },
       { label: 'Logic Definition (JSON)', value: logicJson },
       { label: 'Input (JSON)', value: '{}' },

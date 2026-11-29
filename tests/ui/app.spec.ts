@@ -16,7 +16,7 @@ import { ensureSignedIn, getTestOrgId, getTestEnvId, navigateToDashPage } from '
 import { StrictPage } from '../../fixtures/strictpage.js';
 import { cliCall, assertCliOk } from '../../fixtures/cli.js';
 import { RUN_ID } from '../../fixtures/testdata.js';
-import { rfwCreateViaForm, rfwVerifyInList, waitForFlutterText } from '../../fixtures/harness.js';
+import { sduiCreateViaForm, sduiVerifyInList, waitForFlutterText } from '../../fixtures/harness.js';
 
 
 test.describe.configure({ mode: 'serial' });
@@ -77,7 +77,7 @@ test.describe('UI - app (full functional)', () => {
 
     // Create store listing via UI form (like a human: click Create Listing, fill fields, submit).
     // Visibility has a default value ("public") so we don't need to select it.
-    await rfwCreateViaForm(page, storeUrl, 'Create Listing', [
+    await sduiCreateViaForm(page, storeUrl, 'Create Listing', [
       { label: 'App Name', value: appName },
       { label: 'App Slug', value: appSlug },
       { label: 'Description', value: 'E2E test app' },
@@ -86,7 +86,7 @@ test.describe('UI - app (full functional)', () => {
 
     // UI verify: listing appears in the store list.
     // Re-navigate to the list page to see the newly created listing.
-    const inUi = await rfwVerifyInList(page, storeUrl, appName, 5_000);
+    const inUi = await sduiVerifyInList(page, storeUrl, appName, 5_000);
     expect(inUi).toBe(true);
 
     // CLI verify: listing appears in CLI output.

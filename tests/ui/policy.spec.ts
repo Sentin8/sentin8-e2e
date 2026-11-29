@@ -27,7 +27,7 @@ import { URLs } from '../../fixtures/testdata.js';
 import { cliCall, assertCliOk, jsonObj } from '../../fixtures/cli.js';
 import { ensureSignedIn, getTestEnvId, navigateToDashPage } from './_setup.js';
 import {
-  rfwCreateViaForm, rfwVerifyInList, rfwRowAction, waitForFlutterContent,
+  sduiCreateViaForm, sduiVerifyInList, sduiRowAction, waitForFlutterContent,
 } from '../../fixtures/harness.js';
 import type { BrowserContext, Page } from '@playwright/test';
 
@@ -120,7 +120,7 @@ test.describe('UI - policy (Phase 28 tenant-authored Shield)', () => {
     expect(decision.decision).toBe('allow');
   });
 
-  test('enforce → shadow rollback flips mode via RFW alias', async () => {
+  test('enforce → shadow rollback flips mode via SDUI alias', async () => {
     // Promote to enforced.
     const en = await assertCliOk(
       cliCall('post', 'POST', '/v1/admin/policy-sets/enforce', { policy_set_name: SET }, envId),
@@ -271,10 +271,10 @@ test.describe('UI - policy (Phase 28 tenant-authored Shield)', () => {
     );
   });
 
-  test('Dash renders the policy-sets RFW page for post', async () => {
+  test('Dash renders the policy-sets SDUI page for post', async () => {
     await page.goto(`${URLs.dash}/#/post/policy-sets?env=${envId}`);
     await page.waitForLoadState('domcontentloaded');
-    // The RFW page fetches the definition + data through the BFF proxy; the
+    // The SDUI page fetches the definition + data through the BFF proxy; the
     // seeded scope-mirror row must appear in the rendered table.
     await expect
       .poll(
@@ -284,7 +284,7 @@ test.describe('UI - policy (Phase 28 tenant-authored Shield)', () => {
       .toContain('Policy');
   });
 
-  // ── Policy Studio lifecycle via the RFW forms (design §3.7, E2E-UI-Full-21)
+  // ── Policy Studio lifecycle via the SDUI forms (design §3.7, E2E-UI-Full-21)
   // UI writes → CLI reads (bidirectional pattern): create through the Dash
   // form, verify via the BFF proxy API, delete through the row action.
   test('UI form: create tenant set → CLI verify → edit page renders → row-action delete', async () => {
@@ -292,8 +292,8 @@ test.describe('UI - policy (Phase 28 tenant-authored Shield)', () => {
     const policies =
       `permit(principal, action == Action::"sentin8:post:read", resource) when { principal.scopes.contains("sentin8:post:read") };`;
 
-    // 1. UI: create via the RFW form (policy-sets → New Policy Set).
-    await rfwCreateViaForm(
+    // 1. UI: create via the SDUI form (policy-sets → New Policy Set).
+    await sduiCreateViaForm(
       page,
       `${URLs.dash}/#/post/policy-sets?env=${envId}`,
       'New Policy Set',
@@ -321,7 +321,7 @@ test.describe('UI - policy (Phase 28 tenant-authored Shield)', () => {
       .toContain('Simulation Playground');
 
     // 4. UI: delete via the row action (path-param alias).
-    await rfwRowAction(
+    await sduiRowAction(
       page,
       `${URLs.dash}/#/post/policy-sets?env=${envId}`,
       UI_SET,
@@ -338,6 +338,6 @@ test.describe('UI - policy (Phase 28 tenant-authored Shield)', () => {
     await navigateToDashPage(page, 'post', 'policy-decisions', undefined, envId);
     await waitForFlutterContent(page);
     // The page must render its title (rows may be empty in a quiet env).
-    await rfwVerifyInList(page, `${URLs.dash}/#/post/policy-decisions?env=${envId}`, 'Policy Decisions');
+    await sduiVerifyInList(page, `${URLs.dash}/#/post/policy-decisions?env=${envId}`, 'Policy Decisions');
   });
 });

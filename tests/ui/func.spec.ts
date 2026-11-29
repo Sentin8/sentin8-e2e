@@ -9,7 +9,7 @@
 
 import { test, expect, type BrowserContext, type Page } from '@playwright/test';
 import { URLs } from '../../fixtures/testdata.js';
-import { waitForFlutterSemantics, getFlutterTexts, waitForFlutterContent, rfwCreateViaForm } from '../../fixtures/harness.js';
+import { waitForFlutterSemantics, getFlutterTexts, waitForFlutterContent, sduiCreateViaForm } from '../../fixtures/harness.js';
 import { ensureSignedIn, getTestOrgId, getTestEnvId, navigateToDashPage } from './_setup.js';
 import { StrictPage } from '../../fixtures/strictpage.js';
 import { cliCall, assertCliOk } from '../../fixtures/cli.js';
@@ -71,7 +71,7 @@ test.describe('UI - func (full functional)', () => {
     ).toString('base64');
 
     // Upload module via UI form (like a human: click Upload Module, fill fields, select Language, submit).
-    await rfwCreateViaForm(page, versionsUrl, 'Upload Module', [
+    await sduiCreateViaForm(page, versionsUrl, 'Upload Module', [
       { label: 'Domain', value: 'e2e' },
       { label: 'Product ID', value: moduleId },
       { label: 'Version Label', value: '0.1.0' },

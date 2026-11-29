@@ -11,7 +11,7 @@
 
 import { test, expect, type BrowserContext, type Page } from '@playwright/test';
 import { URLs, RUN_ID } from '../../fixtures/testdata.js';
-import { waitForFlutterSemantics, getFlutterTexts, waitForFlutterContent, rfwCreateViaForm, rfwVerifyInList } from '../../fixtures/harness.js';
+import { waitForFlutterSemantics, getFlutterTexts, waitForFlutterContent, sduiCreateViaForm, sduiVerifyInList } from '../../fixtures/harness.js';
 import { ensureSignedIn, getTestOrgId, getTestEnvId, navigateToDashPage } from './_setup.js';
 import { StrictPage } from '../../fixtures/strictpage.js';
 import { cliCall, assertCliOk } from '../../fixtures/cli.js';
@@ -43,13 +43,13 @@ test.describe('UI - secrets (admin lifecycle)', () => {
 
   test('secrets - create via UI form, verify in list + CLI', async () => {
     // Create via the admin UI form (like a human).
-    await rfwCreateViaForm(page, `${URLs.dash}/#/sentin8-secrets/secrets/new?env=${envId}`, 'Add Secret', [
+    await sduiCreateViaForm(page, `${URLs.dash}/#/sentin8-secrets/secrets/new?env=${envId}`, 'Add Secret', [
       { label: 'Secret Name', value: SECRET_NAME() },
       { label: 'Secret Value', value: SECRET_VALUE() },
     ], 'Store Secret', []);
 
     // UI verify: the secret appears in the list (name only - never value).
-    const inUi = await rfwVerifyInList(page, `${URLs.dash}/#/sentin8-secrets/secrets?env=${envId}`, SECRET_NAME(), 5_000);
+    const inUi = await sduiVerifyInList(page, `${URLs.dash}/#/sentin8-secrets/secrets?env=${envId}`, SECRET_NAME(), 5_000);
     expect(inUi).toBeTruthy();
 
     // CLI verify: metadata list contains it (value never in the response).

@@ -130,7 +130,7 @@ test.describe('UI - AI (Phase 31 platform capability layer)', () => {
     }
   });
 
-  test('admin UI serves RFW definitions for prompts page', async () => {
+  test('admin UI serves SDUI definitions for prompts page', async () => {
     const res = await assertCliOk(
       cliCall('ai', 'GET', '/v1/admin/ui/prompts', undefined, envId),
     );

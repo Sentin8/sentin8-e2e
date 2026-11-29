@@ -12,7 +12,7 @@
 
 import { test, expect, type BrowserContext, type Page } from '@playwright/test';
 import { URLs, RUN_ID } from '../../fixtures/testdata.js';
-import { waitForFlutterSemantics, getFlutterTexts, waitForFlutterContent, uploadFilesToStorageViaUI, rfwCreateViaForm, rfwVerifyInList } from '../../fixtures/harness.js';
+import { waitForFlutterSemantics, getFlutterTexts, waitForFlutterContent, uploadFilesToStorageViaUI, sduiCreateViaForm, sduiVerifyInList } from '../../fixtures/harness.js';
 import { StrictPage } from '../../fixtures/strictpage.js';
 import { ensureSignedIn, getTestOrgId, getTestEnvId, navigateToDashPage } from './_setup.js';
 import { cliCall, assertCliOk } from '../../fixtures/cli.js';
@@ -98,12 +98,12 @@ test.describe('UI - storage (full functional)', () => {
     const bucketsUrl = `${URLs.dash}/#/storage/buckets?env=${envId}`;
 
     // Create bucket via UI form (like a human: click Create Bucket, fill name, submit).
-    await rfwCreateViaForm(page, bucketsUrl, 'Create Bucket', [
+    await sduiCreateViaForm(page, bucketsUrl, 'Create Bucket', [
       { label: 'Bucket Name', value: bucketName },
     ], 'Create Bucket');
 
     // UI verify: bucket appears in the list.
-    const inUi = await rfwVerifyInList(page, bucketsUrl, bucketName, 5_000);
+    const inUi = await sduiVerifyInList(page, bucketsUrl, bucketName, 5_000);
     expect(inUi).toBe(true);
 
     // CLI verify: bucket appears in CLI output.

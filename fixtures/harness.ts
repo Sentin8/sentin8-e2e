@@ -1025,7 +1025,7 @@ export async function callBridge(page: Page, fn: string, ...args: string[]): Pro
 export async function getFlutterTexts(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     const els = document.querySelectorAll('flt-semantics');
-    // CanvasKit renders RFW pages as accessible NAMES (aria-label) -
+    // CanvasKit renders SDUI pages as accessible NAMES (aria-label) -
     // e.g. the app store's listing cards are labeled groups with NO DOM
     // text content - so the harvest must include the label, mirroring
     // waitForFlutterText's two-pass strategy below.
@@ -1045,7 +1045,7 @@ export async function waitForFlutterContent(page: Page, timeout = 15_000): Promi
   while (Date.now() < deadline) {
     const texts = await getFlutterTexts(page);
     if (texts.length > 0) {
-      // Check for RFW error states - the page may have rendered text
+      // Check for SDUI error states - the page may have rendered text
       // but it's just "Failed to load admin UI" or "No content".
       // Wait a bit more in case the real content is still loading.
       const allText = texts.join(' ');
@@ -1054,7 +1054,7 @@ export async function waitForFlutterContent(page: Page, timeout = 15_000): Promi
       }
       // Transient identity-propagation 403 (policy design §3.1d-1): a
       // freshly created env can 403 its first admin-UI loads for ~1-2s
-      // until the invalidation event propagates. The RFW page's own
+      // until the invalidation event propagates. The SDUI page's own
       // Retry button is the user-level recovery - click it once (a real
       // user would); keep waiting for the content to settle.
       if (!clickedRetry && allText.includes('forbidden by policy')) {
@@ -3009,7 +3009,7 @@ export async function addUserToGroupViaUI(
   // Wait for the target group name to appear on the page.
   await waitForFlutterText(page, groupName, 2_000);
   await page.waitForTimeout(500);
-  // The RFW data table renders groups as rows with "Name: {name}" text
+  // The SDUI data table renders groups as rows with "Name: {name}" text
   // and "Edit" buttons. Find the "Edit" button nearest to the group name.
   const editCoords = await page.evaluate((needle: string) => {
     const n = needle.toLowerCase();
@@ -3050,7 +3050,7 @@ export async function addUserToGroupViaUI(
   } else {
     throw new Error(`addUserToGroupViaUI: could not find "Edit" button for "${groupName}"`);
   }
-  // The RFW group edit page has an "Assign Users" multiselect field.
+  // The SDUI group edit page has an "Assign Users" multiselect field.
   // Click the field to expand it, then click the user's email checkbox,
   // then click "Save Group".
   await waitForFlutterText(page, 'Assign Users', 2_000);
@@ -3286,7 +3286,7 @@ export async function installAppViaUI(
   } catch { /* fall through */ }
 
   // Check for error messages on the page after clicking Install.
-  // The RFW form shows errors inline - don't silently move on if the
+  // The SDUI form shows errors inline - don't silently move on if the
   // install failed. Only check short text elements to avoid false
   // positives from large container elements that concatenate all page text.
   await page.waitForTimeout(500);
@@ -3319,7 +3319,7 @@ export async function installAppViaUI(
   return '';
 }
 
-// ── RFW form helpers (E2E-UI-Full) ───────────────────────────────────
+// ── SDUI form helpers (E2E-UI-Full) ───────────────────────────────────
 
 /** Extract the env_id from a Dash hash URL query string (e.g. `?env=xxx`). */
 function envIdFromUrl(url: string): string | undefined {
@@ -3356,7 +3356,7 @@ async function navigateToDashHashUrl(page: Page, url: string): Promise<void> {
 }
 
 /**
- * Navigate to an RFW list page, click the "Create X" action button,
+ * Navigate to an SDUI list page, click the "Create X" action button,
  * fill form fields, submit, and wait for redirect back to the list.
  *
  * @param page           Playwright page
@@ -3366,7 +3366,7 @@ async function navigateToDashHashUrl(page: Page, url: string): Promise<void> {
  * @param submitLabel    Text on the submit button (e.g. "Create Role")
  * @param selectFields   Optional array of {label, option} for dropdown selects
  */
-export async function rfwCreateViaForm(
+export async function sduiCreateViaForm(
   page: Page,
   listUrl: string,
   createLabel: string,
@@ -3374,7 +3374,7 @@ export async function rfwCreateViaForm(
   submitLabel: string,
   selectFields?: { label: string; option: string }[],
 ): Promise<void> {
-  logStep(`[step] rfwCreateViaForm: ${createLabel} at ${listUrl}`);
+  logStep(`[step] sduiCreateViaForm: ${createLabel} at ${listUrl}`);
   // Capture HTTP responses during form submission for fail-fast diagnostics.
   const allResponses: string[] = [];
   const httpErrors: string[] = [];
@@ -3392,7 +3392,7 @@ export async function rfwCreateViaForm(
   try {
     // Navigate to the list page via the sidebar (like a human).
     await navigateToDashHashUrl(page, listUrl);
-    // Click the "Create X" action button - retry in case the RFW page
+    // Click the "Create X" action button - retry in case the SDUI page
     // hasn't fully loaded the action button yet, AND re-verify the form
     // actually opened (the Flutter web a11y tree can be stale - a click on
     // a stale element's boundingBox is swallowed without navigating, leaving
@@ -3473,31 +3473,31 @@ export async function rfwCreateViaForm(
     if (httpErrors.length > 0 && !is502Only && !anySuccess) {
       const texts = await getFlutterTexts(page);
       throw new Error(
-        `rfwCreateViaForm: HTTP errors during form submission:\n  ${httpErrors.join('\n  ')}\n` +
+        `sduiCreateViaForm: HTTP errors during form submission:\n  ${httpErrors.join('\n  ')}\n` +
         `All API responses: ${allResponses.join(', ')}\n` +
         `Visible texts: ${texts.slice(0, 20).join(' | ')}`
       );
     }
     if (httpErrors.length > 0 && anySuccess) {
       // A 2xx/3xx response exists - the submission ultimately succeeded.
-      logStep(`[step] rfwCreateViaForm: ${httpErrors.length} transient HTTP error(s) superseded by a successful response`);
+      logStep(`[step] sduiCreateViaForm: ${httpErrors.length} transient HTTP error(s) superseded by a successful response`);
     }
 
     // FAIL FAST: if no API calls were made at all, the form didn't submit.
     if (allResponses.length === 0) {
       const texts = await getFlutterTexts(page);
       throw new Error(
-        `rfwCreateViaForm: no API calls detected - form submission likely failed.\n` +
+        `sduiCreateViaForm: no API calls detected - form submission likely failed.\n` +
         `Submit label used: "${submitLabel}"\n` +
         `Visible texts: ${texts.slice(0, 20).join(' | ')}`
       );
     }
 
     // Log all API responses for debugging (even on success).
-    logStep(`[step] rfwCreateViaForm: API responses: ${allResponses.join(', ') || '(none)'}`);
+    logStep(`[step] sduiCreateViaForm: API responses: ${allResponses.join(', ') || '(none)'}`);
 
     // FAIL FAST: check for error messages in the Flutter UI after form submit.
-    // The RFW renderer shows errors as text with icons like error_outline.
+    // The SDUI renderer shows errors as text with icons like error_outline.
     const texts = await getFlutterTexts(page);
     const errorTexts = texts.filter(t =>
       t.toLowerCase().includes('error') ||
@@ -3509,7 +3509,7 @@ export async function rfwCreateViaForm(
     );
     if (errorTexts.length > 0) {
       throw new Error(
-        `rfwCreateViaForm: form submission failed with error(s):\n  ${errorTexts.join('\n  ')}\n` +
+        `sduiCreateViaForm: form submission failed with error(s):\n  ${errorTexts.join('\n  ')}\n` +
         `All visible texts: ${texts.slice(0, 20).join(' | ')}`
       );
     }
@@ -3519,17 +3519,17 @@ export async function rfwCreateViaForm(
 }
 
 /**
- * Navigate to an RFW list page and verify that the given text appears
+ * Navigate to an SDUI list page and verify that the given text appears
  * in the rendered content.
  * FAIL FAST: if the item is not found, logs all visible texts and throws.
  */
-export async function rfwVerifyInList(
+export async function sduiVerifyInList(
   page: Page,
   listUrl: string,
   textToFind: string,
   timeout = 5_000,
 ): Promise<boolean> {
-  logStep(`[step] rfwVerifyInList: looking for "${textToFind}" at ${listUrl}`);
+  logStep(`[step] sduiVerifyInList: looking for "${textToFind}" at ${listUrl}`);
   await navigateToDashHashUrl(page, listUrl);
   try {
     await waitForFlutterText(page, textToFind, timeout);
@@ -3538,27 +3538,27 @@ export async function rfwVerifyInList(
     // FAIL FAST: log what IS on the page so the error is actionable.
     const texts = await getFlutterTexts(page);
     throw new Error(
-      `rfwVerifyInList: "${textToFind}" not found at ${listUrl}.\n` +
+      `sduiVerifyInList: "${textToFind}" not found at ${listUrl}.\n` +
       `Visible texts (${texts.length}): ${texts.slice(0, 30).join(' | ')}`
     );
   }
 }
 
 /**
- * Navigate to an RFW list page, find a row containing the identifier text,
+ * Navigate to an SDUI list page, find a row containing the identifier text,
  * and click the row action button on that row.
  */
-export async function rfwRowAction(
+export async function sduiRowAction(
   page: Page,
   listUrl: string,
   rowIdentifier: string,
   actionLabel: string,
 ): Promise<void> {
-  logStep(`[step] rfwRowAction: ${actionLabel} on row containing "${rowIdentifier}" at ${listUrl}`);
+  logStep(`[step] sduiRowAction: ${actionLabel} on row containing "${rowIdentifier}" at ${listUrl}`);
   await navigateToDashHashUrl(page, listUrl);
   await waitForFlutterText(page, rowIdentifier, 5_000);
   // Click the action button INSIDE the row card that contains the identifier.
-  // The RFW DataTable renders each row as a Card whose subtree holds the row
+  // The SDUI DataTable renders each row as a Card whose subtree holds the row
   // text AND its action buttons; a page-wide `clickFlutterButton(actionLabel)`
   // clicks the FIRST matching button in the a11y tree - which can belong to a
   // different row (incident 2026-09-09: page-wide "Delete" hit the
@@ -3613,7 +3613,7 @@ export async function rfwRowAction(
   }
   if (!clicked) {
     throw new Error(
-      `rfwRowAction: no visible row card contains "${rowIdentifier}" with an ` +
+      `sduiRowAction: no visible row card contains "${rowIdentifier}" with an ` +
       `${actionLabel} button after 10s - refusing a page-wide click that can ` +
       `target a different row.`,
     );
@@ -3638,7 +3638,7 @@ export async function rfwRowAction(
     clicked = await locate({ needle: rowIdentifier, action: actionLabel });
     if (!clicked) {
       throw new Error(
-        `rfwRowAction: row "${rowIdentifier}" action "${actionLabel}" button ` +
+        `sduiRowAction: row "${rowIdentifier}" action "${actionLabel}" button ` +
         `disappeared after a swallowed click.`,
       );
     }

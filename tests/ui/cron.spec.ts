@@ -9,7 +9,7 @@
 
 import { test, expect, type BrowserContext, type Page } from '@playwright/test';
 import { URLs, RUN_ID } from '../../fixtures/testdata.js';
-import { waitForFlutterSemantics, getFlutterTexts, waitForFlutterContent, rfwCreateViaForm, rfwVerifyInList, clickFlutterButton } from '../../fixtures/harness.js';
+import { waitForFlutterSemantics, getFlutterTexts, waitForFlutterContent, sduiCreateViaForm, sduiVerifyInList, clickFlutterButton } from '../../fixtures/harness.js';
 import { ensureSignedIn, getTestOrgId, getTestEnvId, navigateToDashPage } from './_setup.js';
 import { StrictPage } from '../../fixtures/strictpage.js';
 import { cliDo, cliCall, assertCliOk } from '../../fixtures/cli.js';
@@ -77,7 +77,7 @@ test.describe('UI - cron (full functional)', () => {
     // fields, submit). The target_config carries the proxy-back contract the
     // create-time validation enforces (cron DESIGN §3,): a
     // non-empty `baseUrl` - the executor dials `{baseUrl}{internalPath}/schedules/run`.
-    await rfwCreateViaForm(page, schedulesUrl, 'Create Schedule', [
+    await sduiCreateViaForm(page, schedulesUrl, 'Create Schedule', [
       { label: 'Domain', value: domain },
       { label: 'Cron Expression', value: '*/5 * * * *' },
       {
@@ -89,7 +89,7 @@ test.describe('UI - cron (full functional)', () => {
     ]);
 
     // UI verify: schedule appears in the list.
-    const inUi = await rfwVerifyInList(page, schedulesUrl, domain, 5_000);
+    const inUi = await sduiVerifyInList(page, schedulesUrl, domain, 5_000);
     expect(inUi).toBe(true);
 
     // CLI verify: schedule appears in CLI output.
