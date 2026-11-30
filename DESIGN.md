@@ -104,7 +104,12 @@ graph TD
    (x >= 260px), which is where every SDUI and native page paints;
    `navigateToDashPage` calls it on both the sidebar path and the direct-URL
    fallback, so a caller's `getFlutterTexts()` assertion runs against a page
-   that has actually rendered.
+   that has actually rendered. An error card ("Failed to load", `ApiException`)
+   ALSO paints right of the sidebar, so raw presence is not enough:
+   `waitForMainContent` treats an error card like `waitForFlutterContent` does -
+   one click on the SDUI page's own Retry affordance, then keep waiting - so a
+   transient upstream 502 during a page load resolves through user-level
+   recovery instead of consuming the test timeout.
 10. **A disabled submit button is never clicked** - Flutter renders a form's
     submit button disabled until the form validates, and a synthetic click on a
     disabled button is swallowed. Retrying the click until the form validates

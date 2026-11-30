@@ -1090,6 +1090,7 @@ export async function getFlutterTexts(page: Page): Promise<string[]> {
  */
 export async function waitForMainContent(page: Page, timeout = 15_000): Promise<void> {
   const deadline = Date.now() + timeout;
+  let clickedRetry = false;
   while (Date.now() < deadline) {
     const hasContent = await page.evaluate(() => {
       const SIDEBAR_WIDTH = 260;
@@ -1107,9 +1108,29 @@ export async function waitForMainContent(page: Page, timeout = 15_000): Promise<
       return false;
     });
     if (hasContent) {
-      // Let the pane settle (SDUI data loads in a second round trip).
-      await page.waitForTimeout(150);
-      return;
+      // An error card (upstream 502, transient policy 403, API exception) also
+      // paints right of the sidebar, so raw presence is not enough. The SDUI
+      // page's own Retry button is the user-level recovery for a transient
+      // upstream error - click it (a real user would) and keep waiting for the
+      // real content; without this a single 502 during a page load consumed
+      // the whole 120s test timeout.
+      const allText = (await getFlutterTexts(page)).join(' ');
+      const isErrorCard = allText.includes('Failed to load') ||
+        allText.includes('ApiException') ||
+        allText.includes('No content');
+      if (!isErrorCard) {
+        // Let the pane settle (SDUI data loads in a second round trip).
+        await page.waitForTimeout(150);
+        return;
+      }
+      if (!clickedRetry) {
+        clickedRetry = true;
+        try {
+          await clickFlutterButton(page, 'Retry', true);
+        } catch {
+          // Retry button may already be gone (content landed) - fine.
+        }
+      }
     }
     await page.waitForTimeout(100);
   }
