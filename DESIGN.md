@@ -95,6 +95,39 @@ graph TD
    keeps `waitForFlutterContent` for the page shell, relying on
    `strict.assertNoFailures()` for API errors.
 
+9. **The sidebar is not the page** - `waitForFlutterContent` is satisfied by
+   the persistent sidebar (System, Organization, Settings, one button per
+   enabled service), which exists on every Dash screen. It therefore returns
+   immediately after a route change while the content pane is still empty, so
+   it cannot gate an assertion on the page body. `waitForMainContent` waits for
+   a text-bearing semantics node whose box sits to the RIGHT of the sidebar
+   (x >= 260px), which is where every SDUI and native page paints;
+   `navigateToDashPage` calls it on both the sidebar path and the direct-URL
+   fallback, so a caller's `getFlutterTexts()` assertion runs against a page
+   that has actually rendered.
+10. **A disabled submit button is never clicked** - Flutter renders a form's
+    submit button disabled until the form validates, and a synthetic click on a
+    disabled button is swallowed. Retrying the click until the form validates
+    fires a POST with a partially-populated body, which the service correctly
+    rejects with 400 - the retry is what CREATES the error it was meant to
+    survive. `waitForFlutterButtonEnabled` waits for the button to report
+    itself enabled, then the click happens exactly once. `sduiCreateViaForm`
+    applies this to every SDUI form, and `createOrganizationViaUI` applies it
+    to the org form's `Create` button (whose gate is the name controller, which
+    only commits on change/blur).
+11. **A helper must not fire the action it was asked to reach** - a caller may
+    pass the form's own URL (e.g. `#/auth/api-keys/new`) instead of its list
+    page. On that page the create action's label is the form's submit label, so
+    clicking it posts an empty body before any field is typed.
+    `sduiCreateViaForm` detects an already-open form (the first field is
+    present) and skips the action click.
+12. **A token-only surface is authenticated with a token** - the push SSE
+    stream lives on the service's own origin and takes a bearer token; the Dash
+    session cookie is scoped to the dash origin and is anonymous there. A
+    cookie-only request is correctly refused with 401, so testing that surface
+    means presenting the device's real credential (`cliAccessToken`), not the
+    browser's.
+
 ## 5. Testing Strategy (of this repo)
 
 - This repo IS the top of the platform test pyramid; its own "tests are

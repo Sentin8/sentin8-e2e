@@ -29,6 +29,41 @@ import { logStep } from './log.js';
  * CanvasKit button presses - Playwright's locator click is
  * intercepted by the canvas.
  */
+/**
+ * Wait until the Flutter button with the given text reports itself enabled
+ * (`aria-disabled` unset or "false").
+ *
+ * Flutter renders a form's submit button as DISABLED until the form validates.
+ * A synthetic click on a disabled button is swallowed by the framework: the
+ * request never fires, or - worse - a second click after a validation state
+ * flips fires a half-populated POST that the service rejects with 400. Waiting
+ * for the enabled state removes that race entirely.
+ *
+ * Returns false if the button never became enabled within the timeout.
+ */
+export async function waitForFlutterButtonEnabled(
+  page: Page,
+  text: string,
+  timeout = 10_000,
+): Promise<boolean> {
+  const deadline = Date.now() + timeout;
+  while (Date.now() < deadline) {
+    const enabled = await page.evaluate(({ needle }: { needle: string }) => {
+      const n = needle.toLowerCase();
+      for (const el of Array.from(document.querySelectorAll('flt-semantics'))) {
+        const raw = `${el.textContent ?? ''} ${el.getAttribute('aria-label') ?? ''}`;
+        if (raw.trim().toLowerCase() !== n) continue;
+        if (el.getAttribute('role') !== 'button') continue;
+        return el.getAttribute('aria-disabled') !== 'true';
+      }
+      return false;
+    }, { needle: text });
+    if (enabled) return true;
+    await page.waitForTimeout(100);
+  }
+  return false;
+}
+
 export async function clickFlutterButton(page: Page, text: string, exact: boolean = false): Promise<void> {
   // Find the flt-semantics button element containing the text, get its
   // bounding rect, and click at its center using Playwright's mouse.
@@ -1038,6 +1073,51 @@ export async function getFlutterTexts(page: Page): Promise<string[]> {
   });
 }
 
+/**
+ * Wait until the Dash MAIN CONTENT region renders, not just the sidebar.
+ *
+ * `waitForFlutterContent` is satisfied by the persistent sidebar (System,
+ * Organization, Settings, one button per service) - those semantics nodes exist
+ * on every Dash screen, so it returns immediately after a route change even
+ * while the SDUI pane is still empty. That produced the "0 > 0" failure mode:
+ * the assertion on harvested texts ran against a page that had not rendered its
+ * content yet.
+ *
+ * This waits for any text-bearing semantics node whose box sits to the RIGHT of
+ * the sidebar (x >= 260px), which is where every SDUI and native page paints.
+ * The Retry affordance of a transient policy 403 is also right of the sidebar,
+ * so a 403 still resolves through the retry path in `waitForFlutterContent`.
+ */
+export async function waitForMainContent(page: Page, timeout = 15_000): Promise<void> {
+  const deadline = Date.now() + timeout;
+  while (Date.now() < deadline) {
+    const hasContent = await page.evaluate(() => {
+      const SIDEBAR_WIDTH = 260;
+      for (const el of Array.from(document.querySelectorAll('flt-semantics'))) {
+        const text = `${el.textContent ?? ''} ${el.getAttribute('aria-label') ?? ''}`.trim();
+        if (text.length === 0) continue;
+        let r = (el as HTMLElement).getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) {
+          const parent = el.parentElement;
+          if (!parent) continue;
+          r = parent.getBoundingClientRect();
+        }
+        if (r.x >= SIDEBAR_WIDTH && r.width > 0 && r.height > 0) return true;
+      }
+      return false;
+    });
+    if (hasContent) {
+      // Let the pane settle (SDUI data loads in a second round trip).
+      await page.waitForTimeout(150);
+      return;
+    }
+    await page.waitForTimeout(100);
+  }
+  throw new Error(
+    `waitForMainContent: no content rendered right of the sidebar within ${timeout}ms at ${page.url()}`,
+  );
+}
+
 /** Wait for Flutter content to appear on the page (retries until texts are found). */
 export async function waitForFlutterContent(page: Page, timeout = 15_000): Promise<void> {
   const deadline = Date.now() + timeout;
@@ -1307,8 +1387,15 @@ export async function signInToDash(page: Page, context: BrowserContext, email: s
     await page.waitForTimeout(500);
   }
   // Wait for redirect chain: /sign-in|/oauth/login → /oauth/authorize →
-  // /auth/callback → dash
-  const deadline = Date.now() + 4_000;
+  // /auth/callback → dash.
+  //
+  // The chain is PAR -> authorize -> code -> token -> callback, four TLS
+  // round trips plus a synchronous provisioning pass on the platform's FAPI
+  // posture. A 4s window is shorter than a cold fleet takes, so the suite
+  // declared a sign-in timeout on a sign-in that was still completing. 20s is
+  // the same budget already used for the org-create POST, which has the same
+  // shape.
+  const deadline = Date.now() + 20_000;
   while (Date.now() < deadline) {
     if (!page.url().includes('/sign-in') && !page.url().includes('/oauth/login')) {
       await page.goto(URLs.dash, { waitUntil: 'domcontentloaded' });
@@ -1904,8 +1991,44 @@ export async function createOrganizationViaUI(
   await page.goto(`${URLs.dash}/#/org/create`, { waitUntil: 'domcontentloaded' });
   await waitForFlutterSemantics(page, 2_000);
   await waitForFlutterText(page, 'Organization Name', 2_000);
-  await typeFlutterField(page, 'Organization Name', orgName);
-  await page.waitForTimeout(300);
+  // The Create button is gated on `_nameCtrl.text` (create_organization_page
+  // `_canSubmit`), which the TextField publishes on change/blur. A value that
+  // only reached the DOM editing host leaves the button `aria-disabled`, and
+  // every submit click is then a silent no-op - the org is never posted and the
+  // failure surfaces much later as "org name never appeared in the picker".
+  //
+  // So: type, commit with Tab, then VERIFY the button actually became
+  // enabled - retyping if the controller never saw the value - before any
+  // click happens.
+  const createEnabled = async (): Promise<boolean> =>
+    page.evaluate(() => {
+      for (const el of Array.from(document.querySelectorAll('flt-semantics'))) {
+        const raw = `${el.textContent ?? ''} ${el.getAttribute('aria-label') ?? ''}`;
+        if (raw.trim().toLowerCase() !== 'create') continue;
+        if (el.getAttribute('role') !== 'button') continue;
+        return el.getAttribute('aria-disabled') !== 'true';
+      }
+      return false;
+    });
+
+  let nameCommitted = false;
+  for (let attempt = 0; attempt < 4 && !nameCommitted; attempt++) {
+    await typeFlutterField(page, 'Organization Name', orgName);
+    // Tabbing out fires the field's focus-lost commit.
+    await page.keyboard.press('Tab');
+    const deadline = Date.now() + 3_000;
+    while (Date.now() < deadline && !nameCommitted) {
+      await page.waitForTimeout(150);
+      nameCommitted = await createEnabled();
+    }
+  }
+  if (!nameCommitted) {
+    throw new Error(
+      'createOrganizationViaUI: the Create button never became enabled after ' +
+      `typing the organization name "${orgName}" (create_organization_page ` +
+      '`_canSubmit` never saw the value)',
+    );
+  }
   // Type the custom domain if provided.  The org domain is now a
   // click-to-edit field (shared ClickableSubdomainField widget), not
   // a plain text field.  We click the read-only field, type into
@@ -1958,9 +2081,11 @@ export async function createOrganizationViaUI(
   // and click on the newly created org to enter it.
   logStep(`[step] createOrganizationViaUI: URL did not navigate (${url}), going back to org picker`);
   await page.goto(`${URLs.dash}`, { waitUntil: 'domcontentloaded' });
-  await waitForFlutterSemantics(page, 2_000);
-  // Wait for the org name to appear in the picker, then click it.
-  await waitForFlutterText(page, orgName, 2_000);
+  await waitForFlutterSemantics(page, 5_000);
+  // Wait for the org name to appear in the picker, then click it. The picker
+  // paints one row per organization the operator belongs to, so the wait must
+  // cover the list fetch plus render - a fixed 2s is not enough.
+  await waitForFlutterText(page, orgName, 20_000);
   await clickFlutterButton(page, orgName);
   await page.waitForTimeout(500);
   await waitForFlutterSemantics(page, 2_000);
@@ -3398,7 +3523,36 @@ export async function sduiCreateViaForm(
     // a stale element's boundingBox is swallowed without navigating, leaving
     // the helper typing into a page with no fields - incident 2026-09-09).
     const firstFieldLabel = fields[0]?.label ?? '';
+    // Some callers pass the form's OWN url (e.g. `...#/auth/api-keys/new`)
+    // rather than its list page. On that page the `createLabel` button IS the
+    // form's submit button, so clicking it fires a POST with an empty body -
+    // the service correctly answers 400 - before any field has been typed.
+    // Detect the already-open form and skip the action click entirely.
+    const formAlreadyOpen = async (): Promise<boolean> =>
+      page.evaluate((label) => {
+        const n = label.toLowerCase();
+        for (const el of Array.from(document.querySelectorAll('input, textarea'))) {
+          const aria = (el.getAttribute('aria-label') ?? '').toLowerCase();
+          if (aria === n || aria.includes(n)) return true;
+        }
+        return false;
+      }, firstFieldLabel);
+
+    // Resolve whether the form is ALREADY on screen before any click. The
+    // caller may have passed the form's own URL, and the form paints a moment
+    // after the route resolves - deciding this immediately (before the paint)
+    // sees an empty page, clicks what turns out to be the form's submit
+    // button, and posts an empty body. So give the page time to settle, then
+    // decide once.
     let clickOk = false;
+    let formOnEntry = false;
+    const entryDeadline = Date.now() + 5_000;
+    while (Date.now() < entryDeadline && !formOnEntry) {
+      formOnEntry = await formAlreadyOpen();
+      if (!formOnEntry) await page.waitForTimeout(200);
+    }
+    if (formOnEntry) clickOk = true;
+
     for (let attempt = 0; attempt < 5 && !clickOk; attempt++) {
       try {
         await clickFlutterButton(page, createLabel);
@@ -3448,16 +3602,19 @@ export async function sduiCreateViaForm(
         await page.waitForTimeout(200);
       }
     }
-    // Submit the form - retry in case the submit button wasn't enabled yet.
-    const submitDeadline = Date.now() + 3_000;
-    while (Date.now() < submitDeadline) {
-      try {
-        await clickFlutterButton(page, submitLabel, true);
-        break;
-      } catch {
-        await page.waitForTimeout(200);
-      }
+    // Submit the form. The submit button stays DISABLED until the service's
+    // SDUI schema validation passes, and a synthetic click on a disabled
+    // button is swallowed - which previously led to a second click firing a
+    // half-populated POST that the service rejected with 400. Wait for the
+    // button to report itself enabled, then click exactly once.
+    if (!(await waitForFlutterButtonEnabled(page, submitLabel))) {
+      const texts = await getFlutterTexts(page);
+      throw new Error(
+        `sduiCreateViaForm: the "${submitLabel}" button never became enabled ` +
+        `(form validation did not pass). Visible texts: ${texts.slice(0, 20).join(' | ')}`,
+      );
     }
+    await clickFlutterButton(page, submitLabel, true);
     await page.waitForTimeout(1000);
 
     // FAIL FAST: check for HTTP errors during form submission.

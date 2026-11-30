@@ -182,6 +182,27 @@ export async function cliWhoami(): Promise<CliResult> {
 }
 
 /**
+ * Return the CLI's current access token.
+ *
+ * Some surfaces authenticate with a bearer token on the service's own origin
+ * (the push SSE stream, for example), where a browser cookie does not apply:
+ * the Dash session is scoped to the dash origin, so a cookie-only request is
+ * anonymous. This exposes the same credential the CLI (and therefore a device)
+ * would present, so a test can exercise the real authenticated path.
+ */
+export async function cliAccessToken(): Promise<string> {
+  const credPath = join(homedir(), '.sentin8', 'credentials');
+  const raw = await readFile(credPath, 'utf-8').catch(() => {
+    throw new Error('cliAccessToken: no credentials file found - sign in first');
+  });
+  const creds = JSON.parse(raw) as { access_token?: string };
+  if (!creds.access_token) {
+    throw new Error('cliAccessToken: credentials hold no access token');
+  }
+  return creds.access_token;
+}
+
+/**
  * Force a token refresh by calling the auth refresh endpoint directly.
  * This is needed after the user gains new roles (e.g. env:admin after
  * creating an env) - the stored access token is still valid but carries

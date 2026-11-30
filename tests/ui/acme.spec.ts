@@ -155,7 +155,18 @@ test.describe('UI - acme (full functional)', () => {
     strict.assertNoFailures();
 
     // CLI verify: certificates inventory is accessible.
-    const r = await cliCall('acme', 'GET', '/v1/admin/certificates', undefined, envId);
+    //
+    // The ingress mints each tenant leaf ON DEMAND, so the first request to a
+    // NEW host can lose the race against its own mint - the connection is closed
+    // before the handshake completes and the CLI reports "error sending request"
+    // with no HTTP status. That is a deployment property (a real browser retries
+    // and succeeds), not a broken inventory, so the call is retried briefly
+    // before it is allowed to fail the scenario.
+    let r = await cliCall('acme', 'GET', '/v1/admin/certificates', undefined, envId);
+    for (let attempt = 0; attempt < 3 && r.exitCode !== 0; attempt++) {
+      await new Promise((res) => setTimeout(res, 2_000));
+      r = await cliCall('acme', 'GET', '/v1/admin/certificates', undefined, envId);
+    }
     assertCliOk(r, 'acme cert inventory (CLI verify)');
   });
 });

@@ -21,7 +21,7 @@ import { type Page, type BrowserContext } from '@playwright/test';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { URLs } from '../../fixtures/testdata.js';
-import { waitForFlutterSemantics, waitForFlutterContent, navigateViaSidebar, clickFlutterButton, waitForFlutterText } from '../../fixtures/harness.js';
+import { waitForFlutterSemantics, waitForFlutterContent, waitForMainContent, navigateViaSidebar, clickFlutterButton, waitForFlutterText } from '../../fixtures/harness.js';
 
 let _orgId = '';
 let _envId = '';
@@ -148,6 +148,10 @@ export async function navigateToDashPage(
     await navigateViaSidebar(page, sidebarPath);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
+    // The sidebar itself satisfies `waitForFlutterContent`, so wait once more
+    // for the content pane right of it to paint before callers assert on the
+    // page body.
+    await waitForMainContent(page);
   } catch {
     // Fallback: direct URL navigation if sidebar isn't available.
     // Sys native pages (home/settings/audit/branding) live at TOP-LEVEL
@@ -164,5 +168,6 @@ export async function navigateToDashPage(
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
+    await waitForMainContent(page);
   }
 }

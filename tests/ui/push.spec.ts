@@ -25,7 +25,7 @@ import {
 } from '../../fixtures/harness.js';
 import { ensureSignedIn, getTestOrgId, getTestEnvId, navigateToDashPage } from './_setup.js';
 import { StrictPage } from '../../fixtures/strictpage.js';
-import { cliCall, assertCliOk, jsonObj } from '../../fixtures/cli.js';
+import { cliAccessToken, cliCall, assertCliOk, jsonObj } from '../../fixtures/cli.js';
 
 test.describe.configure({ mode: 'serial' });
 
@@ -188,20 +188,29 @@ test.describe('UI - push (device lifecycle, SSE, operator view)', () => {
       },
     },
     async () => {
-      // Driven through the page's own request context so the session cookie is
-      // the real one. `failOnStatusCode: false` keeps a non-2xx observable
-      // instead of throwing.
+      // The stream is tenant-scoped and authenticates with a bearer token, not
+      // a browser cookie: the Dash session lives on the dash origin, so a
+      // cookie-only request to the push origin is anonymous and MUST be
+      // refused. The test therefore presents the CLI's own session token - the
+      // same credential the device would use.
       const res = await page.request.get(`${URLs.push}/subscribe`, {
-        headers: { accept: 'text/event-stream' },
+        headers: {
+          accept: 'text/event-stream',
+          authorization: `Bearer ${await cliAccessToken()}`,
+        },
         failOnStatusCode: false,
         timeout: 5_000,
       }).catch(() => undefined);
 
-      // An SSE endpoint holds the connection; Playwright reports a timeout as a
-      // rejected promise, which is itself proof the stream stayed open. What
-      // must not happen is an immediate 4xx for an authenticated user.
+      // An SSE endpoint holds the connection open, so Playwright reports the
+      // read timeout as a rejected promise - that is itself proof the stream
+      // was established and stayed open. When a response does arrive it must be
+      // the stream (200) or an empty acknowledgement, never a refusal: an
+      // authenticated user whose delivery channel cannot open never receives an
+      // in-app notification.
       if (res) {
-        expect([200, 204]).toContain(res.status());
+        expect(res.status()).toBe(200);
+        expect(res.headers()['content-type'] ?? '').toContain('text/event-stream');
       }
     },
   );
