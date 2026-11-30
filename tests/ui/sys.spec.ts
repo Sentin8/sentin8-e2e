@@ -15,7 +15,8 @@
 //   - Audit → list events
 //   - Operators → list, invite
 
-import { test, expect, type BrowserContext, type Page } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
+import type { BrowserContext, Page } from '@playwright/test';
 import { URLs, RUN_ID } from '../../fixtures/testdata.js';
 import {
   waitForFlutterSemantics, waitForFlutterText, waitForFlutterContent,

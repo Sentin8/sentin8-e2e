@@ -8,7 +8,7 @@
 // Covers: app, storage, func, cron, flow, stat, post, bus, db.
 // Each test creates via CLI and verifies via UI, or vice versa.
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
 import { cliDo, assertCliDispatched } from '../../fixtures/cli.js';
 import { ensureSignedIn } from '../cli/_setup.js';
 import { RUN_ID } from '../../fixtures/testdata.js';

@@ -8,7 +8,8 @@
 // Direction A (UI → CLI): Create org via Dash UI → verify via CLI `sys org list`.
 // Direction B (CLI → UI): Create org via CLI `sys org create` → verify via Dash UI.
 
-import { test, expect, type BrowserContext, type Page } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
+import type { BrowserContext, Page } from '@playwright/test';
 import { URLs, Personas, RUN_ID } from '../../fixtures/testdata.js';
 import { signInToDash, waitForFlutterSemantics, createOrganizationViaUI } from '../../fixtures/harness.js';
 import { cliDo, assertCliDispatched, extractId } from '../../fixtures/cli.js';

@@ -9,7 +9,7 @@
 // group create→get→delete, api-key create→revoke, application register→list,
 // session list, audit list, membership list, connection list.
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
 import { cliDo, cliListCommands, assertCliOk, assertCliDispatched, extractId, runCli } from '../../fixtures/cli.js';
 import { ensureSignedIn } from './_setup.js';
 import { RUN_ID, URLs } from '../../fixtures/testdata.js';

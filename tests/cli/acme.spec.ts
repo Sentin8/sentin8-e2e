@@ -8,7 +8,7 @@
 // Full lifecycle: fetch root CA cert → verify PEM → fetch intermediate CA cert
 // → verify PEM → verify root cert matches the local trust store.
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
 import { cliDo, cliListCommands, assertCliOk } from '../../fixtures/cli.js';
 import { ensureSignedIn } from './_setup.js';
 import { readFile } from 'node:fs/promises';

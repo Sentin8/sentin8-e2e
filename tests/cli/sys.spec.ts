@@ -8,7 +8,7 @@
 // Full lifecycle: org create→list→get, env create→list→get,
 // service list, branding get/merged, bootstrap get, readiness get, audit list.
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
 import { cliDo, cliListCommands, assertCliOk, assertCliDispatched, extractId } from '../../fixtures/cli.js';
 import { ensureSignedIn } from './_setup.js';
 import { RUN_ID } from '../../fixtures/testdata.js';

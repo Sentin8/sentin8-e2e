@@ -11,7 +11,8 @@
 //   - posture → render, verify RLS posture
 //   - settings → render
 
-import { test, expect, type BrowserContext, type Page } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
+import type { BrowserContext, Page } from '@playwright/test';
 import { URLs } from '../../fixtures/testdata.js';
 import { waitForFlutterSemantics, waitForFlutterText, getFlutterTexts, waitForFlutterContent, sduiCreateViaForm, sduiVerifyInList } from '../../fixtures/harness.js';
 import { StrictPage } from '../../fixtures/strictpage.js';

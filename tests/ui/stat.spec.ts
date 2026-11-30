@@ -6,7 +6,8 @@
 // tests/ui/stat.spec.ts - E2E-UI-12: stat UI suite - full functional.
 // Tests: overview render, properties render, events render, metrics render.
 
-import { test, expect, type BrowserContext, type Page } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
+import type { BrowserContext, Page } from '@playwright/test';
 import { URLs, RUN_ID } from '../../fixtures/testdata.js';
 import { waitForFlutterSemantics, getFlutterTexts, waitForFlutterContent, waitForFlutterText, sduiCreateViaForm, sduiVerifyInList, clickFlutterButton } from '../../fixtures/harness.js';
 import { ensureSignedIn, getTestOrgId, getTestEnvId, navigateToDashPage } from './_setup.js';

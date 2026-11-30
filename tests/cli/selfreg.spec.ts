@@ -9,7 +9,7 @@
 // for all services, and that `vertical enroll` with `--print-registration`
 // produces the same DB state as the old JSON-based enrollment.
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
 import { execSync, execFileSync } from 'child_process';
 import * as path from 'path';
 import * as fs from 'fs';

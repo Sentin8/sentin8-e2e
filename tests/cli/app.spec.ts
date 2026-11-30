@@ -8,7 +8,7 @@
 // Full lifecycle: listing create → list → get → archive.
 // Also: instance get (non-existent → error).
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
 import { cliDo, cliListCommands, assertCliOk, assertCliDispatched, extractId } from '../../fixtures/cli.js';
 import { ensureSignedIn } from './_setup.js';
 import { RUN_ID } from '../../fixtures/testdata.js';

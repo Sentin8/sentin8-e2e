@@ -9,7 +9,7 @@
 // UI cannot express: scope enforcement, idempotency, and the shape of the
 // evidence/ledger responses. They run without a browser.
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
 import { RUN_ID } from '../../fixtures/testdata.js';
 import { cliCall, assertCliOk, jsonObj } from '../../fixtures/cli.js';
 import { ensureSignedIn } from './_setup.js';

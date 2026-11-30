@@ -15,7 +15,8 @@
 // Assertions go through the admin data page and the SSE endpoint's own
 // behaviour; nothing here reads the database (DESIGN.md invariant 1).
 
-import { test, expect, type BrowserContext, type Page } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
+import type { BrowserContext, Page } from '@playwright/test';
 import { URLs, RUN_ID } from '../../fixtures/testdata.js';
 import {
   waitForFlutterSemantics,

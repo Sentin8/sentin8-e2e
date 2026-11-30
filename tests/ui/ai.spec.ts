@@ -17,7 +17,7 @@
 //   4. Provider registry: upsert + list (secret references only).
 //   5. Cleanup: delete prompt version + budget.
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
 import { URLs } from '../../fixtures/testdata.js';
 import { cliCall, assertCliOk, jsonObj } from '../../fixtures/cli.js';
 import { ensureSignedIn, getTestEnvId } from './_setup.js';

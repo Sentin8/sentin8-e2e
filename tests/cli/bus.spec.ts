@@ -8,7 +8,7 @@
 // Full lifecycle: produce → consume → ack → verify empty.
 // Also: stream list, stream lag, dlq list, nack round-trip.
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
 import { cliDo, cliListCommands, assertCliOk, assertCliDispatched } from '../../fixtures/cli.js';
 import { ensureSignedIn } from './_setup.js';
 import { RUN_ID } from '../../fixtures/testdata.js';

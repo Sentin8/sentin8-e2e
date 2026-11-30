@@ -9,7 +9,8 @@
 //   - store → list published listings, install app
 //   - instances → list instances, detail
 
-import { test, expect, type BrowserContext, type Page } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
+import type { BrowserContext, Page } from '@playwright/test';
 import { URLs } from '../../fixtures/testdata.js';
 import { waitForFlutterSemantics, getFlutterTexts, waitForFlutterContent } from '../../fixtures/harness.js';
 import { ensureSignedIn, getTestOrgId, getTestEnvId, navigateToDashPage } from './_setup.js';

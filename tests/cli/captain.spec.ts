@@ -14,7 +14,7 @@
 // upgrade, stop) would make the suite hostile to everything else sharing the
 // fleet, so those verbs are exercised only by the operator, never by a test.
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
 import { runCli, assertCliOk } from '../../fixtures/cli.js';
 import { ensureSignedIn } from './_setup.js';
 

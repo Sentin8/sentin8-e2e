@@ -22,7 +22,7 @@
 //   5. Shadow (rollback) → the deny stops blocking.
 //   6. DELETE the tenant set → gone from the list.
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
 import { URLs } from '../../fixtures/testdata.js';
 import { cliCall, assertCliOk, jsonObj } from '../../fixtures/cli.js';
 import { ensureSignedIn, getTestEnvId, navigateToDashPage } from './_setup.js';

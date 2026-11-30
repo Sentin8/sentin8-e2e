@@ -16,7 +16,8 @@
 //   - Navigate to Auth → Branding → renders
 //   - Navigate to Auth → Security → renders
 
-import { test, expect, type BrowserContext, type Page } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
+import type { BrowserContext, Page } from '@playwright/test';
 import { URLs, Personas, RUN_ID } from '../../fixtures/testdata.js';
 import {
   signInToDash, waitForFlutterSemantics, waitForFlutterText,

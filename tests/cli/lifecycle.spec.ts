@@ -15,7 +15,7 @@
 // asserts the post-condition. Nothing touches the fleet's shared org or the
 // platform's own rows.
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
 import { RUN_ID } from '../../fixtures/testdata.js';
 import { cliDo, cliCall, assertCliOk, jsonObj } from '../../fixtures/cli.js';
 import { ensureSignedIn } from './_setup.js';

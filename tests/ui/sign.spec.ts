@@ -13,7 +13,8 @@
 // The admin pages are driven through Dash so the operator surface is covered
 // too, not just the wire contract.
 
-import { test, expect, type BrowserContext, type Page } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
+import type { BrowserContext, Page } from '@playwright/test';
 import { URLs, RUN_ID } from '../../fixtures/testdata.js';
 import {
   waitForFlutterSemantics,

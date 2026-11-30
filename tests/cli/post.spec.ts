@@ -8,7 +8,7 @@
 // Full lifecycle: gateway create → list → test → delete.
 // Also: message list, message content, message replay.
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
 import { cliDo, cliListCommands, assertCliOk, assertCliDispatched, extractId } from '../../fixtures/cli.js';
 import { ensureSignedIn } from './_setup.js';
 import { RUN_ID } from '../../fixtures/testdata.js';

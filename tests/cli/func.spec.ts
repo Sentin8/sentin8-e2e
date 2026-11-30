@@ -9,7 +9,7 @@
 // Uses a minimal hand-crafted WASM binary fixture (50 bytes) that exports
 // a `run` function returning i32.const 42.
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
 import {
   cliDo, cliListCommands, runCli, assertCliOk, assertCliDispatched, extractId,
   loadWasmFixture, loadWasmFixtureVariant,

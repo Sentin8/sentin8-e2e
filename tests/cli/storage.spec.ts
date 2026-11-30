@@ -10,7 +10,7 @@
 // passthrough is used for the upload since the declarative `do` command
 // sends JSON bodies.
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
 import { cliDo, cliCall, cliListCommands, assertCliOk, assertCliDispatched, assertCliFailed } from '../../fixtures/cli.js';
 import { ensureSignedIn } from './_setup.js';
 import { RUN_ID } from '../../fixtures/testdata.js';

@@ -8,7 +8,8 @@
 // Direction A (UI → CLI): Create user via Dash UI → verify via CLI `auth user list`.
 // Direction B (CLI → UI): Create user via CLI `auth user create` → verify via Dash UI.
 
-import { test, expect, type BrowserContext, type Page } from '@playwright/test';
+import { test, expect } from '../../fixtures/index.js';
+import type { BrowserContext, Page } from '@playwright/test';
 import { URLs, Personas, RUN_ID } from '../../fixtures/testdata.js';
 import { signInToDash, waitForFlutterSemantics, clickFlutterButton, typeFlutterField, navigateViaSidebar, waitForFlutterText } from '../../fixtures/harness.js';
 import { cliDo, assertCliDispatched } from '../../fixtures/cli.js';
