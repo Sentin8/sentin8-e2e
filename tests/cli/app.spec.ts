@@ -18,14 +18,14 @@ test.describe.configure({ mode: 'serial' });
 test.describe('CLI - app (full functional)', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
-  test('app commands are listed in list-commands', async () => {
+  test('app commands are listed in list-commands', { annotation: { type: 'subtitle', description: 'An app listing that is written but cannot be verified is a store nobody can operate.' } }, async () => {
     const r = await cliListCommands();
     assertCliOk(r, 'list-commands');
     expect(r.stdout).toContain('app:');
   });
 
   // ── Listing lifecycle ──
-  test('app store create → list → get → archive', async () => {
+  test('app store create → list → get → archive', { annotation: { type: 'subtitle', description: 'An app listing that is written but cannot be verified is a store nobody can operate.' } }, async () => {
     const appName = `E2E App ${RUN_ID}`;
     const appSlug = `e2e-app-${RUN_ID}`;
     const oauthDefaults = JSON.stringify({
@@ -70,7 +70,7 @@ test.describe('CLI - app (full functional)', () => {
     }
   });
 
-  test('app instance get (non-existent → error)', async () => {
+  test('app instance get (non-existent → error)', { annotation: { type: 'subtitle', description: 'An app listing that is written but cannot be verified is a store nobody can operate.' } }, async () => {
     const r = await cliDo('app', 'instance', 'get', { id: '00000000-0000-0000-0000-000000000000' });
     // Expect non-zero exit (not found)
     expect(r.exitCode).not.toBe(0);

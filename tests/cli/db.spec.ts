@@ -18,7 +18,7 @@ test.describe.configure({ mode: 'serial' });
 test.describe('CLI - db (full functional)', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
-  test('db commands are listed in list-commands', async () => {
+  test('db commands are listed in list-commands', { annotation: { type: 'subtitle', description: 'A CLI that cannot reach its database with the right identity cannot be trusted to touch tenant data.' } }, async () => {
     const r = await cliListCommands();
     assertCliOk(r, 'list-commands');
     expect(r.stdout).toContain('db:');
@@ -29,7 +29,7 @@ test.describe('CLI - db (full functional)', () => {
   });
 
   // ── Full table + data lifecycle ──
-  test('db table create → list → get → data insert → query → delete → table drop', async () => {
+  test('db table create → list → get → data insert → query → delete → table drop', { annotation: { type: 'subtitle', description: 'A CLI that cannot reach its database with the right identity cannot be trusted to touch tenant data.' } }, async () => {
     const tableName = `e2e_table_${RUN_ID}`;
     const displayName = `E2E Table ${RUN_ID}`;
 

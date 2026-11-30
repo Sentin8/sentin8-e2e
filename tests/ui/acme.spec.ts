@@ -29,7 +29,7 @@ test.describe('UI - acme (full functional)', () => {
   });
   test.afterAll(async () => { await context?.close(); });
 
-  test('acme/overview - render, CA hierarchy status', async () => {
+  test('acme/overview - render, CA hierarchy status', { annotation: { type: 'subtitle', description: 'Certificate issuance anchors every TLS connection the platform serves.' } }, async () => {
     await navigateToDashPage(page, 'acme', 'overview', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -41,7 +41,7 @@ test.describe('UI - acme (full functional)', () => {
     assertCliOk(r, 'acme overview (CLI verify)');
   });
 
-  test('acme/certificates - render, issued-certificate inventory', async () => {
+  test('acme/certificates - render, issued-certificate inventory', { annotation: { type: 'subtitle', description: 'Certificate issuance anchors every TLS connection the platform serves.' } }, async () => {
     await navigateToDashPage(page, 'acme', 'certificates', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -53,7 +53,7 @@ test.describe('UI - acme (full functional)', () => {
     assertCliOk(r, 'acme certificates (CLI verify)');
   });
 
-  test('acme/settings - render, upstream + leaf config', async () => {
+  test('acme/settings - render, upstream + leaf config', { annotation: { type: 'subtitle', description: 'Certificate issuance anchors every TLS connection the platform serves.' } }, async () => {
     await navigateToDashPage(page, 'acme', 'settings', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -72,7 +72,7 @@ test.describe('UI - acme (full functional)', () => {
   // verify it appears in the certificate inventory via CLI.
   // ════════════════════════════════════════════════════════════════════
 
-  test('acme/certificates - request cert, verify in CLI', async () => {
+  test('acme/certificates - request cert, verify in CLI', { annotation: { type: 'subtitle', description: 'Certificate issuance anchors every TLS connection the platform serves.' } }, async () => {
     // Acme has no create form - certificates are issued by the ACME protocol (RFC 8555).
     // Verify the certificates page renders and CLI can access the cert inventory.
     await navigateToDashPage(page, 'acme', 'certificates', orgId, envId);

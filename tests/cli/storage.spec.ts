@@ -20,13 +20,13 @@ test.describe.configure({ mode: 'serial' });
 test.describe('CLI - storage (full functional)', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
-  test('storage commands are listed in list-commands', async () => {
+  test('storage commands are listed in list-commands', { annotation: { type: 'subtitle', description: 'Storage an operator cannot enumerate is storage that can silently grow or leak.' } }, async () => {
     const r = await cliListCommands();
     assertCliOk(r, 'list-commands');
     expect(r.stdout).toContain('storage:');
   });
 
-  test('storage object list', async () => {
+  test('storage object list', { annotation: { type: 'subtitle', description: 'Storage an operator cannot enumerate is storage that can silently grow or leak.' } }, async () => {
     // List objects - may return empty or a connection error
     const r = await cliDo('storage', 'object', 'list', {
       prefix: 'e2e/',
@@ -40,7 +40,7 @@ test.describe('CLI - storage (full functional)', () => {
   // expects raw binary. This is a limitation of the CLI `call` passthrough
   // - the full object lifecycle is tested via the Dash UI (Playwright
   // filechooser) in the UI suites.
-  test('storage object download (non-existent → error)', async () => {
+  test('storage object download (non-existent → error)', { annotation: { type: 'subtitle', description: 'Storage an operator cannot enumerate is storage that can silently grow or leak.' } }, async () => {
     const r = await cliDo('storage', 'object', 'download', {
       object_path: `e2e/nonexistent-${RUN_ID}.txt`,
     });

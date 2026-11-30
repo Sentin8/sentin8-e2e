@@ -29,7 +29,7 @@ test.describe('UI - bus (full functional)', () => {
   });
   test.afterAll(async () => { await context?.close(); });
 
-  test('bus/streams - list streams', async () => {
+  test('bus/streams - list streams', { annotation: { type: 'subtitle', description: 'An event that is emitted but never delivered makes every downstream consumer silently stale.' } }, async () => {
     await navigateToDashPage(page, 'bus', 'streams', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -41,7 +41,7 @@ test.describe('UI - bus (full functional)', () => {
     assertCliOk(r, 'bus streams (CLI verify)');
   });
 
-  test('bus/consumers - list consumer groups', async () => {
+  test('bus/consumers - list consumer groups', { annotation: { type: 'subtitle', description: 'An event that is emitted but never delivered makes every downstream consumer silently stale.' } }, async () => {
     await navigateToDashPage(page, 'bus', 'consumers', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -55,7 +55,7 @@ test.describe('UI - bus (full functional)', () => {
     assertCliOk(r, 'bus consumers (CLI verify)');
   });
 
-  test('bus/metrics - render stream metrics', async () => {
+  test('bus/metrics - render stream metrics', { annotation: { type: 'subtitle', description: 'An event that is emitted but never delivered makes every downstream consumer silently stale.' } }, async () => {
     await navigateToDashPage(page, 'bus', 'metrics', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -71,7 +71,7 @@ test.describe('UI - bus (full functional)', () => {
   // Phase 3: Full functional test - produce event, verify in CLI
   // ════════════════════════════════════════════════════════════════════
 
-  test('bus/streams - produce event, verify in CLI', async () => {
+  test('bus/streams - produce event, verify in CLI', { annotation: { type: 'subtitle', description: 'An event that is emitted but never delivered makes every downstream consumer silently stale.' } }, async () => {
     // Bus has no create form - streams are created implicitly by producing events.
     // Verify the streams page renders and CLI can access the admin data.
     await navigateToDashPage(page, 'bus', 'streams', orgId, envId);

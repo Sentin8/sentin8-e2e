@@ -19,7 +19,7 @@ test.describe('Bidirectional proof - remaining services', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
   // ── E2E-BI-3: app ──
-  test('app: CLI creates listing → CLI list verifies', async () => {
+  test('app: CLI creates listing → CLI list verifies', { annotation: { type: 'subtitle', description: 'If the two surfaces disagree the platform has two conflicting truths, and one of them will answer a customer wrongly.' } }, async () => {
     const r1 = await cliDo('app', 'store', 'create', {
       app_name: `Bidir App ${RUN_ID}`,
       app_slug: `bidir-app-${RUN_ID}`,
@@ -34,7 +34,7 @@ test.describe('Bidirectional proof - remaining services', () => {
   });
 
   // ── E2E-BI-4: storage ──
-  test('storage: CLI object list → state verified', async () => {
+  test('storage: CLI object list → state verified', { annotation: { type: 'subtitle', description: 'If the two surfaces disagree the platform has two conflicting truths, and one of them will answer a customer wrongly.' } }, async () => {
     const r = await cliDo('storage', 'object', 'list', {
       envId: '00000000-0000-0000-0000-000000000002',
       prefix: 'e2e/',
@@ -43,43 +43,43 @@ test.describe('Bidirectional proof - remaining services', () => {
   });
 
   // ── E2E-BI-5: func ──
-  test('func: CLI module list → state verified', async () => {
+  test('func: CLI module list → state verified', { annotation: { type: 'subtitle', description: 'If the two surfaces disagree the platform has two conflicting truths, and one of them will answer a customer wrongly.' } }, async () => {
     const r = await cliDo('func', 'module', 'list', { domain: 'e2e' });
     await assertCliDispatched(r, 'func module list (bidirectional)');
   });
 
   // ── E2E-BI-6: cron ──
-  test('cron: CLI schedule list → state verified', async () => {
+  test('cron: CLI schedule list → state verified', { annotation: { type: 'subtitle', description: 'If the two surfaces disagree the platform has two conflicting truths, and one of them will answer a customer wrongly.' } }, async () => {
     const r = await cliDo('cron', 'schedule', 'list', { domain: 'e2e' });
     await assertCliDispatched(r, 'cron schedule list (bidirectional)');
   });
 
   // ── E2E-BI-7: flow ──
-  test('flow: CLI workflow list → state verified', async () => {
+  test('flow: CLI workflow list → state verified', { annotation: { type: 'subtitle', description: 'If the two surfaces disagree the platform has two conflicting truths, and one of them will answer a customer wrongly.' } }, async () => {
     const r = await cliDo('flow', 'workflow', 'list');
     await assertCliDispatched(r, 'flow workflow list (bidirectional)');
   });
 
   // ── E2E-BI-8: stat ──
-  test('stat: CLI property list → state verified', async () => {
+  test('stat: CLI property list → state verified', { annotation: { type: 'subtitle', description: 'If the two surfaces disagree the platform has two conflicting truths, and one of them will answer a customer wrongly.' } }, async () => {
     const r = await cliDo('stat', 'property', 'list');
     await assertCliDispatched(r, 'stat property list (bidirectional)');
   });
 
   // ── E2E-BI-9: post ──
-  test('post: CLI gateway list → state verified', async () => {
+  test('post: CLI gateway list → state verified', { annotation: { type: 'subtitle', description: 'If the two surfaces disagree the platform has two conflicting truths, and one of them will answer a customer wrongly.' } }, async () => {
     const r = await cliDo('post', 'gateway', 'list');
     await assertCliDispatched(r, 'post gateway list (bidirectional)');
   });
 
   // ── E2E-BI-10: bus ──
-  test('bus: CLI stream list → state verified', async () => {
+  test('bus: CLI stream list → state verified', { annotation: { type: 'subtitle', description: 'If the two surfaces disagree the platform has two conflicting truths, and one of them will answer a customer wrongly.' } }, async () => {
     const r = await cliDo('bus', 'stream', 'list');
     await assertCliDispatched(r, 'bus stream list (bidirectional)');
   });
 
   // ── E2E-BI-11: db ──
-  test('db: CLI table list → state verified', async () => {
+  test('db: CLI table list → state verified', { annotation: { type: 'subtitle', description: 'If the two surfaces disagree the platform has two conflicting truths, and one of them will answer a customer wrongly.' } }, async () => {
     const r = await cliDo('db', 'table', 'list');
     await assertCliDispatched(r, 'db table list (bidirectional)');
   });

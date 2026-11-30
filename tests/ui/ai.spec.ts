@@ -49,7 +49,7 @@ test.describe('UI - AI (Phase 31 platform capability layer)', () => {
     await context.close();
   });
 
-  test('prompt registry: create a version and list it', async () => {
+  test('prompt registry: create a version and list it', { annotation: { type: 'subtitle', description: 'An AI surface the operator cannot defend erodes the governance that is the product.' } }, async () => {
     const res = await assertCliOk(
       cliCall('ai', 'POST', '/v1/prompts', {
         name: PROMPT,
@@ -62,7 +62,7 @@ test.describe('UI - AI (Phase 31 platform capability layer)', () => {
     expect(jsonObj(res).origin).toBe('tenant');
   });
 
-  test('prompt versions are immutable - duplicate (name, version) is 409', async () => {
+  test('prompt versions are immutable - duplicate (name, version) is 409', { annotation: { type: 'subtitle', description: 'An AI surface the operator cannot defend erodes the governance that is the product.' } }, async () => {
     const dup = await cliCall('ai', 'POST', '/v1/prompts', {
       name: PROMPT,
       version: 1,
@@ -74,7 +74,7 @@ test.describe('UI - AI (Phase 31 platform capability layer)', () => {
     expect(dup.exitCode, 'duplicate version must be rejected').not.toBe(0);
   });
 
-  test('budget gate: 1-token cap → inference rejected with 429', async () => {
+  test('budget gate: 1-token cap → inference rejected with 429', { annotation: { type: 'subtitle', description: 'An AI surface the operator cannot defend erodes the governance that is the product.' } }, async () => {
     await assertCliOk(
       cliCall('ai', 'PUT', `/v1/budgets/${FEATURE}`, {
         // UpsertBudgetRequest requires `feature` in the body (the path
@@ -92,7 +92,7 @@ test.describe('UI - AI (Phase 31 platform capability layer)', () => {
     expect(inf.exitCode, 'reject-mode budget must block inference').not.toBe(0);
   });
 
-  test('retrieval with empty data_scope is fail-closed', async () => {
+  test('retrieval with empty data_scope is fail-closed', { annotation: { type: 'subtitle', description: 'An AI surface the operator cannot defend erodes the governance that is the product.' } }, async () => {
     // Two fail-closed shapes are acceptable (AI design §4.6 - no chunk may
     // escape an empty data_scope):
     //   a) 200 + chunks == [] - provider route exists (boot-time snapshot),
@@ -118,7 +118,7 @@ test.describe('UI - AI (Phase 31 platform capability layer)', () => {
     }
   });
 
-  test('provider registry lists configured providers with secret refs only', async () => {
+  test('provider registry lists configured providers with secret refs only', { annotation: { type: 'subtitle', description: 'An AI surface the operator cannot defend erodes the governance that is the product.' } }, async () => {
     const res = await assertCliOk(
       cliCall('ai', 'GET', '/v1/providers', undefined, envId),
     );
@@ -130,7 +130,7 @@ test.describe('UI - AI (Phase 31 platform capability layer)', () => {
     }
   });
 
-  test('admin UI serves SDUI definitions for prompts page', async () => {
+  test('admin UI serves SDUI definitions for prompts page', { annotation: { type: 'subtitle', description: 'An AI surface the operator cannot defend erodes the governance that is the product.' } }, async () => {
     const res = await assertCliOk(
       cliCall('ai', 'GET', '/v1/admin/ui/prompts', undefined, envId),
     );

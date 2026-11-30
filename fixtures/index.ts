@@ -12,3 +12,7 @@ export * from './registry.js';
 export * from './log.js';
 export * from './harness.js';
 export { StrictPage } from './strictpage.js';
+
+// The narrator: Playwright's `test`/`expect` plus the live overlay and the
+// subtitle rule. A spec imports it from here so the suite has one test export.
+export { test, expect } from '@sentin8/e2e-engine/observer';

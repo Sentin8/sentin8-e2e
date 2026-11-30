@@ -40,7 +40,7 @@ test.describe('Bidirectional proof - auth', () => {
   });
 
   // ── Direction A: UI creates user → CLI verifies ──
-  test('UI creates user → CLI auth user list shows it', async () => {
+  test('UI creates user → CLI auth user list shows it', { annotation: { type: 'subtitle', description: 'If the two surfaces disagree the platform has two conflicting truths, and one of them will answer a customer wrongly.' } }, async () => {
     const email = `bidir-ui+${RUN_ID}@a.co`;
     // Navigate to Auth → Users in the Dash
     await page.goto(`${URLs.dash}/#/auth/users?env=${SYS_ENV}`, { waitUntil: 'domcontentloaded' });
@@ -57,7 +57,7 @@ test.describe('Bidirectional proof - auth', () => {
   });
 
   // ── Direction B: CLI creates user → UI verifies ──
-  test('CLI creates user → UI users page shows it', async () => {
+  test('CLI creates user → UI users page shows it', { annotation: { type: 'subtitle', description: 'If the two surfaces disagree the platform has two conflicting truths, and one of them will answer a customer wrongly.' } }, async () => {
     const email = `bidir-cli+${RUN_ID}@a.co`;
     // Create via CLI
     const r1 = await cliDo('auth', 'user', 'create', {

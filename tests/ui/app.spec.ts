@@ -39,7 +39,7 @@ test.describe('UI - app (full functional)', () => {
 
   test.afterAll(async () => { await context?.close(); });
 
-  test('app/store - list published listings', async () => {
+  test('app/store - list published listings', { annotation: { type: 'subtitle', description: 'An app that cannot be installed, addressed, or verified is unavailable regardless of how good the code is.' } }, async () => {
     await navigateToDashPage(page, 'app', 'store', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -53,7 +53,7 @@ test.describe('UI - app (full functional)', () => {
     assertCliOk(r, 'app store (CLI verify)');
   });
 
-  test('app/instances - list instances', async () => {
+  test('app/instances - list instances', { annotation: { type: 'subtitle', description: 'An app that cannot be installed, addressed, or verified is unavailable regardless of how good the code is.' } }, async () => {
     await navigateToDashPage(page, 'app', 'instances', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     // Instances page may be empty (no apps installed) - that's OK.
@@ -68,7 +68,7 @@ test.describe('UI - app (full functional)', () => {
   // Phase 3: Full functional CRUD test - create store listing
   // ════════════════════════════════════════════════════════════════════
 
-  test('app/store - create listing, verify in UI + CLI', async () => {
+  test('app/store - create listing, verify in UI + CLI', { annotation: { type: 'subtitle', description: 'An app that cannot be installed, addressed, or verified is unavailable regardless of how good the code is.' } }, async () => {
     const appName = `E2E App ${RUN_ID}`;
     // Distinct from the CLI suite's slug (both suites share RUN_ID -
     // app_slug is globally unique in app_store_listings).

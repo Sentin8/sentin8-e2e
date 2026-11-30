@@ -37,13 +37,13 @@ function platformRootCaPath(): string {
 test.describe('CLI - acme (full functional)', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
-  test('acme commands are listed in list-commands', async () => {
+  test('acme commands are listed in list-commands', { annotation: { type: 'subtitle', description: 'Certificate state an operator cannot inspect is certificate state nobody can rotate safely.' } }, async () => {
     const r = await cliListCommands();
     assertCliOk(r, 'list-commands');
     expect(r.stdout).toContain('acme:');
   });
 
-  test('acme ca root - fetch and verify root CA cert', async () => {
+  test('acme ca root - fetch and verify root CA cert', { annotation: { type: 'subtitle', description: 'Certificate state an operator cannot inspect is certificate state nobody can rotate safely.' } }, async () => {
     const r = await cliDo('acme', 'ca', 'root');
     if (r.exitCode !== 0) {
       test.skip(true, 'acme service not reachable via proxy - skipping');
@@ -53,7 +53,7 @@ test.describe('CLI - acme (full functional)', () => {
     expect(r.stdout).toContain('-----END CERTIFICATE-----');
   });
 
-  test('acme ca intermediate - fetch and verify intermediate CA cert', async () => {
+  test('acme ca intermediate - fetch and verify intermediate CA cert', { annotation: { type: 'subtitle', description: 'Certificate state an operator cannot inspect is certificate state nobody can rotate safely.' } }, async () => {
     const r = await cliDo('acme', 'ca', 'intermediate');
     if (r.exitCode !== 0) {
       test.skip(true, 'acme service not reachable via proxy - skipping');
@@ -63,7 +63,7 @@ test.describe('CLI - acme (full functional)', () => {
     expect(r.stdout).toContain('-----END CERTIFICATE-----');
   });
 
-  test('acme root CA exists in the fleet CA store', async () => {
+  test('acme root CA exists in the fleet CA store', { annotation: { type: 'subtitle', description: 'Certificate state an operator cannot inspect is certificate state nobody can rotate safely.' } }, async () => {
     const caPath = platformRootCaPath();
     let localCert = '';
     try {

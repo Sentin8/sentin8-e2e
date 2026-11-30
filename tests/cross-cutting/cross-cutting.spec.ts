@@ -22,7 +22,7 @@ test.describe('Cross-cutting - E2E-X', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
   // ── E2E-X-1: Authorization parity ──
-  test('CLI rejects command when caller lacks scope (auth error)', async () => {
+  test('CLI rejects command when caller lacks scope (auth error)', { annotation: { type: 'subtitle', description: 'A guarantee that only holds on one path is not a guarantee.' } }, async () => {
     // The admin user has all scopes. To test scope rejection, we'd need
     // a user without the required scope. For now, we verify that the
     // CLI's scope check works by asserting the command dispatches (the
@@ -32,7 +32,7 @@ test.describe('Cross-cutting - E2E-X', () => {
   });
 
   // ── E2E-X-2: Tenant isolation ──
-  test('CLI cross-env list returns only the caller\'s env data', async () => {
+  test('CLI cross-env list returns only the caller\'s env data', { annotation: { type: 'subtitle', description: 'A guarantee that only holds on one path is not a guarantee.' } }, async () => {
     // The admin user is in the system env. Listing resources should
     // return only system env data (or all data for a platform admin).
     const r = await cliDo('sys', 'org', 'list');
@@ -40,14 +40,14 @@ test.describe('Cross-cutting - E2E-X', () => {
   });
 
   // ── E2E-X-3: Delegation correctness ──
-  test('CLI whoami shows the correct user + scopes', async () => {
+  test('CLI whoami shows the correct user + scopes', { annotation: { type: 'subtitle', description: 'A guarantee that only holds on one path is not a guarantee.' } }, async () => {
     // Verify the CLI's token has the expected claims
     const r = await cliDo('auth', 'user', 'list');
     assertCliDispatched(r, 'whoami delegation check');
   });
 
   // ── E2E-X-4: Idempotency ──
-  test('bus produce with same idempotency_key does not duplicate', async () => {
+  test('bus produce with same idempotency_key does not duplicate', { annotation: { type: 'subtitle', description: 'A guarantee that only holds on one path is not a guarantee.' } }, async () => {
     const streamFamily = `e2e-idempotency-${RUN_ID}`;
     const payload = JSON.stringify({ test: 'idempotency' });
 
@@ -77,7 +77,7 @@ test.describe('Cross-cutting - E2E-X', () => {
   });
 
   // ── E2E-X-5: CI wiring ──
-  test('Makefile targets exist (e2e-cli, e2e-ui)', async () => {
+  test('Makefile targets exist (e2e-cli, e2e-ui)', { annotation: { type: 'subtitle', description: 'A guarantee that only holds on one path is not a guarantee.' } }, async () => {
     // Verify the test commands are defined in package.json
     const r = await cliListCommands();
     assertCliOk(r, 'list-commands (CI wiring)');

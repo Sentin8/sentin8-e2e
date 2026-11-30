@@ -49,7 +49,7 @@ test.describe('UI - sys (full functional)', () => {
   test.afterAll(async () => { await context?.close(); });
 
   // ── Org home → list envs ──
-  test('sys org home - render, list envs', async () => {
+  test('sys org home - render, list envs', { annotation: { type: 'subtitle', description: 'Organization and environment lifecycle is the foundation, so a gap here makes every tenant downstream untrustworthy.' } }, async () => {
     // Navigate to the test org's home page (org-specific URL - not sidebar-navigable).
     await page.goto(`${URLs.dash}/#/home?org=${orgId}`, { waitUntil: 'domcontentloaded' });
     await waitForFlutterSemantics(page, 10_000);
@@ -61,7 +61,7 @@ test.describe('UI - sys (full functional)', () => {
   });
 
   // ── Org settings → render ──
-  test('sys org settings - render', async () => {
+  test('sys org settings - render', { annotation: { type: 'subtitle', description: 'Organization and environment lifecycle is the foundation, so a gap here makes every tenant downstream untrustworthy.' } }, async () => {
     // Navigate to the test org's settings page (org-specific URL - not sidebar-navigable).
     await page.goto(`${URLs.dash}/#/settings?org=${orgId}`, { waitUntil: 'domcontentloaded' });
     await waitForFlutterSemantics(page, 10_000);
@@ -73,7 +73,7 @@ test.describe('UI - sys (full functional)', () => {
   });
 
   // ── Env settings → render, enable features ──
-  test('sys env settings - render, enable db + storage', async () => {
+  test('sys env settings - render, enable db + storage', { annotation: { type: 'subtitle', description: 'Organization and environment lifecycle is the foundation, so a gap here makes every tenant downstream untrustworthy.' } }, async () => {
     await navigateToDashPage(page, 'sys', 'settings', undefined, envId);
     // Try enabling db and storage features
     try {
@@ -87,7 +87,7 @@ test.describe('UI - sys (full functional)', () => {
   });
 
   // ── Branding → set org branding ──
-  test('sys branding - set org branding via UI', async () => {
+  test('sys branding - set org branding via UI', { annotation: { type: 'subtitle', description: 'Organization and environment lifecycle is the foundation, so a gap here makes every tenant downstream untrustworthy.' } }, async () => {
     try {
       await setOrgBrandingViaUI(page, orgId, '', '#1E6BFF', '#003366', '', '', '');
     } catch { /* branding UI may differ */ }
@@ -99,7 +99,7 @@ test.describe('UI - sys (full functional)', () => {
   });
 
   // ── Audit → list events ──
-  test('sys audit - render audit log', async () => {
+  test('sys audit - render audit log', { annotation: { type: 'subtitle', description: 'Organization and environment lifecycle is the foundation, so a gap here makes every tenant downstream untrustworthy.' } }, async () => {
     await navigateToDashPage(page, 'sys', 'audit', undefined, envId);
     // The audit page may get 403 from the audit API for non-sys:admin users.
     // Just verify the page renders (the AuditPage handles errors gracefully).

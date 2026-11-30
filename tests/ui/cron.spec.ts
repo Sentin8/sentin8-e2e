@@ -29,7 +29,7 @@ test.describe('UI - cron (full functional)', () => {
   });
   test.afterAll(async () => { await context?.close(); });
 
-  test('cron/overview - render, summary cards', async () => {
+  test('cron/overview - render, summary cards', { annotation: { type: 'subtitle', description: 'Scheduled work that does not fire, or fires twice, is either an outage or a duplicate charge.' } }, async () => {
     await navigateToDashPage(page, 'cron', 'overview', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -41,7 +41,7 @@ test.describe('UI - cron (full functional)', () => {
     assertCliOk(r, 'cron overview (CLI verify)');
   });
 
-  test('cron/jobs - list job runs', async () => {
+  test('cron/jobs - list job runs', { annotation: { type: 'subtitle', description: 'Scheduled work that does not fire, or fires twice, is either an outage or a duplicate charge.' } }, async () => {
     await navigateToDashPage(page, 'cron', 'jobs', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -53,7 +53,7 @@ test.describe('UI - cron (full functional)', () => {
     assertCliOk(r, 'cron jobs (CLI verify)');
   });
 
-  test('cron/schedules - list schedules', async () => {
+  test('cron/schedules - list schedules', { annotation: { type: 'subtitle', description: 'Scheduled work that does not fire, or fires twice, is either an outage or a duplicate charge.' } }, async () => {
     await navigateToDashPage(page, 'cron', 'schedules', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -69,7 +69,7 @@ test.describe('UI - cron (full functional)', () => {
   // Phase 3: Full functional CRUD test (E2E-UI-Full-8)
   // ════════════════════════════════════════════════════════════════════
 
-  test('cron/schedules - create schedule, verify in UI + CLI', async () => {
+  test('cron/schedules - create schedule, verify in UI + CLI', { annotation: { type: 'subtitle', description: 'Scheduled work that does not fire, or fires twice, is either an outage or a duplicate charge.' } }, async () => {
     const domain = `e2e-${RUN_ID}`;
     const schedulesUrl = `${URLs.dash}/#/sentin8-cron/schedules?env=${envId}`;
 

@@ -18,14 +18,14 @@ test.describe.configure({ mode: 'serial' });
 test.describe('CLI - cron (full functional)', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
-  test('cron commands are listed in list-commands', async () => {
+  test('cron commands are listed in list-commands', { annotation: { type: 'subtitle', description: 'A schedule the operator cannot see is a job that will surprise them.' } }, async () => {
     const r = await cliListCommands();
     assertCliOk(r, 'list-commands');
     expect(r.stdout).toContain('cron:');
   });
 
   // ── Full schedule lifecycle ──
-  test('cron schedule create → list → get → pause → resume → delete', async () => {
+  test('cron schedule create → list → get → pause → resume → delete', { annotation: { type: 'subtitle', description: 'A schedule the operator cannot see is a job that will surprise them.' } }, async () => {
     const domain = 'e2e';
     // Standard 5-field cron (cron design §4.2a): minute hour dom month dow.
     // A 6-field (seconds-inclusive) expression is rejected with 400.
@@ -95,7 +95,7 @@ test.describe('CLI - cron (full functional)', () => {
   });
 
   // ── Job + DLQ reads ──
-  test('cron job list + dlq list', async () => {
+  test('cron job list + dlq list', { annotation: { type: 'subtitle', description: 'A schedule the operator cannot see is a job that will surprise them.' } }, async () => {
     const r1 = await cliDo('cron', 'job', 'list');
     assertCliDispatched(r1, 'cron job list');
 

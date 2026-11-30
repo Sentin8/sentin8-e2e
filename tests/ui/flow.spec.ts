@@ -30,7 +30,7 @@ test.describe('UI - flow (full functional)', () => {
   });
   test.afterAll(async () => { await context?.close(); });
 
-  test('flow/overview - render, summary cards', async () => {
+  test('flow/overview - render, summary cards', { annotation: { type: 'subtitle', description: 'A workflow that stalls without an audit trail leaves the business unable to explain what happened to a request.' } }, async () => {
     await navigateToDashPage(page, 'flow', 'overview', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -42,7 +42,7 @@ test.describe('UI - flow (full functional)', () => {
     assertCliOk(r, 'flow overview (CLI verify)');
   });
 
-  test('flow/workflows - list workflows', async () => {
+  test('flow/workflows - list workflows', { annotation: { type: 'subtitle', description: 'A workflow that stalls without an audit trail leaves the business unable to explain what happened to a request.' } }, async () => {
     await navigateToDashPage(page, 'flow', 'workflows', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -54,7 +54,7 @@ test.describe('UI - flow (full functional)', () => {
     assertCliOk(r, 'flow workflows (CLI verify)');
   });
 
-  test('flow/steps - list step executions', async () => {
+  test('flow/steps - list step executions', { annotation: { type: 'subtitle', description: 'A workflow that stalls without an audit trail leaves the business unable to explain what happened to a request.' } }, async () => {
     await navigateToDashPage(page, 'flow', 'steps', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -71,7 +71,7 @@ test.describe('UI - flow (full functional)', () => {
   // Phase 3: Full functional CRUD test - create workflow
   // ════════════════════════════════════════════════════════════════════
 
-  test('flow/workflows - create workflow, verify in UI + CLI', async () => {
+  test('flow/workflows - create workflow, verify in UI + CLI', { annotation: { type: 'subtitle', description: 'A workflow that stalls without an audit trail leaves the business unable to explain what happened to a request.' } }, async () => {
     const logicId = `e2e-logic-${RUN_ID}`;
     const workflowsUrl = `${URLs.dash}/#/flow/workflows?env=${envId}`;
     const logicJson = JSON.stringify({ logic_id: logicId, version: 1, steps: [{ name: 'step1', kind: 'noop' }] });

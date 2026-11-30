@@ -18,13 +18,13 @@ test.describe.configure({ mode: 'serial' });
 test.describe('CLI - stat (full functional)', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
-  test('stat commands are listed in list-commands', async () => {
+  test('stat commands are listed in list-commands', { annotation: { type: 'subtitle', description: 'Metrics an operator cannot retrieve are metrics that cannot drive a decision.' } }, async () => {
     const r = await cliListCommands();
     assertCliOk(r, 'list-commands');
     expect(r.stdout).toContain('stat:');
   });
 
-  test('stat property create → list → get → update → delete', async () => {
+  test('stat property create → list → get → update → delete', { annotation: { type: 'subtitle', description: 'Metrics an operator cannot retrieve are metrics that cannot drive a decision.' } }, async () => {
     const name = `E2E Property ${RUN_ID}`;
     const slug = `e2e-prop-${RUN_ID}`;
 
@@ -67,7 +67,7 @@ test.describe('CLI - stat (full functional)', () => {
     }
   });
 
-  test('stat account list', async () => {
+  test('stat account list', { annotation: { type: 'subtitle', description: 'Metrics an operator cannot retrieve are metrics that cannot drive a decision.' } }, async () => {
     const r = await cliDo('stat', 'account', 'list');
     assertCliDispatched(r, 'stat account list');
   });

@@ -33,7 +33,7 @@ test.describe('UI - secrets (admin lifecycle)', () => {
   });
   test.afterAll(async () => { await context?.close(); });
 
-  test('secrets/overview - page renders', async () => {
+  test('secrets/overview - page renders', { annotation: { type: 'subtitle', description: 'A secret that surfaces, or cannot be rotated, is a breach waiting for its trigger.' } }, async () => {
     await navigateToDashPage(page, 'secrets', 'overview', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -41,7 +41,7 @@ test.describe('UI - secrets (admin lifecycle)', () => {
     strict.assertNoFailures();
   });
 
-  test('secrets - create via UI form, verify in list + CLI', async () => {
+  test('secrets - create via UI form, verify in list + CLI', { annotation: { type: 'subtitle', description: 'A secret that surfaces, or cannot be rotated, is a breach waiting for its trigger.' } }, async () => {
     // Create via the admin UI form (like a human).
     await sduiCreateViaForm(page, `${URLs.dash}/#/sentin8-secrets/secrets/new?env=${envId}`, 'Add Secret', [
       { label: 'Secret Name', value: SECRET_NAME() },
@@ -57,7 +57,7 @@ test.describe('UI - secrets (admin lifecycle)', () => {
     assertCliOk(r, 'secrets list (CLI verify)');
   });
 
-  test('secrets - metadata responses never leak the value', async () => {
+  test('secrets - metadata responses never leak the value', { annotation: { type: 'subtitle', description: 'A secret that surfaces, or cannot be rotated, is a breach waiting for its trigger.' } }, async () => {
     const r = await cliCall('secrets', 'GET', '/v1/admin/secrets', undefined, envId);
     assertCliOk(r, 'secrets metadata (CLI verify)');
     const body = typeof r === 'string' ? r : JSON.stringify(r);

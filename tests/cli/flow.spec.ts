@@ -18,13 +18,13 @@ test.describe.configure({ mode: 'serial' });
 test.describe('CLI - flow (full functional)', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
-  test('flow commands are listed in list-commands', async () => {
+  test('flow commands are listed in list-commands', { annotation: { type: 'subtitle', description: 'A workflow the operator cannot inspect is a process the business cannot defend.' } }, async () => {
     const r = await cliListCommands();
     assertCliOk(r, 'list-commands');
     expect(r.stdout).toContain('flow:');
   });
 
-  test('flow workflow create → list → get → cancel', async () => {
+  test('flow workflow create → list → get → cancel', { annotation: { type: 'subtitle', description: 'A workflow the operator cannot inspect is a process the business cannot defend.' } }, async () => {
     const domain = 'e2e';
     const logicId = `e2e-logic-${RUN_ID}`;
 

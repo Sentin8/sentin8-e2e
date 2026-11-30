@@ -19,14 +19,14 @@ test.describe.configure({ mode: 'serial' });
 test.describe('CLI - auth (full functional)', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
-  test('auth commands are listed in list-commands', async () => {
+  test('auth commands are listed in list-commands', { annotation: { type: 'subtitle', description: 'The CLI is an operator surface trusted as much as the UI, so a divergence between them is a hole either way.' } }, async () => {
     const r = await cliListCommands();
     assertCliOk(r, 'list-commands');
     expect(r.stdout).toContain('auth:');
   });
 
   // ── User lifecycle ──
-  test('auth user create → get → list → archive', async () => {
+  test('auth user create → get → list → archive', { annotation: { type: 'subtitle', description: 'The CLI is an operator surface trusted as much as the UI, so a divergence between them is a hole either way.' } }, async () => {
     const email = `e2e+${RUN_ID}@a.co`;
     const r1 = await cliDo('auth', 'user', 'create', {
       email, password: 'Test1234!', first_name: 'E2E', last_name: 'User',
@@ -50,7 +50,7 @@ test.describe('CLI - auth (full functional)', () => {
   });
 
   // ── Role lifecycle ──
-  test('auth role create → list → get → delete', async () => {
+  test('auth role create → list → get → delete', { annotation: { type: 'subtitle', description: 'The CLI is an operator surface trusted as much as the UI, so a divergence between them is a hole either way.' } }, async () => {
     const name = `e2e-role-${RUN_ID}`;
     const r1 = await cliDo('auth', 'role', 'create', { name, permissions: '[]' });
     assertCliDispatched(r1, 'auth role create');
@@ -71,7 +71,7 @@ test.describe('CLI - auth (full functional)', () => {
   });
 
   // ── Group lifecycle ──
-  test('auth group create → list → get → delete', async () => {
+  test('auth group create → list → get → delete', { annotation: { type: 'subtitle', description: 'The CLI is an operator surface trusted as much as the UI, so a divergence between them is a hole either way.' } }, async () => {
     const name = `e2e-group-${RUN_ID}`;
     const r1 = await cliDo('auth', 'group', 'create', { name });
     assertCliDispatched(r1, 'auth group create');
@@ -94,7 +94,7 @@ test.describe('CLI - auth (full functional)', () => {
   });
 
   // ── API key lifecycle ──
-  test('auth api-key create → list → revoke', async () => {
+  test('auth api-key create → list → revoke', { annotation: { type: 'subtitle', description: 'The CLI is an operator surface trusted as much as the UI, so a divergence between them is a hole either way.' } }, async () => {
     const name = `e2e-key-${RUN_ID}`;
     const r1 = await cliDo('auth', 'api-key', 'create', {
       name, env_id: '00000000-0000-0000-0000-000000000002',
@@ -115,7 +115,7 @@ test.describe('CLI - auth (full functional)', () => {
   });
 
   // ── Read-only endpoints ──
-  test('auth session list + audit list + membership list + connection list', async () => {
+  test('auth session list + audit list + membership list + connection list', { annotation: { type: 'subtitle', description: 'The CLI is an operator surface trusted as much as the UI, so a divergence between them is a hole either way.' } }, async () => {
     const r1 = await cliDo('auth', 'session', 'list');
     assertCliDispatched(r1, 'auth session list');
 
@@ -130,7 +130,7 @@ test.describe('CLI - auth (full functional)', () => {
   });
 
   // ── 25.3.5 - CLI signup creates user → verify via `auth user list` → cleanup ──
-  test('auth signup - CLI signup creates user, verify in list, cleanup', async () => {
+  test('auth signup - CLI signup creates user, verify in list, cleanup', { annotation: { type: 'subtitle', description: 'The CLI is an operator surface trusted as much as the UI, so a divergence between them is a hole either way.' } }, async () => {
     const email = `e2e-signup-${RUN_ID}@a.co`;
     // CLI signup (unauthenticated surface - creates the user).
     const r1 = await runCli([

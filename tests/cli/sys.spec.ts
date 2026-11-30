@@ -22,14 +22,14 @@ test.describe.configure({ mode: 'serial' });
 test.describe('CLI - sys (full functional)', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
-  test('sys commands are listed in list-commands', async () => {
+  test('sys commands are listed in list-commands', { annotation: { type: 'subtitle', description: 'Provisioning through the CLI must produce exactly what the UI produces, or the two paths disagree.' } }, async () => {
     const r = await cliListCommands();
     assertCliOk(r, 'list-commands');
     expect(r.stdout).toContain('sys:');
   });
 
   // ── Org lifecycle ──
-  test('sys org create → list → get', async () => {
+  test('sys org create → list → get', { annotation: { type: 'subtitle', description: 'Provisioning through the CLI must produce exactly what the UI produces, or the two paths disagree.' } }, async () => {
     const slug = `e2e-org-${RUN_ID}`;
     const displayName = `E2E Org ${RUN_ID}`;
     const r1 = await cliDo('sys', 'org', 'create', { slug, display_name: displayName });
@@ -49,7 +49,7 @@ test.describe('CLI - sys (full functional)', () => {
   });
 
   // ── Env lifecycle ──
-  test('sys env create → list → get', async () => {
+  test('sys env create → list → get', { annotation: { type: 'subtitle', description: 'Provisioning through the CLI must produce exactly what the UI produces, or the two paths disagree.' } }, async () => {
     // Env creation requires org membership - target the test org created
     // by globalSetup (the persona is its org-admin), not the system org.
     const orgId = getTestOrgId();
@@ -72,7 +72,7 @@ test.describe('CLI - sys (full functional)', () => {
   });
 
   // ── Service + branding + operational reads ──
-  test('sys service list + branding + bootstrap + readiness + audit', async () => {
+  test('sys service list + branding + bootstrap + readiness + audit', { annotation: { type: 'subtitle', description: 'Provisioning through the CLI must produce exactly what the UI produces, or the two paths disagree.' } }, async () => {
     // Org-scoped reads target the test org (persona is org-admin).
     // bootstrap/readiness/audit are platform-level (no org scoping).
     const testOrg = getTestOrgId();

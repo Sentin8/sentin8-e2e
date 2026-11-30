@@ -31,7 +31,7 @@ test.describe('UI - stat (full functional)', () => {
     await context?.close();
   });
 
-  test('stat/overview - render, summary cards', async () => {
+  test('stat/overview - render, summary cards', { annotation: { type: 'subtitle', description: 'Usage that is recorded but cannot be read makes billing and capacity decisions guesswork.' } }, async () => {
     await navigateToDashPage(page, 'stat', 'overview', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -43,7 +43,7 @@ test.describe('UI - stat (full functional)', () => {
     assertCliOk(r, 'stat overview (CLI verify)');
   });
 
-  test('stat/properties - render property list', async () => {
+  test('stat/properties - render property list', { annotation: { type: 'subtitle', description: 'Usage that is recorded but cannot be read makes billing and capacity decisions guesswork.' } }, async () => {
     await navigateToDashPage(page, 'stat', 'properties', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -60,7 +60,7 @@ test.describe('UI - stat (full functional)', () => {
     assertCliOk(r, 'stat properties (CLI verify)');
   });
 
-  test('stat/events - query events', async () => {
+  test('stat/events - query events', { annotation: { type: 'subtitle', description: 'Usage that is recorded but cannot be read makes billing and capacity decisions guesswork.' } }, async () => {
     await navigateToDashPage(page, 'stat', 'events', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -72,7 +72,7 @@ test.describe('UI - stat (full functional)', () => {
     assertCliOk(r, 'stat events (CLI verify)');
   });
 
-  test('stat/metrics - render metrics chart', async () => {
+  test('stat/metrics - render metrics chart', { annotation: { type: 'subtitle', description: 'Usage that is recorded but cannot be read makes billing and capacity decisions guesswork.' } }, async () => {
     await navigateToDashPage(page, 'stat', 'metrics', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -88,7 +88,7 @@ test.describe('UI - stat (full functional)', () => {
   // Phase 3: Full functional CRUD test (E2E-UI-Full-13)
   // ════════════════════════════════════════════════════════════════════
 
-  test('stat/properties - create property, verify in UI + CLI', async () => {
+  test('stat/properties - create property, verify in UI + CLI', { annotation: { type: 'subtitle', description: 'Usage that is recorded but cannot be read makes billing and capacity decisions guesswork.' } }, async () => {
     const propName = `E2E UI Prop ${RUN_ID}`;
     const slug = `e2e-ui-prop-${RUN_ID}`;
     const propsUrl = `${URLs.dash}/#/sentin8-stat/properties?env=${envId}`;

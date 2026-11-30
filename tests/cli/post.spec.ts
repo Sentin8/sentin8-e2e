@@ -18,13 +18,13 @@ test.describe.configure({ mode: 'serial' });
 test.describe('CLI - post (full functional)', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
-  test('post commands are listed in list-commands', async () => {
+  test('post commands are listed in list-commands', { annotation: { type: 'subtitle', description: 'Deliverability an operator cannot verify is deliverability they cannot promise.' } }, async () => {
     const r = await cliListCommands();
     assertCliOk(r, 'list-commands');
     expect(r.stdout).toContain('post:');
   });
 
-  test('post gateway create → list → delete', async () => {
+  test('post gateway create → list → delete', { annotation: { type: 'subtitle', description: 'Deliverability an operator cannot verify is deliverability they cannot promise.' } }, async () => {
     // 1. Create a real gateway
     const config = JSON.stringify({ host: 'localhost', port: 25 });
     const r1 = await cliDo('post', 'gateway', 'create', {
@@ -59,7 +59,7 @@ test.describe('CLI - post (full functional)', () => {
     }
   });
 
-  test('post message list', async () => {
+  test('post message list', { annotation: { type: 'subtitle', description: 'Deliverability an operator cannot verify is deliverability they cannot promise.' } }, async () => {
     const r = await cliDo('post', 'message', 'list');
     assertCliDispatched(r, 'post message list');
   });

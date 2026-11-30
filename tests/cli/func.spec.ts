@@ -22,7 +22,7 @@ test.describe.configure({ mode: 'serial' });
 test.describe('CLI - func (full functional)', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
-  test('func commands are listed in list-commands', async () => {
+  test('func commands are listed in list-commands', { annotation: { type: 'subtitle', description: 'A module registry that the CLI and the UI disagree on makes deployment nondeterministic.' } }, async () => {
     const r = await cliListCommands();
     assertCliOk(r, 'list-commands');
     expect(r.stdout).toContain('func:');
@@ -39,7 +39,7 @@ test.describe('CLI - func (full functional)', () => {
   // 7. Delete the module → verify it's gone
   // 8. List modules → verify empty (or the module is gone)
 
-  test('func module upload → list → get → validate → activate → download → delete', async () => {
+  test('func module upload → list → get → validate → activate → download → delete', { annotation: { type: 'subtitle', description: 'A module registry that the CLI and the UI disagree on makes deployment nondeterministic.' } }, async () => {
     const domain = 'e2e';
     const productId = `e2e-product-${RUN_ID}`;
     const versionLabel = `v1.0.0-${RUN_ID}`;
