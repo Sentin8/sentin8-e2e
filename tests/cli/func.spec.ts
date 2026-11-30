@@ -22,7 +22,25 @@ test.describe.configure({ mode: 'serial' });
 test.describe('CLI - func (full functional)', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
-  test('func commands are listed in list-commands', { annotation: { type: 'subtitle', description: 'A func command missing from the listing is a deployment step nobody can perform.' } }, async () => {
+  test(
+
+    'func commands are listed in list-commands',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A func command missing from the listing is a deployment step nobody can perform.',
+
+      },
+
+    },
+
+    async () => {
     const r = await cliListCommands();
     assertCliOk(r, 'list-commands');
     expect(r.stdout).toContain('func:');
@@ -39,7 +57,25 @@ test.describe('CLI - func (full functional)', () => {
   // 7. Delete the module → verify it's gone
   // 8. List modules → verify empty (or the module is gone)
 
-  test('func module upload → list → get → validate → activate → download → delete', { annotation: { type: 'subtitle', description: 'A module that cannot round-trip through upload, validate, and download is code the platform cannot trust to run.' } }, async () => {
+  test(
+
+    'func module upload → list → get → validate → activate → download → delete',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A module that cannot round-trip through upload, validate, and download is code the platform cannot trust to run.',
+
+      },
+
+    },
+
+    async () => {
     const domain = 'e2e';
     const productId = `e2e-product-${RUN_ID}`;
     const versionLabel = `v1.0.0-${RUN_ID}`;

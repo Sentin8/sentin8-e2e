@@ -37,13 +37,49 @@ function platformRootCaPath(): string {
 test.describe('CLI - acme (full functional)', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
-  test('acme commands are listed in list-commands', { annotation: { type: 'subtitle', description: 'A command the CLI advertises but cannot run is a documented capability nobody can execute.' } }, async () => {
+  test(
+
+    'acme commands are listed in list-commands',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A command the CLI advertises but cannot run is a documented capability nobody can execute.',
+
+      },
+
+    },
+
+    async () => {
     const r = await cliListCommands();
     assertCliOk(r, 'list-commands');
     expect(r.stdout).toContain('acme:');
   });
 
-  test('acme ca root - fetch and verify root CA cert', { annotation: { type: 'subtitle', description: 'A root CA the operator cannot fetch and verify is a trust anchor that cannot be audited.' } }, async () => {
+  test(
+
+    'acme ca root - fetch and verify root CA cert',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A root CA the operator cannot fetch and verify is a trust anchor that cannot be audited.',
+
+      },
+
+    },
+
+    async () => {
     const r = await cliDo('acme', 'ca', 'root');
     if (r.exitCode !== 0) {
       test.skip(true, 'acme service not reachable via proxy - skipping');
@@ -53,7 +89,25 @@ test.describe('CLI - acme (full functional)', () => {
     expect(r.stdout).toContain('-----END CERTIFICATE-----');
   });
 
-  test('acme ca intermediate - fetch and verify intermediate CA cert', { annotation: { type: 'subtitle', description: 'An intermediate the operator cannot fetch breaks the chain every leaf in the fleet depends on.' } }, async () => {
+  test(
+
+    'acme ca intermediate - fetch and verify intermediate CA cert',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'An intermediate the operator cannot fetch breaks the chain every leaf in the fleet depends on.',
+
+      },
+
+    },
+
+    async () => {
     const r = await cliDo('acme', 'ca', 'intermediate');
     if (r.exitCode !== 0) {
       test.skip(true, 'acme service not reachable via proxy - skipping');
@@ -63,7 +117,25 @@ test.describe('CLI - acme (full functional)', () => {
     expect(r.stdout).toContain('-----END CERTIFICATE-----');
   });
 
-  test('acme root CA exists in the fleet CA store', { annotation: { type: 'subtitle', description: 'If the root is not in the fleet store, every certificate the platform issues anchors to nothing.' } }, async () => {
+  test(
+
+    'acme root CA exists in the fleet CA store',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'If the root is not in the fleet store, every certificate the platform issues anchors to nothing.',
+
+      },
+
+    },
+
+    async () => {
     const caPath = platformRootCaPath();
     let localCert = '';
     try {

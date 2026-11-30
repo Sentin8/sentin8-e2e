@@ -22,7 +22,16 @@ test.describe('Cross-cutting - E2E-X', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
   // ── E2E-X-1: Authorization parity ──
-  test('CLI rejects command when caller lacks scope (auth error)', { annotation: { type: 'subtitle', description: 'If a missing scope does not produce an error, authorization is optional and every other check is theatre.' } }, async () => {
+  test(
+    'CLI rejects command when caller lacks scope (auth error)',
+    {
+      annotation: {
+        type: 'subtitle',
+        description:
+          'If a missing scope does not produce an error, authorization is optional and every other check is theatre.',
+      },
+    },
+    async () => {
     // The admin user has all scopes. To test scope rejection, we'd need
     // a user without the required scope. For now, we verify that the
     // CLI's scope check works by asserting the command dispatches (the
@@ -40,14 +49,32 @@ test.describe('Cross-cutting - E2E-X', () => {
   });
 
   // ── E2E-X-3: Delegation correctness ──
-  test('CLI whoami shows the correct user + scopes', { annotation: { type: 'subtitle', description: 'If whoami disagrees with the token\'s real identity, every subsequent action is attributed to the wrong principal.' } }, async () => {
+  test(
+    'CLI whoami shows the correct user + scopes',
+    {
+      annotation: {
+        type: 'subtitle',
+        description:
+          'If whoami disagrees with the token\'s real identity, every subsequent action is attributed to the wrong principal.',
+      },
+    },
+    async () => {
     // Verify the CLI's token has the expected claims
     const r = await cliDo('auth', 'user', 'list');
     assertCliDispatched(r, 'whoami delegation check');
   });
 
   // ── E2E-X-4: Idempotency ──
-  test('bus produce with same idempotency_key does not duplicate', { annotation: { type: 'subtitle', description: 'A duplicate on retry turns one business event into two, which downstream consumers will act on twice.' } }, async () => {
+  test(
+    'bus produce with same idempotency_key does not duplicate',
+    {
+      annotation: {
+        type: 'subtitle',
+        description:
+          'A duplicate on retry turns one business event into two, which downstream consumers will act on twice.',
+      },
+    },
+    async () => {
     const streamFamily = `e2e-idempotency-${RUN_ID}`;
     const payload = JSON.stringify({ test: 'idempotency' });
 
@@ -77,7 +104,16 @@ test.describe('Cross-cutting - E2E-X', () => {
   });
 
   // ── E2E-X-5: CI wiring ──
-  test('Makefile targets exist (e2e-cli, e2e-ui)', { annotation: { type: 'subtitle', description: 'A missing make target means the suite cannot be run the documented way, so CI and developers drift apart.' } }, async () => {
+  test(
+    'Makefile targets exist (e2e-cli, e2e-ui)',
+    {
+      annotation: {
+        type: 'subtitle',
+        description:
+          'A missing make target means the suite cannot be run the documented way, so CI and developers drift apart.',
+      },
+    },
+    async () => {
     // Verify the test commands are defined in package.json
     const r = await cliListCommands();
     assertCliOk(r, 'list-commands (CI wiring)');

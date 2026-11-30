@@ -127,6 +127,7 @@ test.describe('CLI - push and sign contracts', () => {
           },
         ],
         signers: [`cli-signer+${RUN_ID}@a.co`],
+        signature_level: 'ades',
         idempotency_key: key,
       };
 
@@ -157,6 +158,7 @@ test.describe('CLI - push and sign contracts', () => {
           title: `cli evidence ${RUN_ID}`,
           documents: [{ ref: 'storage://e2e/e.pdf', name: 'e.pdf', hash: 'sha256:22' }],
           signers: [`evidence+${RUN_ID}@a.co`],
+          signature_level: 'ades',
           idempotency_key: `evidence-${RUN_ID}`,
         },
         envId,
@@ -170,7 +172,7 @@ test.describe('CLI - push and sign contracts', () => {
   );
 
   test(
-    'sign - the admin request and overview endpoints answer',
+    'sign - the operator queue and SDUI pages answer',
     {
       annotation: {
         type: 'subtitle',
@@ -179,9 +181,11 @@ test.describe('CLI - push and sign contracts', () => {
       },
     },
     async () => {
-      assertCliOk(await cliCall('sign', 'GET', '/v1/admin/overview', undefined, envId), 'sign overview');
-      assertCliOk(await cliCall('sign', 'GET', '/v1/admin/requests', undefined, envId), 'sign requests');
-      assertCliOk(await cliCall('sign', 'GET', '/v1/admin/settings', undefined, envId), 'sign settings');
+      assertCliOk(await cliCall('sign', 'GET', '/v1/admin/requests', undefined, envId), 'sign request queue');
+      // The overview and settings pages are SDUI renderings, not data
+      // resources; they are asserted through /v1/admin/ui/{page} below.
+      assertCliOk(await cliCall('sign', 'GET', '/v1/admin/ui/overview', undefined, envId), 'sign overview SDUI');
+      assertCliOk(await cliCall('sign', 'GET', '/v1/admin/ui/settings', undefined, envId), 'sign settings SDUI');
     },
   );
 });

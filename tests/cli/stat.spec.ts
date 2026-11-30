@@ -18,13 +18,49 @@ test.describe.configure({ mode: 'serial' });
 test.describe('CLI - stat (full functional)', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
-  test('stat commands are listed in list-commands', { annotation: { type: 'subtitle', description: 'A stat command missing from the listing is a metrics operation nobody can discover.' } }, async () => {
+  test(
+
+    'stat commands are listed in list-commands',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A stat command missing from the listing is a metrics operation nobody can discover.',
+
+      },
+
+    },
+
+    async () => {
     const r = await cliListCommands();
     assertCliOk(r, 'list-commands');
     expect(r.stdout).toContain('stat:');
   });
 
-  test('stat property create → list → get → update → delete', { annotation: { type: 'subtitle', description: 'A property that cannot be updated changes the meaning of every metric already collected under it.' } }, async () => {
+  test(
+
+    'stat property create → list → get → update → delete',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A property that cannot be updated changes the meaning of every metric already collected under it.',
+
+      },
+
+    },
+
+    async () => {
     const name = `E2E Property ${RUN_ID}`;
     const slug = `e2e-prop-${RUN_ID}`;
 
@@ -67,7 +103,25 @@ test.describe('CLI - stat (full functional)', () => {
     }
   });
 
-  test('stat account list', { annotation: { type: 'subtitle', description: 'An account list that does not answer leaves usage unattributable to the tenant that incurred it.' } }, async () => {
+  test(
+
+    'stat account list',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'An account list that does not answer leaves usage unattributable to the tenant that incurred it.',
+
+      },
+
+    },
+
+    async () => {
     const r = await cliDo('stat', 'account', 'list');
     assertCliDispatched(r, 'stat account list');
   });

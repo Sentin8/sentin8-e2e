@@ -40,7 +40,16 @@ test.describe('Bidirectional proof - auth', () => {
   });
 
   // ── Direction A: UI creates user → CLI verifies ──
-  test('UI creates user → CLI auth user list shows it', { annotation: { type: 'subtitle', description: 'If the UI and the CLI disagree about a user who exists, one surface will authorise access the other denies.' } }, async () => {
+  test(
+    'UI creates user → CLI auth user list shows it',
+    {
+      annotation: {
+        type: 'subtitle',
+        description:
+          'If the UI and the CLI disagree about a user who exists, one surface will authorise access the other denies.',
+      },
+    },
+    async () => {
     const email = `bidir-ui+${RUN_ID}@a.co`;
     // Navigate to Auth → Users in the Dash
     await page.goto(`${URLs.dash}/#/auth/users?env=${SYS_ENV}`, { waitUntil: 'domcontentloaded' });
@@ -57,7 +66,16 @@ test.describe('Bidirectional proof - auth', () => {
   });
 
   // ── Direction B: CLI creates user → UI verifies ──
-  test('CLI creates user → UI users page shows it', { annotation: { type: 'subtitle', description: 'A user created by the CLI must appear in the UI, or an operator sees a directory that is missing people who can log in.' } }, async () => {
+  test(
+    'CLI creates user → UI users page shows it',
+    {
+      annotation: {
+        type: 'subtitle',
+        description:
+          'A user created by the CLI must appear in the UI, or an operator sees a directory that is missing people who can log in.',
+      },
+    },
+    async () => {
     const email = `bidir-cli+${RUN_ID}@a.co`;
     // Create via CLI
     const r1 = await cliDo('auth', 'user', 'create', {

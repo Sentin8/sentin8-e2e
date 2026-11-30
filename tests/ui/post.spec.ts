@@ -29,7 +29,25 @@ test.describe('UI - post (full functional)', () => {
   });
   test.afterAll(async () => { await context?.close(); });
 
-  test('post/messages - list messages', { annotation: { type: 'subtitle', description: 'A message list that does not render leaves sent mail untraceable at the tenant level.' } }, async () => {
+  test(
+
+    'post/messages - list messages',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A message list that does not render leaves sent mail untraceable at the tenant level.',
+
+      },
+
+    },
+
+    async () => {
     await navigateToDashPage(page, 'post', 'messages', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -41,7 +59,25 @@ test.describe('UI - post (full functional)', () => {
     assertCliOk(r, 'post messages (CLI verify)');
   });
 
-  test('post/gateways - list gateways', { annotation: { type: 'subtitle', description: 'A gateway list that does not render hides the identities the tenant sends mail as.' } }, async () => {
+  test(
+
+    'post/gateways - list gateways',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A gateway list that does not render hides the identities the tenant sends mail as.',
+
+      },
+
+    },
+
+    async () => {
     await navigateToDashPage(page, 'post', 'gateways', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -53,7 +89,25 @@ test.describe('UI - post (full functional)', () => {
     assertCliOk(r, 'post gateways (CLI verify)');
   });
 
-  test('post/dlq - list dead-lettered messages', { annotation: { type: 'subtitle', description: 'A dead-letter view that does not render is mail that failed and nobody knows.' } }, async () => {
+  test(
+
+    'post/dlq - list dead-lettered messages',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A dead-letter view that does not render is mail that failed and nobody knows.',
+
+      },
+
+    },
+
+    async () => {
     await navigateToDashPage(page, 'post', 'dlq', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -69,7 +123,25 @@ test.describe('UI - post (full functional)', () => {
   // Phase 3: Full functional CRUD test (E2E-UI-Full-12)
   // ════════════════════════════════════════════════════════════════════
 
-  test('post/gateways - create gateway, verify in UI + CLI', { annotation: { type: 'subtitle', description: 'A gateway created in the UI must be visible to the CLI, or sending identities drift between surfaces.' } }, async () => {
+  test(
+
+    'post/gateways - create gateway, verify in UI + CLI',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A gateway created in the UI must be visible to the CLI, or sending identities drift between surfaces.',
+
+      },
+
+    },
+
+    async () => {
     const provider = `e2e-smtp-${RUN_ID}`;
     const gatewaysUrl = `${URLs.dash}/#/sentin8-post/gateways?env=${envId}`;
 

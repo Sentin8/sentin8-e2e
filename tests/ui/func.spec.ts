@@ -30,7 +30,25 @@ test.describe('UI - func (full functional)', () => {
   });
   test.afterAll(async () => { await context?.close(); });
 
-  test('func/overview - render, summary cards', { annotation: { type: 'subtitle', description: 'A functions overview that does not render hides executions and failures from the operator.' } }, async () => {
+  test(
+
+    'func/overview - render, summary cards',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A functions overview that does not render hides executions and failures from the operator.',
+
+      },
+
+    },
+
+    async () => {
     await navigateToDashPage(page, 'func', 'overview', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -43,7 +61,25 @@ test.describe('UI - func (full functional)', () => {
     assertCliOk(r, 'func overview (CLI verify)');
   });
 
-  test('func/versions - list module versions', { annotation: { type: 'subtitle', description: 'A version list that does not render leaves live code nobody can identify or roll back.' } }, async () => {
+  test(
+
+    'func/versions - list module versions',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A version list that does not render leaves live code nobody can identify or roll back.',
+
+      },
+
+    },
+
+    async () => {
     await navigateToDashPage(page, 'func', 'versions', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     // Versions page may be empty (no modules uploaded) - that's OK;
@@ -61,7 +97,25 @@ test.describe('UI - func (full functional)', () => {
   // Phase 3: Full functional CRUD test - upload WASM module
   // ════════════════════════════════════════════════════════════════════
 
-  test('func/versions - upload module, verify in UI + CLI', { annotation: { type: 'subtitle', description: 'A module uploaded in the UI must be visible to the CLI, or deployment state is unverifiable.' } }, async () => {
+  test(
+
+    'func/versions - upload module, verify in UI + CLI',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A module uploaded in the UI must be visible to the CLI, or deployment state is unverifiable.',
+
+      },
+
+    },
+
+    async () => {
     const moduleId = `e2e-mod-${RUN_ID}`;
     const versionsUrl = `${URLs.dash}/#/sentin8-func/versions?env=${envId}`;
     // Minimal valid WASM module (magic + version, empty function).

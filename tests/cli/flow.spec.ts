@@ -18,13 +18,49 @@ test.describe.configure({ mode: 'serial' });
 test.describe('CLI - flow (full functional)', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
-  test('flow commands are listed in list-commands', { annotation: { type: 'subtitle', description: 'A flow command missing from the listing is a workflow operation operators cannot reach.' } }, async () => {
+  test(
+
+    'flow commands are listed in list-commands',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A flow command missing from the listing is a workflow operation operators cannot reach.',
+
+      },
+
+    },
+
+    async () => {
     const r = await cliListCommands();
     assertCliOk(r, 'list-commands');
     expect(r.stdout).toContain('flow:');
   });
 
-  test('flow workflow create → list → get → cancel', { annotation: { type: 'subtitle', description: 'A workflow that cannot be cancelled is a process holding resources after the business abandoned it.' } }, async () => {
+  test(
+
+    'flow workflow create → list → get → cancel',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A workflow that cannot be cancelled is a process holding resources after the business abandoned it.',
+
+      },
+
+    },
+
+    async () => {
     const domain = 'e2e';
     const logicId = `e2e-logic-${RUN_ID}`;
 

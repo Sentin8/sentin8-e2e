@@ -31,7 +31,25 @@ test.describe('UI - stat (full functional)', () => {
     await context?.close();
   });
 
-  test('stat/overview - render, summary cards', { annotation: { type: 'subtitle', description: 'A usage overview that does not render makes billing and capacity decisions blind.' } }, async () => {
+  test(
+
+    'stat/overview - render, summary cards',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A usage overview that does not render makes billing and capacity decisions blind.',
+
+      },
+
+    },
+
+    async () => {
     await navigateToDashPage(page, 'stat', 'overview', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -43,7 +61,25 @@ test.describe('UI - stat (full functional)', () => {
     assertCliOk(r, 'stat overview (CLI verify)');
   });
 
-  test('stat/properties - render property list', { annotation: { type: 'subtitle', description: 'A property list that does not render means metrics cannot be traced to the property they measure.' } }, async () => {
+  test(
+
+    'stat/properties - render property list',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A property list that does not render means metrics cannot be traced to the property they measure.',
+
+      },
+
+    },
+
+    async () => {
     await navigateToDashPage(page, 'stat', 'properties', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -60,7 +96,25 @@ test.describe('UI - stat (full functional)', () => {
     assertCliOk(r, 'stat properties (CLI verify)');
   });
 
-  test('stat/events - query events', { annotation: { type: 'subtitle', description: 'Event queries that do not render leave the raw material for every metric unreadable.' } }, async () => {
+  test(
+
+    'stat/events - query events',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'Event queries that do not render leave the raw material for every metric unreadable.',
+
+      },
+
+    },
+
+    async () => {
     await navigateToDashPage(page, 'stat', 'events', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -72,7 +126,25 @@ test.describe('UI - stat (full functional)', () => {
     assertCliOk(r, 'stat events (CLI verify)');
   });
 
-  test('stat/metrics - render metrics chart', { annotation: { type: 'subtitle', description: 'A metrics chart that does not render is usage data nobody can act on.' } }, async () => {
+  test(
+
+    'stat/metrics - render metrics chart',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A metrics chart that does not render is usage data nobody can act on.',
+
+      },
+
+    },
+
+    async () => {
     await navigateToDashPage(page, 'stat', 'metrics', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -88,7 +160,25 @@ test.describe('UI - stat (full functional)', () => {
   // Phase 3: Full functional CRUD test (E2E-UI-Full-13)
   // ════════════════════════════════════════════════════════════════════
 
-  test('stat/properties - create property, verify in UI + CLI', { annotation: { type: 'subtitle', description: 'A property created in the UI must be visible to the CLI, or emission targets diverge.' } }, async () => {
+  test(
+
+    'stat/properties - create property, verify in UI + CLI',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A property created in the UI must be visible to the CLI, or emission targets diverge.',
+
+      },
+
+    },
+
+    async () => {
     const propName = `E2E UI Prop ${RUN_ID}`;
     const slug = `e2e-ui-prop-${RUN_ID}`;
     const propsUrl = `${URLs.dash}/#/sentin8-stat/properties?env=${envId}`;

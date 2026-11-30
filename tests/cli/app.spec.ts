@@ -18,14 +18,41 @@ test.describe.configure({ mode: 'serial' });
 test.describe('CLI - app (full functional)', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
-  test('app commands are listed in list-commands', { annotation: { type: 'subtitle', description: 'An app command missing from the listing is a store operation operators believe is impossible.' } }, async () => {
+  test(
+
+    'app commands are listed in list-commands',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'An app command missing from the listing is a store operation operators believe is impossible.',
+
+      },
+
+    },
+
+    async () => {
     const r = await cliListCommands();
     assertCliOk(r, 'list-commands');
     expect(r.stdout).toContain('app:');
   });
 
   // ── Listing lifecycle ──
-  test('app store create → list → get → archive', { annotation: { type: 'subtitle', description: 'A listing that cannot be created, read, or archived leaves tenants unable to install or retire an app.' } }, async () => {
+  test(
+    'app store create → list → get → archive',
+    {
+      annotation: {
+        type: 'subtitle',
+        description:
+          'A listing that cannot be created, read, or archived leaves tenants unable to install or retire an app.',
+      },
+    },
+    async () => {
     const appName = `E2E App ${RUN_ID}`;
     const appSlug = `e2e-app-${RUN_ID}`;
     const oauthDefaults = JSON.stringify({
@@ -70,7 +97,25 @@ test.describe('CLI - app (full functional)', () => {
     }
   });
 
-  test('app instance get (non-existent → error)', { annotation: { type: 'subtitle', description: 'Requesting an instance that does not exist must fail: a silent empty answer hides a provisioning mistake.' } }, async () => {
+  test(
+
+    'app instance get (non-existent → error)',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'Requesting an instance that does not exist must fail: a silent empty answer hides a provisioning mistake.',
+
+      },
+
+    },
+
+    async () => {
     const r = await cliDo('app', 'instance', 'get', { id: '00000000-0000-0000-0000-000000000000' });
     // Expect non-zero exit (not found)
     expect(r.exitCode).not.toBe(0);

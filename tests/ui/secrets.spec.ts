@@ -33,7 +33,25 @@ test.describe('UI - secrets (admin lifecycle)', () => {
   });
   test.afterAll(async () => { await context?.close(); });
 
-  test('secrets/overview - page renders', { annotation: { type: 'subtitle', description: 'A secrets overview that does not render hides the credential inventory the tenant must rotate.' } }, async () => {
+  test(
+
+    'secrets/overview - page renders',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A secrets overview that does not render hides the credential inventory the tenant must rotate.',
+
+      },
+
+    },
+
+    async () => {
     await navigateToDashPage(page, 'secrets', 'overview', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -41,7 +59,25 @@ test.describe('UI - secrets (admin lifecycle)', () => {
     strict.assertNoFailures();
   });
 
-  test('secrets - create via UI form, verify in list + CLI', { annotation: { type: 'subtitle', description: 'A secret created in the UI must be visible to the CLI, or rotation tooling works from a stale list.' } }, async () => {
+  test(
+
+    'secrets - create via UI form, verify in list + CLI',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A secret created in the UI must be visible to the CLI, or rotation tooling works from a stale list.',
+
+      },
+
+    },
+
+    async () => {
     // Create via the admin UI form (like a human).
     await sduiCreateViaForm(page, `${URLs.dash}/#/sentin8-secrets/secrets/new?env=${envId}`, 'Add Secret', [
       { label: 'Secret Name', value: SECRET_NAME() },
@@ -57,7 +93,25 @@ test.describe('UI - secrets (admin lifecycle)', () => {
     assertCliOk(r, 'secrets list (CLI verify)');
   });
 
-  test('secrets - metadata responses never leak the value', { annotation: { type: 'subtitle', description: 'If a metadata response carries the value, every audit log and support screenshot becomes a breach.' } }, async () => {
+  test(
+
+    'secrets - metadata responses never leak the value',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'If a metadata response carries the value, every audit log and support screenshot becomes a breach.',
+
+      },
+
+    },
+
+    async () => {
     const r = await cliCall('secrets', 'GET', '/v1/admin/secrets', undefined, envId);
     assertCliOk(r, 'secrets metadata (CLI verify)');
     const body = typeof r === 'string' ? r : JSON.stringify(r);

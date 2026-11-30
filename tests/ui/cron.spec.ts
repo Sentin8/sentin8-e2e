@@ -29,7 +29,25 @@ test.describe('UI - cron (full functional)', () => {
   });
   test.afterAll(async () => { await context?.close(); });
 
-  test('cron/overview - render, summary cards', { annotation: { type: 'subtitle', description: 'A cron overview that does not render hides whether scheduled work is running or silently stopped.' } }, async () => {
+  test(
+
+    'cron/overview - render, summary cards',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A cron overview that does not render hides whether scheduled work is running or silently stopped.',
+
+      },
+
+    },
+
+    async () => {
     await navigateToDashPage(page, 'cron', 'overview', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -41,7 +59,25 @@ test.describe('UI - cron (full functional)', () => {
     assertCliOk(r, 'cron overview (CLI verify)');
   });
 
-  test('cron/jobs - list job runs', { annotation: { type: 'subtitle', description: 'Job-run history is the only evidence that a schedule ever fired.' } }, async () => {
+  test(
+
+    'cron/jobs - list job runs',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'Job-run history is the only evidence that a schedule ever fired.',
+
+      },
+
+    },
+
+    async () => {
     await navigateToDashPage(page, 'cron', 'jobs', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -53,7 +89,25 @@ test.describe('UI - cron (full functional)', () => {
     assertCliOk(r, 'cron jobs (CLI verify)');
   });
 
-  test('cron/schedules - list schedules', { annotation: { type: 'subtitle', description: 'A schedule list that does not render leaves recurring work nobody can confirm exists.' } }, async () => {
+  test(
+
+    'cron/schedules - list schedules',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A schedule list that does not render leaves recurring work nobody can confirm exists.',
+
+      },
+
+    },
+
+    async () => {
     await navigateToDashPage(page, 'cron', 'schedules', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -69,7 +123,25 @@ test.describe('UI - cron (full functional)', () => {
   // Phase 3: Full functional CRUD test (E2E-UI-Full-8)
   // ════════════════════════════════════════════════════════════════════
 
-  test('cron/schedules - create schedule, verify in UI + CLI', { annotation: { type: 'subtitle', description: 'A schedule created in the UI must be visible to the CLI, or operators cannot verify what will run tonight.' } }, async () => {
+  test(
+
+    'cron/schedules - create schedule, verify in UI + CLI',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A schedule created in the UI must be visible to the CLI, or operators cannot verify what will run tonight.',
+
+      },
+
+    },
+
+    async () => {
     const domain = `e2e-${RUN_ID}`;
     const schedulesUrl = `${URLs.dash}/#/sentin8-cron/schedules?env=${envId}`;
 

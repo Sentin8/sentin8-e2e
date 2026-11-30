@@ -80,6 +80,7 @@ test.describe('UI - sign (request lifecycle, evidence, operator views)', () => {
             },
           ],
           signers: [signer],
+          signature_level: 'ades',
           // The idempotency key makes a re-run of this scenario converge on the
           // same request rather than creating a duplicate.
           idempotency_key: `e2e-${RUN_ID}-sign`,
@@ -165,8 +166,8 @@ test.describe('UI - sign (request lifecycle, evidence, operator views)', () => {
       expect((await getFlutterTexts(page)).length).toBeGreaterThan(0);
       strict.assertNoFailures();
 
-      const r = await cliCall('sign', 'GET', '/v1/admin/overview', undefined, envId);
-      assertCliOk(r, 'sign overview admin data');
+      const r = await cliCall('sign', 'GET', '/v1/admin/ui/overview', undefined, envId);
+      assertCliOk(r, 'sign overview SDUI page');
     },
   );
 
@@ -207,8 +208,8 @@ test.describe('UI - sign (request lifecycle, evidence, operator views)', () => {
       expect((await getFlutterTexts(page)).length).toBeGreaterThan(0);
       strict.assertNoFailures();
 
-      const r = await cliCall('sign', 'GET', '/v1/admin/settings', undefined, envId);
-      assertCliOk(r, 'sign settings admin data');
+      const r = await cliCall('sign', 'GET', '/v1/admin/ui/settings', undefined, envId);
+      assertCliOk(r, 'sign settings SDUI page');
     },
   );
 });

@@ -30,7 +30,25 @@ test.describe('UI - flow (full functional)', () => {
   });
   test.afterAll(async () => { await context?.close(); });
 
-  test('flow/overview - render, summary cards', { annotation: { type: 'subtitle', description: 'A workflow overview that does not render hides stuck processes until a customer complains.' } }, async () => {
+  test(
+
+    'flow/overview - render, summary cards',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A workflow overview that does not render hides stuck processes until a customer complains.',
+
+      },
+
+    },
+
+    async () => {
     await navigateToDashPage(page, 'flow', 'overview', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -42,7 +60,25 @@ test.describe('UI - flow (full functional)', () => {
     assertCliOk(r, 'flow overview (CLI verify)');
   });
 
-  test('flow/workflows - list workflows', { annotation: { type: 'subtitle', description: 'A workflow list that does not render leaves in-flight business processes invisible.' } }, async () => {
+  test(
+
+    'flow/workflows - list workflows',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A workflow list that does not render leaves in-flight business processes invisible.',
+
+      },
+
+    },
+
+    async () => {
     await navigateToDashPage(page, 'flow', 'workflows', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -54,7 +90,25 @@ test.describe('UI - flow (full functional)', () => {
     assertCliOk(r, 'flow workflows (CLI verify)');
   });
 
-  test('flow/steps - list step executions', { annotation: { type: 'subtitle', description: 'Step executions are the only record of where a stalled workflow actually stopped.' } }, async () => {
+  test(
+
+    'flow/steps - list step executions',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'Step executions are the only record of where a stalled workflow actually stopped.',
+
+      },
+
+    },
+
+    async () => {
     await navigateToDashPage(page, 'flow', 'steps', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -71,7 +125,25 @@ test.describe('UI - flow (full functional)', () => {
   // Phase 3: Full functional CRUD test - create workflow
   // ════════════════════════════════════════════════════════════════════
 
-  test('flow/workflows - create workflow, verify in UI + CLI', { annotation: { type: 'subtitle', description: 'A workflow created in the UI must be visible to the CLI, or automation cannot reason about it.' } }, async () => {
+  test(
+
+    'flow/workflows - create workflow, verify in UI + CLI',
+
+    {
+
+      annotation: {
+
+        type: 'subtitle',
+
+        description:
+
+          'A workflow created in the UI must be visible to the CLI, or automation cannot reason about it.',
+
+      },
+
+    },
+
+    async () => {
     const logicId = `e2e-logic-${RUN_ID}`;
     const workflowsUrl = `${URLs.dash}/#/flow/workflows?env=${envId}`;
     const logicJson = JSON.stringify({ logic_id: logicId, version: 1, steps: [{ name: 'step1', kind: 'noop' }] });

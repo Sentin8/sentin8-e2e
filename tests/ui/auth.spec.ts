@@ -53,7 +53,16 @@ test.describe('UI - auth (full functional)', () => {
   test.afterAll(async () => { await context?.close(); });
 
   // ── Users page: create a real user ──
-  test('auth/users - navigate, create user, verify in list', { annotation: { type: 'subtitle', description: 'If a user cannot be created from the console, every onboarding depends on a CLI nobody in operations runs.' } }, async () => {
+  test(
+    'auth/users - navigate, create user, verify in list',
+    {
+      annotation: {
+        type: 'subtitle',
+        description:
+          'If a user cannot be created from the console, every onboarding depends on a CLI nobody in operations runs.',
+      },
+    },
+    async () => {
     await navigateToDashPage(page, 'auth', 'users', orgId, envId);
     await waitForFlutterText(page, 'Users', 4_000);
 
@@ -79,7 +88,16 @@ test.describe('UI - auth (full functional)', () => {
   });
 
   // ── Roles page: navigate and render ──
-  test('auth/roles - navigate, render', { annotation: { type: 'subtitle', description: 'A roles page that does not render leaves permission structure invisible to the people granting it.' } }, async () => {
+  test(
+    'auth/roles - navigate, render',
+    {
+      annotation: {
+        type: 'subtitle',
+        description:
+          'A roles page that does not render leaves permission structure invisible to the people granting it.',
+      },
+    },
+    async () => {
     await navigateToDashPage(page, 'auth', 'roles', orgId, envId);
     await waitForFlutterText(page, 'Role', 5_000);
     strict.assertNoFailures();
@@ -90,7 +108,16 @@ test.describe('UI - auth (full functional)', () => {
   });
 
   // ── Groups page: navigate and render ──
-  test('auth/groups - navigate, render', { annotation: { type: 'subtitle', description: 'A groups page that does not render hides the membership that actually decides access.' } }, async () => {
+  test(
+    'auth/groups - navigate, render',
+    {
+      annotation: {
+        type: 'subtitle',
+        description:
+          'A groups page that does not render hides the membership that actually decides access.',
+      },
+    },
+    async () => {
     await navigateToDashPage(page, 'auth', 'groups', orgId, envId);
     await waitForFlutterText(page, 'Group', 5_000);
     strict.assertNoFailures();
@@ -101,7 +128,16 @@ test.describe('UI - auth (full functional)', () => {
   });
 
   // ── Sessions page ──
-  test('auth/sessions - navigate, render', { annotation: { type: 'subtitle', description: 'Without a session view an operator cannot see who is currently acting in the tenant.' } }, async () => {
+  test(
+    'auth/sessions - navigate, render',
+    {
+      annotation: {
+        type: 'subtitle',
+        description:
+          'Without a session view an operator cannot see who is currently acting in the tenant.',
+      },
+    },
+    async () => {
     await navigateToDashPage(page, 'auth', 'sessions', orgId, envId);
     strict.assertNoFailures();
 
@@ -111,7 +147,16 @@ test.describe('UI - auth (full functional)', () => {
   });
 
   // ── Settings page ──
-  test('auth/settings - navigate, render', { annotation: { type: 'subtitle', description: 'Auth settings that do not render are policy nobody can inspect before changing it.' } }, async () => {
+  test(
+    'auth/settings - navigate, render',
+    {
+      annotation: {
+        type: 'subtitle',
+        description:
+          'Auth settings that do not render are policy nobody can inspect before changing it.',
+      },
+    },
+    async () => {
     await navigateToDashPage(page, 'auth', 'settings', orgId, envId);
     strict.assertNoFailures();
 
@@ -121,7 +166,16 @@ test.describe('UI - auth (full functional)', () => {
   });
 
   // ── MFA page ──
-  test('auth/mfa - navigate, render', { annotation: { type: 'subtitle', description: 'An MFA surface that does not render means second-factor enrolment cannot be managed at all.' } }, async () => {
+  test(
+    'auth/mfa - navigate, render',
+    {
+      annotation: {
+        type: 'subtitle',
+        description:
+          'An MFA surface that does not render means second-factor enrolment cannot be managed at all.',
+      },
+    },
+    async () => {
     await navigateToDashPage(page, 'auth', 'mfa', orgId, envId);
     strict.assertNoFailures();
 
@@ -131,7 +185,16 @@ test.describe('UI - auth (full functional)', () => {
   });
 
   // ── API Keys page ──
-  test('auth/api-keys - navigate, render', { annotation: { type: 'subtitle', description: 'Unrenderable key management hides long-lived credentials that should have been revoked.' } }, async () => {
+  test(
+    'auth/api-keys - navigate, render',
+    {
+      annotation: {
+        type: 'subtitle',
+        description:
+          'Unrenderable key management hides long-lived credentials that should have been revoked.',
+      },
+    },
+    async () => {
     await navigateToDashPage(page, 'auth', 'api-keys', orgId, envId);
     strict.assertNoFailures();
 
@@ -141,7 +204,16 @@ test.describe('UI - auth (full functional)', () => {
   });
 
   // ── Connections page ──
-  test('auth/connections - navigate, render', { annotation: { type: 'subtitle', description: 'A connections page that does not render hides the external identity providers the tenant depends on.' } }, async () => {
+  test(
+    'auth/connections - navigate, render',
+    {
+      annotation: {
+        type: 'subtitle',
+        description:
+          'A connections page that does not render hides the external identity providers the tenant depends on.',
+      },
+    },
+    async () => {
     await navigateToDashPage(page, 'auth', 'connections', orgId, envId);
     strict.assertNoFailures();
 
@@ -151,7 +223,16 @@ test.describe('UI - auth (full functional)', () => {
   });
 
   // ── Applications page ──
-  test('auth/applications - navigate, render', { annotation: { type: 'subtitle', description: 'Applications that cannot be seen are OAuth clients with grants nobody is reviewing.' } }, async () => {
+  test(
+    'auth/applications - navigate, render',
+    {
+      annotation: {
+        type: 'subtitle',
+        description:
+          'Applications that cannot be seen are OAuth clients with grants nobody is reviewing.',
+      },
+    },
+    async () => {
     await navigateToDashPage(page, 'auth', 'applications', orgId, envId);
     strict.assertNoFailures();
 
@@ -161,7 +242,16 @@ test.describe('UI - auth (full functional)', () => {
   });
 
   // ── Security page ──
-  test('auth/security - navigate, render', { annotation: { type: 'subtitle', description: 'A security page that does not render removes the operator\'s only window on the tenant\'s auth posture.' } }, async () => {
+  test(
+    'auth/security - navigate, render',
+    {
+      annotation: {
+        type: 'subtitle',
+        description:
+          'A security page that does not render removes the operator\'s only window on the tenant\'s auth posture.',
+      },
+    },
+    async () => {
     await navigateToDashPage(page, 'auth', 'security', orgId, envId);
     strict.assertNoFailures();
 
@@ -171,7 +261,16 @@ test.describe('UI - auth (full functional)', () => {
   });
 
   // ── Branding page (read-only) ──
-  test('auth/branding - navigate, render', { annotation: { type: 'subtitle', description: 'Branding that does not render leaves a sign-in page the tenant cannot make their own.' } }, async () => {
+  test(
+    'auth/branding - navigate, render',
+    {
+      annotation: {
+        type: 'subtitle',
+        description:
+          'Branding that does not render leaves a sign-in page the tenant cannot make their own.',
+      },
+    },
+    async () => {
     await navigateToDashPage(page, 'auth', 'branding', orgId, envId);
     strict.assertNoFailures();
 
@@ -185,7 +284,16 @@ test.describe('UI - auth (full functional)', () => {
   // ════════════════════════════════════════════════════════════════════
 
   // ── Roles: create role via UI form, verify in UI + CLI ──
-  test('auth/roles - create role, verify in UI + CLI', { annotation: { type: 'subtitle', description: 'A role created in the UI must be visible to the CLI, or permissions diverge between console and automation.' } }, async () => {
+  test(
+    'auth/roles - create role, verify in UI + CLI',
+    {
+      annotation: {
+        type: 'subtitle',
+        description:
+          'A role created in the UI must be visible to the CLI, or permissions diverge between console and automation.',
+      },
+    },
+    async () => {
     const roleName = `e2e-role-${RUN_ID}`;
     const rolesUrl = `${URLs.dash}/#/auth/roles?env=${envId}`;
 
@@ -207,7 +315,16 @@ test.describe('UI - auth (full functional)', () => {
   });
 
   // ── Groups: create group via UI form, verify in UI + CLI ──
-  test('auth/groups - create group, verify in UI + CLI', { annotation: { type: 'subtitle', description: 'A group created in the UI must be visible to the CLI, or membership becomes unverifiable from automation.' } }, async () => {
+  test(
+    'auth/groups - create group, verify in UI + CLI',
+    {
+      annotation: {
+        type: 'subtitle',
+        description:
+          'A group created in the UI must be visible to the CLI, or membership becomes unverifiable from automation.',
+      },
+    },
+    async () => {
     const groupName = `e2e-group-${RUN_ID}`;
     const groupsUrl = `${URLs.dash}/#/auth/groups?env=${envId}`;
 
@@ -228,7 +345,16 @@ test.describe('UI - auth (full functional)', () => {
   });
 
   // ── Users: create user via UI form, verify in UI + CLI ──
-  test('auth/users - create user, verify in UI + CLI', { annotation: { type: 'subtitle', description: 'A user created in the UI must be visible to the CLI, or the directory has two versions of the truth.' } }, async () => {
+  test(
+    'auth/users - create user, verify in UI + CLI',
+    {
+      annotation: {
+        type: 'subtitle',
+        description:
+          'A user created in the UI must be visible to the CLI, or the directory has two versions of the truth.',
+      },
+    },
+    async () => {
     const userEmail = `e2e-user-${RUN_ID}@a.co`;
     const usersUrl = `${URLs.dash}/#/auth/users?env=${envId}`;
 
@@ -260,7 +386,16 @@ test.describe('UI - auth (full functional)', () => {
 // ═══════════════════════════════════════════════════════════════════
 
 // ── Full-3: api-keys - create via UI form, verify in UI + CLI, revoke ──
-test('auth/api-keys - create via form, verify, revoke via row action', { annotation: { type: 'subtitle', description: 'A key issued through the console must be revocable through the console, or it is permanent by accident.' } }, async () => {
+test(
+  'auth/api-keys - create via form, verify, revoke via row action',
+  {
+    annotation: {
+      type: 'subtitle',
+      description:
+        'A key issued through the console must be revocable through the console, or it is permanent by accident.',
+    },
+  },
+  async () => {
   const keyName = `e2e-key-${RUN_ID}`;
   const keysUrl = `${URLs.dash}/#/auth/api-keys?env=${envId}`;
 
@@ -295,7 +430,16 @@ test('auth/api-keys - create via form, verify, revoke via row action', { annotat
 });
 
 // ── Full-4: connections - create via UI form, verify, delete ──
-test('auth/connections - create via form, verify, delete via row action', { annotation: { type: 'subtitle', description: 'A connection created but not deletable leaves an identity path into the tenant that cannot be closed.' } }, async () => {
+test(
+  'auth/connections - create via form, verify, delete via row action',
+  {
+    annotation: {
+      type: 'subtitle',
+      description:
+        'A connection created but not deletable leaves an identity path into the tenant that cannot be closed.',
+    },
+  },
+  async () => {
   const connName = `e2e-conn-${RUN_ID}`;
   const connsUrl = `${URLs.dash}/#/auth/connections?env=${envId}`;
 
@@ -313,7 +457,16 @@ test('auth/connections - create via form, verify, delete via row action', { anno
 });
 
 // ── Full-5: applications - register OAuth client via form, verify, delete ──
-test('auth/applications - register via form, verify, delete', { annotation: { type: 'subtitle', description: 'An application registered but never removable accumulates unrevoked trust in the tenant.' } }, async () => {
+test(
+  'auth/applications - register via form, verify, delete',
+  {
+    annotation: {
+      type: 'subtitle',
+      description:
+        'An application registered but never removable accumulates unrevoked trust in the tenant.',
+    },
+  },
+  async () => {
   // client_id is globally unique - distinct from the app-store slug used by
   // the CLI/other suites that share RUN_ID.
   const appName = `e2e-ui-app-${RUN_ID}`;
@@ -336,7 +489,16 @@ test('auth/applications - register via form, verify, delete', { annotation: { ty
 });
 
 // ── Full-7: users/invite - fill invite form, submit, verify success ──
-test('auth/users/invite - fill invite form, submit, verify', { annotation: { type: 'subtitle', description: 'An invitation that submits but does not record is a new colleague who never gets access.' } }, async () => {
+test(
+  'auth/users/invite - fill invite form, submit, verify',
+  {
+    annotation: {
+      type: 'subtitle',
+      description:
+        'An invitation that submits but does not record is a new colleague who never gets access.',
+    },
+  },
+  async () => {
   const inviteEmail = `e2e-invite-${RUN_ID}@a.co`;
   const inviteUrl = `${URLs.dash}/#/auth/users/invite?env=${envId}`;
 
