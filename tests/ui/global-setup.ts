@@ -24,6 +24,7 @@ import {
 } from '../../fixtures/harness.js';
 import { cliSignIn, cliCall, assertCliOk, cliRefreshToken } from '../../fixtures/cli.js';
 import { logStep } from '../../fixtures/log.js';
+import { narrateSetup } from '@sentin8/e2e-engine/observer';
 import { assertFleetIsFree, reportFleetState } from '../../fixtures/concurrency-guard.js';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -70,6 +71,18 @@ export async function globalSetup(): Promise<void> {
     logStep(`[pageerror] ${String(err).slice(0, 500)}`);
   });
 
+  // Narrate the phase. globalSetup runs BEFORE any test, so the `observer`
+  // fixture does not exist yet and without this the first browser window of a
+  // run is completely silent - a viewer sees a sign-up form with no explanation
+  // of what is being set up or why.
+  const setup = await narrateSetup(
+    page,
+    'provisioning',
+    'Every scenario that follows depends on the operator account, organization, ' +
+      'and environment this phase establishes.',
+  );
+
+  await setup.step(`signing up the test operator ${Personas.admin.email}`);
   // Sign up (idempotent - OK if user already exists).
   try {
     await signUpAs(
@@ -85,15 +98,18 @@ export async function globalSetup(): Promise<void> {
   }
 
   // Sign in the CLI once (device flow - stores credentials in ~/.sentin8/).
+  await setup.step('signing the CLI in (device flow)');
   await cliSignIn(Personas.admin.email, Personas.admin.password);
 
   // Sign in to Dash.
+  await setup.step('signing in to Dash');
   await signInToDash(page, context, Personas.admin.email, Personas.admin.password);
   await waitForFlutterSemantics(page, 5_000);
 
   // Create org + env once.
   const orgSlug = `e2e-${RUN_ID}`;
   const orgName = `E2E Test Org ${RUN_ID}`;
+  await setup.step(`creating organization "${orgName}"`);
   const orgId = await createOrganizationViaUI(page, orgSlug, orgName);
   if (!orgId) throw new Error('globalSetup: failed to create org');
 
