@@ -40,7 +40,7 @@ test.describe('UI - storage (full functional)', () => {
 
   test.afterAll(async () => { await context?.close(); });
 
-  test('storage/overview - render, quota summary', { annotation: { type: 'subtitle', description: 'Objects that vanish, duplicate, or cross a tenant boundary are data loss and data exposure at once.' } }, async () => {
+  test('storage/overview - render, quota summary', { annotation: { type: 'subtitle', description: 'A storage overview that does not render hides quota exhaustion until writes start failing.' } }, async () => {
     await navigateToDashPage(page, 'storage', 'overview', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -53,7 +53,7 @@ test.describe('UI - storage (full functional)', () => {
     assertCliOk(r, 'storage overview (CLI verify)');
   });
 
-  test('storage/buckets - file browser, upload file, verify', { annotation: { type: 'subtitle', description: 'Objects that vanish, duplicate, or cross a tenant boundary are data loss and data exposure at once.' } }, async () => {
+  test('storage/buckets - file browser, upload file, verify', { annotation: { type: 'subtitle', description: 'A file browser that cannot show an uploaded object leaves the tenant unable to confirm their data survived.' } }, async () => {
     await navigateToDashPage(page, 'storage', 'buckets', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
 
@@ -79,7 +79,7 @@ test.describe('UI - storage (full functional)', () => {
     assertCliOk(r, 'storage buckets (CLI verify)');
   });
 
-  test('storage/settings - render', { annotation: { type: 'subtitle', description: 'Objects that vanish, duplicate, or cross a tenant boundary are data loss and data exposure at once.' } }, async () => {
+  test('storage/settings - render', { annotation: { type: 'subtitle', description: 'Storage settings that do not render are retention and quota policy changed blind.' } }, async () => {
     await navigateToDashPage(page, 'storage', 'settings', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     strict.assertNoFailures();
@@ -93,7 +93,7 @@ test.describe('UI - storage (full functional)', () => {
   // Phase 3: Full functional CRUD test - create bucket + upload file
   // ════════════════════════════════════════════════════════════════════
 
-  test('storage/buckets - create bucket, upload file, verify in UI + CLI', { annotation: { type: 'subtitle', description: 'Objects that vanish, duplicate, or cross a tenant boundary are data loss and data exposure at once.' } }, async () => {
+  test('storage/buckets - create bucket, upload file, verify in UI + CLI', { annotation: { type: 'subtitle', description: 'A bucket created in the UI must be visible to the CLI, or the tenant\'s data lives somewhere unverifiable.' } }, async () => {
     const bucketName = `e2e-bucket-${RUN_ID}`;
     const bucketsUrl = `${URLs.dash}/#/storage/buckets?env=${envId}`;
 

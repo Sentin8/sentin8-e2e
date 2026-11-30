@@ -29,7 +29,7 @@ test.describe('UI - acme (full functional)', () => {
   });
   test.afterAll(async () => { await context?.close(); });
 
-  test('acme/overview - render, CA hierarchy status', { annotation: { type: 'subtitle', description: 'Certificate issuance anchors every TLS connection the platform serves.' } }, async () => {
+  test('acme/overview - render, CA hierarchy status', { annotation: { type: 'subtitle', description: 'An operator who cannot see the CA hierarchy cannot tell a healthy chain from one about to expire.' } }, async () => {
     await navigateToDashPage(page, 'acme', 'overview', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -41,7 +41,7 @@ test.describe('UI - acme (full functional)', () => {
     assertCliOk(r, 'acme overview (CLI verify)');
   });
 
-  test('acme/certificates - render, issued-certificate inventory', { annotation: { type: 'subtitle', description: 'Certificate issuance anchors every TLS connection the platform serves.' } }, async () => {
+  test('acme/certificates - render, issued-certificate inventory', { annotation: { type: 'subtitle', description: 'A certificate inventory that does not render leaves expiring leaves invisible until they fail closed.' } }, async () => {
     await navigateToDashPage(page, 'acme', 'certificates', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -53,7 +53,7 @@ test.describe('UI - acme (full functional)', () => {
     assertCliOk(r, 'acme certificates (CLI verify)');
   });
 
-  test('acme/settings - render, upstream + leaf config', { annotation: { type: 'subtitle', description: 'Certificate issuance anchors every TLS connection the platform serves.' } }, async () => {
+  test('acme/settings - render, upstream + leaf config', { annotation: { type: 'subtitle', description: 'Upstream and leaf configuration that cannot be seen is configuration nobody can safely change.' } }, async () => {
     await navigateToDashPage(page, 'acme', 'settings', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -72,7 +72,7 @@ test.describe('UI - acme (full functional)', () => {
   // verify it appears in the certificate inventory via CLI.
   // ════════════════════════════════════════════════════════════════════
 
-  test('acme/certificates - request cert, verify in CLI', { annotation: { type: 'subtitle', description: 'Certificate issuance anchors every TLS connection the platform serves.' } }, async () => {
+  test('acme/certificates - request cert, verify in CLI', { annotation: { type: 'subtitle', description: 'Requesting a certificate through the UI must produce one the CLI can see, or the two surfaces disagree about trust.' } }, async () => {
     // Acme has no create form - certificates are issued by the ACME protocol (RFC 8555).
     // Verify the certificates page renders and CLI can access the cert inventory.
     await navigateToDashPage(page, 'acme', 'certificates', orgId, envId);

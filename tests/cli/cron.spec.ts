@@ -18,14 +18,14 @@ test.describe.configure({ mode: 'serial' });
 test.describe('CLI - cron (full functional)', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
-  test('cron commands are listed in list-commands', { annotation: { type: 'subtitle', description: 'A schedule the operator cannot see is a job that will surprise them.' } }, async () => {
+  test('cron commands are listed in list-commands', { annotation: { type: 'subtitle', description: 'A cron command missing from the listing is a scheduling operation nobody can find.' } }, async () => {
     const r = await cliListCommands();
     assertCliOk(r, 'list-commands');
     expect(r.stdout).toContain('cron:');
   });
 
   // ── Full schedule lifecycle ──
-  test('cron schedule create → list → get → pause → resume → delete', { annotation: { type: 'subtitle', description: 'A schedule the operator cannot see is a job that will surprise them.' } }, async () => {
+  test('cron schedule create → list → get → pause → resume → delete', { annotation: { type: 'subtitle', description: 'A schedule that cannot be paused can only be deleted, which loses the intent to run it again.' } }, async () => {
     const domain = 'e2e';
     // Standard 5-field cron (cron design §4.2a): minute hour dom month dow.
     // A 6-field (seconds-inclusive) expression is rejected with 400.
@@ -95,7 +95,7 @@ test.describe('CLI - cron (full functional)', () => {
   });
 
   // ── Job + DLQ reads ──
-  test('cron job list + dlq list', { annotation: { type: 'subtitle', description: 'A schedule the operator cannot see is a job that will surprise them.' } }, async () => {
+  test('cron job list + dlq list', { annotation: { type: 'subtitle', description: 'Job runs and the dead-letter queue are how an operator proves a scheduled job executed.' } }, async () => {
     const r1 = await cliDo('cron', 'job', 'list');
     assertCliDispatched(r1, 'cron job list');
 

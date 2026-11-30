@@ -56,7 +56,7 @@ test.describe('UI - policy (Phase 28 tenant-authored Shield)', () => {
     await context.close();
   });
 
-  test('platform scope-mirror set is listed in enforced mode', { annotation: { type: 'subtitle', description: 'A policy that permits what it should deny turns authorization into decoration.' } }, async () => {
+  test('platform scope-mirror set is listed in enforced mode', { annotation: { type: 'subtitle', description: 'If the platform\'s own policy set is not visible, no tenant can trust what it is being evaluated against.' } }, async () => {
     const res = await assertCliOk(
       cliCall('post', 'GET', '/v1/admin/policy-sets', undefined, envId),
     );
@@ -71,7 +71,7 @@ test.describe('UI - policy (Phase 28 tenant-authored Shield)', () => {
     expect(mirror?.origin).toBe('platform');
   });
 
-  test('tenant-authored set: PUT validates and stores in shadow', { annotation: { type: 'subtitle', description: 'A policy that permits what it should deny turns authorization into decoration.' } }, async () => {
+  test('tenant-authored set: PUT validates and stores in shadow', { annotation: { type: 'subtitle', description: 'A tenant set stored without validation can shadow the platform rules silently.' } }, async () => {
     const policies =
       'forbid(principal, action, resource) when { principal.token_tp == "blocked-tp" };';
     const res = await assertCliOk(
@@ -87,7 +87,7 @@ test.describe('UI - policy (Phase 28 tenant-authored Shield)', () => {
     expect(jsonObj(res).origin === undefined || jsonObj(res).origin === 'tenant').toBeTruthy();
   });
 
-  test('PUT with invalid Shield text is rejected with 422 (write-time gate)', { annotation: { type: 'subtitle', description: 'A policy that permits what it should deny turns authorization into decoration.' } }, async () => {
+  test('PUT with invalid Shield text is rejected with 422 (write-time gate)', { annotation: { type: 'subtitle', description: 'Accepting invalid policy text at write time defers a guaranteed runtime denial to the worst moment.' } }, async () => {
     const res = await cliCall(
       'post',
       'PUT',
@@ -99,7 +99,7 @@ test.describe('UI - policy (Phase 28 tenant-authored Shield)', () => {
     expect(res.stderr + res.stdout).toContain('invalid policy');
   });
 
-  test('dry-run test endpoint evaluates candidate text without storing', { annotation: { type: 'subtitle', description: 'A policy that permits what it should deny turns authorization into decoration.' } }, async () => {
+  test('dry-run test endpoint evaluates candidate text without storing', { annotation: { type: 'subtitle', description: 'A dry run that stores the candidate turns an experiment into production behaviour.' } }, async () => {
     const res = await assertCliOk(
       cliCall(
         'post',
@@ -120,7 +120,7 @@ test.describe('UI - policy (Phase 28 tenant-authored Shield)', () => {
     expect(decision.decision).toBe('allow');
   });
 
-  test('enforce → shadow rollback flips mode via SDUI alias', { annotation: { type: 'subtitle', description: 'A policy that permits what it should deny turns authorization into decoration.' } }, async () => {
+  test('enforce → shadow rollback flips mode via SDUI alias', { annotation: { type: 'subtitle', description: 'If enforcement cannot be rolled back, one bad policy change takes the tenant down with no way out.' } }, async () => {
     // Promote to enforced.
     const en = await assertCliOk(
       cliCall('post', 'POST', '/v1/admin/policy-sets/enforce', { policy_set_name: SET }, envId),
@@ -141,7 +141,7 @@ test.describe('UI - policy (Phase 28 tenant-authored Shield)', () => {
     expect(jsonObj(sh).mode).toBe('shadow');
   });
 
-  test('DELETE removes the tenant set (platform rows are protected)', { annotation: { type: 'subtitle', description: 'A policy that permits what it should deny turns authorization into decoration.' } }, async () => {
+  test('DELETE removes the tenant set (platform rows are protected)', { annotation: { type: 'subtitle', description: 'Deleting a protected platform row would remove the guardrails every tenant relies on.' } }, async () => {
     await assertCliOk(
       cliCall('post', 'DELETE', `/v1/admin/policy-sets/${SET}`, undefined, envId),
     );
@@ -165,7 +165,7 @@ test.describe('UI - policy (Phase 28 tenant-authored Shield)', () => {
 
   // ── Relations (ReBAC) + attributes (ABAC) lifecycle (§3.1b/§3.1c) ──────
 
-  test('relation tuple lifecycle: PUT → listed → check → DELETE', { annotation: { type: 'subtitle', description: 'A policy that permits what it should deny turns authorization into decoration.' } }, async () => {
+  test('relation tuple lifecycle: PUT → listed → check → DELETE', { annotation: { type: 'subtitle', description: 'A relationship that cannot be checked after writing means ReBAC decisions are unprovable.' } }, async () => {
     const SUBJECT = `e2e-rel-sub-${Date.now()}`;
     const OBJECT = `e2e-rel-obj-${Date.now()}`;
     // Upsert a relation tuple (user MEMBER of group).
@@ -223,7 +223,7 @@ test.describe('UI - policy (Phase 28 tenant-authored Shield)', () => {
     ).toBeUndefined();
   });
 
-  test('attribute lifecycle: PUT → listed → DELETE (invalid value 422)', { annotation: { type: 'subtitle', description: 'A policy that permits what it should deny turns authorization into decoration.' } }, async () => {
+  test('attribute lifecycle: PUT → listed → DELETE (invalid value 422)', { annotation: { type: 'subtitle', description: 'An attribute that accepts an invalid value feeds garbage into every ABAC decision that reads it.' } }, async () => {
     const SUBJECT = `e2e-attr-sub-${Date.now()}`;
     // Invalid value (object) → 422 write-time gate.
     const bad = await cliCall(
@@ -271,7 +271,7 @@ test.describe('UI - policy (Phase 28 tenant-authored Shield)', () => {
     );
   });
 
-  test('Dash renders the policy-sets SDUI page for post', { annotation: { type: 'subtitle', description: 'A policy that permits what it should deny turns authorization into decoration.' } }, async () => {
+  test('Dash renders the policy-sets SDUI page for post', { annotation: { type: 'subtitle', description: 'If the policy page does not render, tenant policy can only be changed by hand through the API.' } }, async () => {
     await page.goto(`${URLs.dash}/#/post/policy-sets?env=${envId}`);
     await page.waitForLoadState('domcontentloaded');
     // The SDUI page fetches the definition + data through the BFF proxy; the
@@ -287,7 +287,7 @@ test.describe('UI - policy (Phase 28 tenant-authored Shield)', () => {
   // ── Policy Studio lifecycle via the SDUI forms (design §3.7, E2E-UI-Full-21)
   // UI writes → CLI reads (bidirectional pattern): create through the Dash
   // form, verify via the BFF proxy API, delete through the row action.
-  test('UI form: create tenant set → CLI verify → edit page renders → row-action delete', { annotation: { type: 'subtitle', description: 'A policy that permits what it should deny turns authorization into decoration.' } }, async () => {
+  test('UI form: create tenant set → CLI verify → edit page renders → row-action delete', { annotation: { type: 'subtitle', description: 'A policy created in the UI must be editable and deletable, or tenants get a one-way change.' } }, async () => {
     const UI_SET = `e2e-ui-policy-${Date.now()}`;
     const policies =
       `permit(principal, action == Action::"sentin8:post:read", resource) when { principal.scopes.contains("sentin8:post:read") };`;
@@ -334,7 +334,7 @@ test.describe('UI - policy (Phase 28 tenant-authored Shield)', () => {
     expect(after.stdout).not.toContain(UI_SET);
   });
 
-  test('Dash renders the policy-decisions feed page', { annotation: { type: 'subtitle', description: 'A policy that permits what it should deny turns authorization into decoration.' } }, async () => {
+  test('Dash renders the policy-decisions feed page', { annotation: { type: 'subtitle', description: 'Without the decision feed, a denial cannot be explained to the user who hit it.' } }, async () => {
     await navigateToDashPage(page, 'post', 'policy-decisions', undefined, envId);
     await waitForFlutterContent(page);
     // The page must render its title (rows may be empty in a quiet env).

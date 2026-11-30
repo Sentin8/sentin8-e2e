@@ -37,7 +37,7 @@ test.describe('Bidirectional proof - sys', () => {
   });
 
   // ── Direction A: UI creates org → CLI verifies ──
-  test('UI creates org → CLI sys org list shows it', { annotation: { type: 'subtitle', description: 'If the two surfaces disagree the platform has two conflicting truths, and one of them will answer a customer wrongly.' } }, async () => {
+  test('UI creates org → CLI sys org list shows it', { annotation: { type: 'subtitle', description: 'An organization the UI creates must be visible to the CLI, or operators manage a tenant the tooling says does not exist.' } }, async () => {
     const slug = `bidir-ui-org-${RUN_ID}`;
     const displayName = `Bidir UI Org ${RUN_ID}`;
     const orgId = await createOrganizationViaUI(page, slug, displayName);
@@ -49,7 +49,7 @@ test.describe('Bidirectional proof - sys', () => {
   });
 
   // ── Direction B: CLI creates org → UI verifies ──
-  test('CLI creates org → UI org picker shows it', { annotation: { type: 'subtitle', description: 'If the two surfaces disagree the platform has two conflicting truths, and one of them will answer a customer wrongly.' } }, async () => {
+  test('CLI creates org → UI org picker shows it', { annotation: { type: 'subtitle', description: 'An organization the CLI creates must appear in the picker, or a provisioned tenant cannot be entered at all.' } }, async () => {
     const slug = `bidir-cli-org-${RUN_ID}`;
     const displayName = `Bidir CLI Org ${RUN_ID}`;
     // Sys org create expects `display_name` (see CreateOrgRequest in

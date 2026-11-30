@@ -52,7 +52,7 @@ test.describe('SELFREG: --print-registration --section=service', () => {
   ];
 
   for (const svc of platformServices) {
-    test(`${svc.name} --section=service returns service_type`, { annotation: { type: 'subtitle', description: 'If this regresses the platform reports success for something a user cannot actually do.' } }, () => {
+    test(`${svc.name} --section=service returns service_type`, { annotation: { type: 'subtitle', description: 'A service that cannot describe itself cannot be enrolled, so a missing self-description blocks the whole platform.' } }, () => {
       const binaryPath = path.join(SENTRY8_ROOT, svc.binary);
       if (!fs.existsSync(binaryPath)) {
         test.skip(true, `${svc.binary} not built - run \`make build-rust\``);
@@ -70,7 +70,7 @@ test.describe('SELFREG: --print-registration --section=service', () => {
 // ── Section: openapi ──────────────────────────────────────────────────
 
 test.describe('SELFREG: --print-registration --section=openapi', () => {
-  test('sentin8-stat --section=openapi has paths', { annotation: { type: 'subtitle', description: 'If this regresses the platform reports success for something a user cannot actually do.' } }, () => {
+  test('sentin8-stat --section=openapi has paths', { annotation: { type: 'subtitle', description: 'An OpenAPI section that is empty means the contract clients code against does not exist.' } }, () => {
     const binaryPath = path.join(SENTRY8_ROOT, 'sentin8/sentin8-stat/target/release/sentin8-stat');
     if (!fs.existsSync(binaryPath)) {
       test.skip(true, 'binary not built');
@@ -81,7 +81,7 @@ test.describe('SELFREG: --print-registration --section=openapi', () => {
     expect(Object.keys(spec.paths || {}).length).toBeGreaterThan(0);
   });
 
-  test('bank8-ledger --section=openapi has paths', { annotation: { type: 'subtitle', description: 'If this regresses the platform reports success for something a user cannot actually do.' } }, () => {
+  test('bank8-ledger --section=openapi has paths', { annotation: { type: 'subtitle', description: 'A vertical service that publishes no contract cannot be integrated against safely.' } }, () => {
     const binaryPath = path.join(SENTRY8_ROOT, 'bank8/bank8-ledger/target/release/bank8-ledger');
     if (!fs.existsSync(binaryPath)) {
       test.skip(true, 'binary not built');
@@ -96,7 +96,7 @@ test.describe('SELFREG: --print-registration --section=openapi', () => {
 // ── Section: sql ──────────────────────────────────────────────────────
 
 test.describe('SELFREG: --print-registration --section=sql', () => {
-  test('sentin8-stat --section=sql has migrations', { annotation: { type: 'subtitle', description: 'If this regresses the platform reports success for something a user cannot actually do.' } }, () => {
+  test('sentin8-stat --section=sql has migrations', { annotation: { type: 'subtitle', description: 'A service declaring no migrations cannot be provisioned onto a fresh database.' } }, () => {
     const binaryPath = path.join(SENTRY8_ROOT, 'sentin8/sentin8-stat/target/release/sentin8-stat');
     if (!fs.existsSync(binaryPath)) {
       test.skip(true, 'binary not built');
@@ -113,7 +113,7 @@ test.describe('SELFREG: --print-registration --section=sql', () => {
 // ── Section: admin_scopes ─────────────────────────────────────────────
 
 test.describe('SELFREG: --print-registration --section=admin_scopes', () => {
-  test('bank8-ledger has admin scopes', { annotation: { type: 'subtitle', description: 'If this regresses the platform reports success for something a user cannot actually do.' } }, () => {
+  test('bank8-ledger has admin scopes', { annotation: { type: 'subtitle', description: 'Missing admin scopes mean the service\'s own operators are denied its admin surface.' } }, () => {
     const binaryPath = path.join(SENTRY8_ROOT, 'bank8/bank8-ledger/target/release/bank8-ledger');
     if (!fs.existsSync(binaryPath)) {
       test.skip(true, 'binary not built');
@@ -130,7 +130,7 @@ test.describe('SELFREG: --print-registration --section=admin_scopes', () => {
 // ── Section: audit_findings + service_actions ─────────────────────────
 
 test.describe('SELFREG: --print-registration --section=audit_findings', () => {
-  test('openfin8-ca has audit findings', { annotation: { type: 'subtitle', description: 'If this regresses the platform reports success for something a user cannot actually do.' } }, () => {
+  test('openfin8-ca has audit findings', { annotation: { type: 'subtitle', description: 'A compliance service that declares no audit findings has nothing for the audit plane to record.' } }, () => {
     const binaryPath = path.join(SENTRY8_ROOT, 'openfin8/openfin8-ca/target/release/openfin8-ca');
     if (!fs.existsSync(binaryPath)) {
       test.skip(true, 'binary not built');
@@ -143,7 +143,7 @@ test.describe('SELFREG: --print-registration --section=audit_findings', () => {
     expect(findings[0].recommendation).toBeTruthy();
   });
 
-  test('sentin8-stat has empty audit findings', { annotation: { type: 'subtitle', description: 'If this regresses the platform reports success for something a user cannot actually do.' } }, () => {
+  test('sentin8-stat has empty audit findings', { annotation: { type: 'subtitle', description: 'A platform service claiming audit findings it never emits pollutes the audit catalogue with dead entries.' } }, () => {
     const binaryPath = path.join(SENTRY8_ROOT, 'sentin8/sentin8-stat/target/release/sentin8-stat');
     if (!fs.existsSync(binaryPath)) {
       test.skip(true, 'binary not built');
@@ -156,7 +156,7 @@ test.describe('SELFREG: --print-registration --section=audit_findings', () => {
 });
 
 test.describe('SELFREG: --print-registration --section=service_actions', () => {
-  test('openfin8-ca has service actions', { annotation: { type: 'subtitle', description: 'If this regresses the platform reports success for something a user cannot actually do.' } }, () => {
+  test('openfin8-ca has service actions', { annotation: { type: 'subtitle', description: 'A service that declares no actions cannot participate in workflow or event triggers.' } }, () => {
     const binaryPath = path.join(SENTRY8_ROOT, 'openfin8/openfin8-ca/target/release/openfin8-ca');
     if (!fs.existsSync(binaryPath)) {
       test.skip(true, 'binary not built');
@@ -169,7 +169,7 @@ test.describe('SELFREG: --print-registration --section=service_actions', () => {
     expect(actions[0].endpoint).toBe('/v1/recipient/consents/start');
   });
 
-  test('sentin8-stat has empty service actions', { annotation: { type: 'subtitle', description: 'If this regresses the platform reports success for something a user cannot actually do.' } }, () => {
+  test('sentin8-stat has empty service actions', { annotation: { type: 'subtitle', description: 'Claiming service actions that do not exist makes trigger registration target a phantom.' } }, () => {
     const binaryPath = path.join(SENTRY8_ROOT, 'sentin8/sentin8-stat/target/release/sentin8-stat');
     if (!fs.existsSync(binaryPath)) {
       test.skip(true, 'binary not built');
@@ -184,7 +184,7 @@ test.describe('SELFREG: --print-registration --section=service_actions', () => {
 // ── Full output (no section) ─────────────────────────────────────────
 
 test.describe('SELFREG: --print-registration (full output)', () => {
-  test('sentin8-stat full output includes all sections', { annotation: { type: 'subtitle', description: 'If this regresses the platform reports success for something a user cannot actually do.' } }, () => {
+  test('sentin8-stat full output includes all sections', { annotation: { type: 'subtitle', description: 'A registration that omits a section on a full dump silently drops whatever the platform reads from it.' } }, () => {
     const binaryPath = path.join(SENTRY8_ROOT, 'sentin8/sentin8-stat/target/release/sentin8-stat');
     if (!fs.existsSync(binaryPath)) {
       test.skip(true, 'binary not built');
@@ -206,7 +206,7 @@ test.describe('SELFREG: --print-registration (full output)', () => {
 // ─-- Unknown section ──────────────────────────────────────────────────
 
 test.describe('SELFREG: --print-registration error handling', () => {
-  test('unknown section returns error', { annotation: { type: 'subtitle', description: 'If this regresses the platform reports success for something a user cannot actually do.' } }, () => {
+  test('unknown section returns error', { annotation: { type: 'subtitle', description: 'An unknown section that answers successfully makes a typo indistinguishable from an empty declaration.' } }, () => {
     const binaryPath = path.join(SENTRY8_ROOT, 'sentin8/sentin8-stat/target/release/sentin8-stat');
     if (!fs.existsSync(binaryPath)) {
       test.skip(true, 'binary not built');

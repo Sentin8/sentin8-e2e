@@ -18,7 +18,7 @@ test.describe.configure({ mode: 'serial' });
 test.describe('CLI - bus (full functional)', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
-  test('bus commands are listed in list-commands', { annotation: { type: 'subtitle', description: 'An operator must be able to prove a message arrived, or the platform cannot be audited.' } }, async () => {
+  test('bus commands are listed in list-commands', { annotation: { type: 'subtitle', description: 'A bus command missing from the listing is a messaging operation operators cannot discover.' } }, async () => {
     const r = await cliListCommands();
     assertCliOk(r, 'list-commands');
     expect(r.stdout).toContain('bus:');
@@ -29,7 +29,7 @@ test.describe('CLI - bus (full functional)', () => {
   });
 
   // ── Full produce → consume → ack round-trip ──
-  test('bus produce → consume → ack round-trip', { annotation: { type: 'subtitle', description: 'An operator must be able to prove a message arrived, or the platform cannot be audited.' } }, async () => {
+  test('bus produce → consume → ack round-trip', { annotation: { type: 'subtitle', description: 'A message that is produced but never acknowledged was never really consumed, so the reaction it should have triggered did not happen.' } }, async () => {
     const streamFamily = `e2e-test-${RUN_ID}`;
     // (bus DESIGN §4.3): the event type's FIRST segment = the owning
     // vertical, matched against the producer's M2M `vertical` claim. The
@@ -104,7 +104,7 @@ test.describe('CLI - bus (full functional)', () => {
   });
 
   // ── Nack round-trip ──
-  test('bus produce → consume → nack → redeliver', { annotation: { type: 'subtitle', description: 'An operator must be able to prove a message arrived, or the platform cannot be audited.' } }, async () => {
+  test('bus produce → consume → nack → redeliver', { annotation: { type: 'subtitle', description: 'A nack that does not redeliver is work a consumer claimed and then dropped, which the producer will never know about.' } }, async () => {
     const streamFamily = `e2e-nack-${RUN_ID}`;
     const consumerGroup = `e2e-nack-consumer-${RUN_ID}`;
 

@@ -42,6 +42,8 @@ export const URLs = {
   bus: serviceUrl('bus'),
   post: serviceUrl('post'),
   acme: serviceUrl('acme'),
+  push: serviceUrl('push'),
+  sign: serviceUrl('sign'),
   bff: `https://bff.${serviceUrl('dash').replace(/^https:\/\//, '')}`,
 } as const;
 

@@ -39,7 +39,7 @@ test.describe('UI - db (full functional)', () => {
 
   test.afterAll(async () => { await context?.close(); });
 
-  test('db/overview - render, summary cards', { annotation: { type: 'subtitle', description: 'A tenant that can reach another tenant rows has lost the isolation the platform sells.' } }, async () => {
+  test('db/overview - render, summary cards', { annotation: { type: 'subtitle', description: 'A database overview that does not render hides capacity and connection pressure until it fails.' } }, async () => {
     await navigateToDashPage(page, 'db', 'overview', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -52,7 +52,7 @@ test.describe('UI - db (full functional)', () => {
     assertCliOk(r, 'db overview (CLI verify)');
   });
 
-  test('db/tables - render, table catalog', { annotation: { type: 'subtitle', description: 'A tenant that can reach another tenant rows has lost the isolation the platform sells.' } }, async () => {
+  test('db/tables - render, table catalog', { annotation: { type: 'subtitle', description: 'A table catalogue that does not render means the tenant cannot see the schemas they own.' } }, async () => {
     await navigateToDashPage(page, 'db', 'tables', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     await waitForFlutterContent(page);
@@ -65,7 +65,7 @@ test.describe('UI - db (full functional)', () => {
     assertCliOk(r, 'db tables (CLI verify)');
   });
 
-  test('db/posture - render, RLS posture', { annotation: { type: 'subtitle', description: 'A tenant that can reach another tenant rows has lost the isolation the platform sells.' } }, async () => {
+  test('db/posture - render, RLS posture', { annotation: { type: 'subtitle', description: 'If the RLS posture is invisible, nobody can prove tenant isolation is actually enforced.' } }, async () => {
     await navigateToDashPage(page, 'db', 'posture', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     strict.assertNoFailures();
@@ -75,7 +75,7 @@ test.describe('UI - db (full functional)', () => {
     assertCliOk(r, 'db posture (CLI verify)');
   });
 
-  test('db/settings - render', { annotation: { type: 'subtitle', description: 'A tenant that can reach another tenant rows has lost the isolation the platform sells.' } }, async () => {
+  test('db/settings - render', { annotation: { type: 'subtitle', description: 'Database settings that do not render are configuration changed blind.' } }, async () => {
     await navigateToDashPage(page, 'db', 'settings', orgId, envId);
     await waitForFlutterSemantics(page, 10_000);
     strict.assertNoFailures();
@@ -89,7 +89,7 @@ test.describe('UI - db (full functional)', () => {
   // Phase 3: Full functional CRUD test - create table
   // ════════════════════════════════════════════════════════════════════
 
-  test('db/tables - create table, verify in UI + CLI', { annotation: { type: 'subtitle', description: 'A tenant that can reach another tenant rows has lost the isolation the platform sells.' } }, async () => {
+  test('db/tables - create table, verify in UI + CLI', { annotation: { type: 'subtitle', description: 'A table created in the UI must be visible to the CLI, or the two surfaces disagree about the schema.' } }, async () => {
     const tableName = `e2e_table_${RUN_ID}`;
     const displayName = `E2E Table ${RUN_ID}`;
     const tablesUrl = `${URLs.dash}/#/sentin8-db/tables?env=${envId}`;
