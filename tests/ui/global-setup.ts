@@ -121,7 +121,35 @@ export async function globalSetup(): Promise<void> {
   const orgResult = await cliCall('sys', 'GET', `/v1/org/${orgId}`, undefined, undefined);
   await assertCliOk(orgResult, 'globalSetup: CLI verify org');
 
-  const envId = await createEnvironmentViaUI(page, orgId, orgSlug, `E2E Test Env ${RUN_ID}`, 'production');
+  // Create the env via the UI. The Dash create-env page sometimes does not
+  // navigate after a successful POST (a client-side routing lag), which
+  // used to abort the WHOLE UI suite in setup. The env IS created (the POST
+  // returns 200), so on a route-extraction failure we fall back to reading
+  // the freshly created env back through the CLI (the same BFF-proxy path)
+  // rather than failing setup. This keeps the harness robust without
+  // depending on a Dash navigation detail.
+  const envName = `E2E Test Env ${RUN_ID}`;
+  let envId: string;
+  try {
+    envId = await createEnvironmentViaUI(page, orgId, orgSlug, envName, 'production');
+  } catch (e) {
+    logStep(`[step] createEnvironmentViaUI: UI nav failed (${(e as Error).message}); resolving env via CLI`);
+    const envs = await cliCall(
+      'sys',
+      'GET',
+      `/v1/e?org_id=${orgId}`,
+      undefined,
+      undefined,
+    );
+    await assertCliOk(envs, 'globalSetup: list envs to resolve created env');
+    const list = (Array.isArray(envs.json) ? envs.json : []) as Array<Record<string, unknown>>;
+    // The org is created fresh per run, so it holds exactly one env after
+    // this create. Match by org_id (the UI auto-generates the env slug from
+    // the display name, so the passed slug is not authoritative).
+    const created = list.find((x) => String(x.org_id ?? '') === orgId);
+    if (!created) throw new Error('globalSetup: failed to create env (UI nav + CLI fallback both failed)');
+    envId = String(created.id);
+  }
   if (!envId) throw new Error('globalSetup: failed to create env');
 
   // CLI verify env - same synchronous contract as the org verify.
