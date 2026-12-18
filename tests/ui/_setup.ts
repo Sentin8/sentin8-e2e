@@ -81,7 +81,7 @@ export async function navigateToDashPage(
   envId?: string,
 ): Promise<void> {
   // Build the sidebar path: service label → route segments.
-  // Sidebar labels are like "Sentin8:Auth", "Bank8:Ledger", "Hotel8:PMS".
+  // Sidebar labels are like "Sentin8:Auth", "Ledger", "PMS".
   // Map the service identity to the sidebar label the user sees. Keys use
   // the colon identity (architecture-principles.md §6.0) and its legacy
   // hyphen alias.

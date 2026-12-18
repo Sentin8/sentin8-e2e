@@ -8,7 +8,7 @@
 // This is the **platform-level** harness - it lives in sentin8/ and
 // contains all platform-generic Flutter CanvasKit helpers (sign-in,
 // org/env creation, sidebar navigation, feature toggles, branding).
-// Vertical e2e suites (bank8, hotel8) import from here and add
+// Vertical e2e suites (a domain unit's own suite) import from here and add
 // vertical-specific helpers on top.
 //
 // All Flutter interactions dispatch synthetic MouseEvents on
@@ -2610,7 +2610,7 @@ export async function navigateViaSidebar(page: Page, path: string[]): Promise<vo
 /**
  * Map a feature key (e.g. "storage") to the display name shown in the
  * Dash env settings page (e.g. "Storage"). Platform features use
- * simple names; vertical features (bank8) are added by the vertical's
+ * simple names; vertical features (example) are added by the vertical's
  * own harness extension.
  */
 export function featDisplayName(feat: string): string {
