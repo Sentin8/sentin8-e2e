@@ -33,6 +33,6 @@
   },
   "dependencies": {
     "@sentin8/e2e-engine": "github:Sentin8/sentin8-e2e-engine#e2e-engine-v1.0.7",
-    "pnpm": "^12.3.4"
+    "pnpm": "^12.10.0"
   }
 }
