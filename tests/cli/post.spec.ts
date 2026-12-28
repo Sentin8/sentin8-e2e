@@ -62,11 +62,11 @@ test.describe('CLI - post (full functional)', () => {
 
     async () => {
     // 1. Create a real gateway
-    const config = JSON.stringify({ host: 'localhost', port: 25 });
+    const config = JSON.stringify({ gateway_url: 'https://relay.invalid/send' });
     const r1 = await cliDo('post', 'gateway', 'create', {
       scope: 'sys',
       channel: 'email',
-      provider: 'smtp',
+      provider: 'smtp_relay',
       config,
       is_enabled: 'true',
     });

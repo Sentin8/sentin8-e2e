@@ -9,7 +9,7 @@
 
 import { test, expect } from '../../fixtures/index.js';
 import type { BrowserContext, Page } from '@playwright/test';
-import { URLs, RUN_ID } from '../../fixtures/testdata.js';
+import { URLs } from '../../fixtures/testdata.js';
 import { waitForFlutterSemantics, getFlutterTexts, waitForFlutterContent, sduiCreateViaForm, sduiVerifyInList, clickFlutterButton } from '../../fixtures/harness.js';
 import { ensureSignedIn, getTestOrgId, getTestEnvId, navigateToDashPage } from './_setup.js';
 import { StrictPage } from '../../fixtures/strictpage.js';
@@ -143,7 +143,10 @@ test.describe('UI - post (full functional)', () => {
     },
 
     async () => {
-    const provider = `e2e-smtp-${RUN_ID}`;
+    // The provider is a validated enum per channel (`email8` | `smtp_relay`
+    // for email); the gateway row carries no free-form name, so the row is
+    // identified by its provider + channel.
+    const provider = 'smtp_relay';
     const gatewaysUrl = `${URLs.dash}/#/sentin8-post/gateways?env=${envId}`;
 
     // Create gateway via UI form (like a human: select Scope, Channel, type Provider, submit).
