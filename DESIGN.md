@@ -151,6 +151,14 @@ graph TD
     `playwrightHeadless()` helper (`PLAYWRIGHT_HEADLESS=true` hides the
     browser); a hard-coded `headless: false` at any one site shows a window in
     a headless run and is a defect, not a local preference.
+15. **An absent operator-provisioned artifact skips with its reason, and the
+    gap is filed** - some prerequisites are fleet-level operator artifacts the
+    suite cannot create through a product flow (a multi-GB model weight
+    artifact enrolled in Sentin8:Infer). The model-dependent assertions skip
+    with an explicit reason and the tests that need no artifact still run; the
+    missing provisioning API is filed as a product story and never seeded with
+    SQL or a direct DB write. This is the concrete form of invariant 1: a setup
+    step the product cannot perform is a gap, not a workaround.
 
 ## 5. Testing Strategy (of this repo)
 
