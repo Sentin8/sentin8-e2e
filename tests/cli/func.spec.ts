@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/cli/func.spec.ts - E2E-CLI-7: func CLI suite - full functional E2E.
+// tests/cli/func.spec.ts -: func CLI suite - full functional E2E.
 //
 // Full lifecycle: upload WASM → list → get → validate → activate → download → delete.
 // Uses a minimal hand-crafted WASM binary fixture (50 bytes) that exports

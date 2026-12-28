@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/ui/post.spec.ts - E2E-UI-14: post UI suite - full functional.
+// tests/ui/post.spec.ts -: post UI suite - full functional.
 //
 // Full lifecycle: messages → list; gateways → list; dlq → list.
 

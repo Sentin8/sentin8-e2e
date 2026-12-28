@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/bidirectional/auth.spec.ts - E2E-BI-1: bidirectional proof for auth.
+// tests/bidirectional/auth.spec.ts -: bidirectional proof for auth.
 //
 // Direction A (UI → CLI): Create user via Dash UI → verify via CLI `auth user list`.
 // Direction B (CLI → UI): Create user via CLI `auth user create` → verify via Dash UI.

@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/ui/app.spec.ts - E2E-UI-8: app UI suite - full functional.
+// tests/ui/app.spec.ts -: app UI suite - full functional.
 //
 // Full lifecycle through the Dash UI:
 //   - store → list published listings, install app

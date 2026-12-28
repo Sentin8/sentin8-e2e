@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/cli/bus.spec.ts - E2E-CLI-10: bus CLI suite - full functional E2E.
+// tests/cli/bus.spec.ts -: bus CLI suite - full functional E2E.
 //
 // Full lifecycle: produce → consume → ack → verify empty.
 // Also: stream list, stream lag, dlq list, nack round-trip.

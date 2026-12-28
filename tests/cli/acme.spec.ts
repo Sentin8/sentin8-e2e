@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/cli/acme.spec.ts - E2E-CLI-13: acme CLI suite - full functional E2E.
+// tests/cli/acme.spec.ts -: acme CLI suite - full functional E2E.
 //
 // Full lifecycle: fetch root CA cert → verify PEM → fetch intermediate CA cert
 // → verify PEM → verify root cert matches the local trust store.
@@ -18,7 +18,7 @@ import { homedir } from 'node:os';
 /**
  * The platform CA's on-disk root, for the ACTIVE transport family.
  *
- * PQCA-1 namespaces the hierarchy per posture - `{base}/{pq_mode()}/ca/`
+ * namespaces the hierarchy per posture - `{base}/{pq_mode()}/ca/`
  * (sentin8-sdk/core/config: `acme_data_dir_mode`) - so there is no single
  * `root-ca.crt` that is "the" platform root: a mode flip mints a separate
  * authority. Reading an unnamespaced path silently skipped this test on
@@ -144,7 +144,7 @@ test.describe('CLI - acme (full functional)', () => {
       // Not a skip: the platform root CA is written by the fleet's own CA
       // pass, so its absence means the tree was never fully booted - a real
       // configuration defect, not an inapplicable test. (The previous
-      // version read an unnamespaced path that PQCA-1 never writes, so it
+      // version read an unnamespaced path that never writes, so it
       // skipped on every fleet instead of asserting anything.)
       throw new Error(
         `platform root CA missing at ${caPath} - run 'make ca-tls' in the ` +

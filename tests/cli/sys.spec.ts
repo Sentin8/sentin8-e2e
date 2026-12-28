@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/cli/sys.spec.ts - E2E-CLI-4: sys CLI suite - full functional E2E.
+// tests/cli/sys.spec.ts -: sys CLI suite - full functional E2E.
 //
 // Full lifecycle: org create→list→get, env create→list→get,
 // service list, branding get/merged, bootstrap get, readiness get, audit list.

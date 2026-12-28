@@ -5,7 +5,7 @@
 
 // fixtures/registry.ts - load admin_ui + cli_commands from sentin8/vertical-registry.json.
 //
-// Story E2E-UI-2: Registry-driven test generation. The suites load the
+// Story: Registry-driven test generation. The suites load the
 // admin_ui and cli_commands arrays at runtime and assert every declared
 // page/command is exercised. A coverage guard fails on any untested
 // surface - making the matrix self-enforcing.

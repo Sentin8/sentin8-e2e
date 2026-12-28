@@ -7,7 +7,7 @@
 #
 # Self-contained dev controls for THIS e2e. Sources the root .env for
 # fleet env, guarantees the dev infra, and uses an ABSOLUTE
-# (BINPATH-1) binary paths are enrollment-recorded (captain:binary:{type}).
+# binary paths are enrollment-recorded (captain:binary:{type}).
 SHELL := /bin/bash
 
 .PHONY: help install test test-ui test-cli report clean

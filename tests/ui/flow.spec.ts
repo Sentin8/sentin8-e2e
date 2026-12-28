@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/ui/flow.spec.ts - E2E-UI-11: flow UI suite - full functional.
+// tests/ui/flow.spec.ts -: flow UI suite - full functional.
 //
 // Full lifecycle: overview → summary; workflows → list; steps → list.
 

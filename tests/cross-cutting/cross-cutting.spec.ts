@@ -3,13 +3,13 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/cross-cutting/cross-cutting.spec.ts - E2E-X-1..5: cross-cutting scenarios.
+// tests/cross-cutting/cross-cutting.spec.ts -: cross-cutting scenarios.
 //
-// E2E-X-1: Authorization parity - scope-less caller rejected on both surfaces.
-// E2E-X-2: Tenant isolation - cross-env data is not visible.
-// E2E-X-3: Delegation correctness - cross-env CLI uses delegated token.
-// E2E-X-4: Idempotency - duplicate submissions don't double-apply.
-// E2E-X-5: CI wiring - Makefile targets + reporting.
+// Authorization parity - scope-less caller rejected on both surfaces.
+// Tenant isolation - cross-env data is not visible.
+// Delegation correctness - cross-env CLI uses delegated token.
+// Idempotency - duplicate submissions don't double-apply.
+// CI wiring - Makefile targets + reporting.
 
 import { test, expect } from '../../fixtures/index.js';
 import { cliDo, cliListCommands, assertCliOk, assertCliDispatched } from '../../fixtures/cli.js';
@@ -21,7 +21,7 @@ test.describe.configure({ mode: 'serial' });
 test.describe('Cross-cutting - E2E-X', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
-  // ── E2E-X-1: Authorization parity ──
+  // ── Authorization parity ──
   test(
     'CLI rejects command when caller lacks scope (auth error)',
     {
@@ -40,7 +40,7 @@ test.describe('Cross-cutting - E2E-X', () => {
     assertCliDispatched(r, 'auth user list (authz parity)');
   });
 
-  // ── E2E-X-2: Tenant isolation ──
+  // ── Tenant isolation ──
   test('CLI cross-env list returns only the caller\'s env data', { annotation: { type: 'subtitle', description: 'A guarantee that only holds on one path is not a guarantee.' } }, async () => {
     // The admin user is in the system env. Listing resources should
     // return only system env data (or all data for a platform admin).
@@ -48,7 +48,7 @@ test.describe('Cross-cutting - E2E-X', () => {
     assertCliDispatched(r, 'sys org list (tenant isolation)');
   });
 
-  // ── E2E-X-3: Delegation correctness ──
+  // ── Delegation correctness ──
   test(
     'CLI whoami shows the correct user + scopes',
     {
@@ -64,7 +64,7 @@ test.describe('Cross-cutting - E2E-X', () => {
     assertCliDispatched(r, 'whoami delegation check');
   });
 
-  // ── E2E-X-4: Idempotency ──
+  // ── Idempotency ──
   test(
     'bus produce with same idempotency_key does not duplicate',
     {
@@ -103,7 +103,7 @@ test.describe('Cross-cutting - E2E-X', () => {
     assertCliDispatched(r3, 'bus consume (idempotency verify)');
   });
 
-  // ── E2E-X-5: CI wiring ──
+  // ── CI wiring ──
   test(
     'Makefile targets exist (e2e-cli, e2e-ui)',
     {

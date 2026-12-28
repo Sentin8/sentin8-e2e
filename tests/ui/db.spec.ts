@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/ui/db.spec.ts - E2E-UI-6: db UI suite - full functional.
+// tests/ui/db.spec.ts -: db UI suite - full functional.
 //
 // Full lifecycle through the Dash UI:
 //   - overview → render, summary cards

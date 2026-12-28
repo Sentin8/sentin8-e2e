@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/cli/db.spec.ts - E2E-CLI-14: db CLI suite - full functional E2E.
+// tests/cli/db.spec.ts -: db CLI suite - full functional E2E.
 //
 // Full lifecycle: table create → list → get → data insert → query →
 // update → delete → posture get → audit list → table archive → drop.

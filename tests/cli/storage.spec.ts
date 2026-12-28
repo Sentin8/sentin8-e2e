@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/cli/storage.spec.ts - E2E-CLI-6: storage CLI suite - full functional E2E.
+// tests/cli/storage.spec.ts -: storage CLI suite - full functional E2E.
 //
 // Full lifecycle: object upload → list → download → delete.
 // Note: storage upload uses raw bytes (PUT), not JSON - the CLI `call`

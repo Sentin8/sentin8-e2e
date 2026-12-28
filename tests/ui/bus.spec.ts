@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/ui/bus.spec.ts - E2E-UI-13: bus UI suite - full functional.
+// tests/ui/bus.spec.ts -: bus UI suite - full functional.
 //
 // Full lifecycle: streams → list; consumers → list; metrics → render.
 

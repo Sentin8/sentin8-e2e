@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/ui/auth.spec.ts - E2E-UI-5: auth UI suite - full functional.
+// tests/ui/auth.spec.ts -: auth UI suite - full functional.
 //
 // Full lifecycle through the Dash UI:
 //   - Navigate to Auth → Users → create user → verify in list

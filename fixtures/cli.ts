@@ -5,12 +5,12 @@
 
 // fixtures/cli.ts - sentin8-cli subprocess runner + output parser.
 //
-// Story E2E-CLI-1: Spawns the sentin8-cli binary as a real subprocess,
+// Story: Spawns the sentin8-cli binary as a real subprocess,
 // captures stdout/stderr, parses JSON/table output. This exercises the
 // actual binary, its token storage (~/.sentin8/credentials), and its
 // delegation path - not a re-implementation of the executor.
 //
-// Story E2E-CLI-2: Headless device-flow sign-in. The CLI's RFC 8628
+// Story: Headless device-flow sign-in. The CLI's RFC 8628
 // Device Flow is completed by reading the user_code from stdout and
 // approving via a direct API call to Sentin8:Auth.
 
@@ -251,7 +251,7 @@ export async function cliRefreshToken(): Promise<void> {
   await writeFile(credPath, JSON.stringify(creds, null, 2), { mode: 0o600 });
 }
 
-// ── Sign-in (E2E-CLI-2: headless device-flow) ──────────────────────────
+// ── Sign-in (headless device-flow) ──────────────────────────
 
 /**
  * Sign in the CLI using OAuth 2.0 Device Authorization Grant (RFC 8628).
@@ -662,7 +662,7 @@ function cliFailureError(r: CliResult, context?: string, expected?: string): Err
  * Assert the CLI command succeeded (exit code 0). Returns the resolved
  * result (so the awaited form can read `.json`).
  *
- * Contract (E2E-BI-12, 2026-09-23): when called with an ALREADY-RESOLVED
+ * Contract (2026-09-23): when called with an ALREADY-RESOLVED
  * `CliResult` the failure throws SYNCHRONOUSLY - no promise escapes the
  * test body. The helpers are `async` (to support the
  * `await assertCliOk(cliCall(…))` shape) and the specs historically called
@@ -694,7 +694,7 @@ export async function assertCliOk(
  * Assert the CLI command succeeded (exit code 0).
  * FAIL FAST - no silent swallowing of HTTP errors.
  * If the CLI gets 403, 422, 404, etc., that's a real failure.
- * Same resolved-input sync-throw contract as `assertCliOk` (E2E-BI-12).
+ * Same resolved-input sync-throw contract as `assertCliOk`.
  */
 export async function assertCliDispatched(
   result: CliResult | Promise<CliResult>,
@@ -713,7 +713,7 @@ export async function assertCliDispatched(
 }
 
 /** Assert the CLI command failed (exit code non-zero) - for scope-gate tests.
- *  Same resolved-input sync-throw contract as `assertCliOk` (E2E-BI-12). */
+ * Same resolved-input sync-throw contract as `assertCliOk`. */
 export async function assertCliFailed(
   result: CliResult | Promise<CliResult>,
   context?: string,

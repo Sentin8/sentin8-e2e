@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/ui/cron.spec.ts - E2E-UI-10: cron UI suite - full functional.
+// tests/ui/cron.spec.ts -: cron UI suite - full functional.
 //
 // Full lifecycle: overview → summary; jobs → list; schedules → list.
 

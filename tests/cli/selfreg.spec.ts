@@ -5,7 +5,7 @@
 
 // tests/cli/selfreg.spec.ts - Service self-registration via --print-registration.
 //
-// SELFREG-18: Verify that `--print-registration` produces correct output
+// Verify that `--print-registration` produces correct output
 // for all services, and that `vertical enroll` with `--print-registration`
 // produces the same DB state as the old JSON-based enrollment.
 

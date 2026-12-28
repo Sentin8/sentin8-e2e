@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/cli/flow.spec.ts - E2E-CLI-9: flow CLI suite - full functional E2E.
+// tests/cli/flow.spec.ts -: flow CLI suite - full functional E2E.
 //
 // Full lifecycle: workflow create → list → get → cancel.
 // Also: retry, repair, resume.

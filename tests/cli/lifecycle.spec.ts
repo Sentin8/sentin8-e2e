@@ -27,7 +27,7 @@ test.describe('CLI - retirement and recovery lifecycles', () => {
     await ensureSignedIn();
   });
 
-  // KNOWN DEFECT (E2E-DISC-1). `POST /v1/env/{id}/archive` answers 204 but the
+  // KNOWN DEFECT. `POST /v1/env/{id}/archive` answers 204 but the
   // status does not change: the handler's outbox emit fails its RLS check
   // ("new row violates row-level security policy for table outbox"), the helper
   // SWALLOWS that error, and PostgreSQL then rolls the whole transaction back -

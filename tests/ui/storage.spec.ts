@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/ui/storage.spec.ts - E2E-UI-7: storage UI suite - full functional.
+// tests/ui/storage.spec.ts -: storage UI suite - full functional.
 //
 // Full lifecycle through the Dash UI:
 //   - overview → render, quota summary

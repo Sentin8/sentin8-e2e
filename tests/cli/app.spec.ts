@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/cli/app.spec.ts - E2E-CLI-5: app CLI suite - full functional E2E.
+// tests/cli/app.spec.ts -: app CLI suite - full functional E2E.
 //
 // Full lifecycle: listing create → list → get → archive.
 // Also: instance get (non-existent → error).

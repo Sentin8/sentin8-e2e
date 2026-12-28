@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/bidirectional/bidirectional.spec.ts - E2E-BI-3..11: bidirectional proof for remaining services.
+// tests/bidirectional/bidirectional.spec.ts -: bidirectional proof for remaining services.
 //
 // Covers: app, storage, func, cron, flow, stat, post, bus, db.
 // Each test creates via CLI and verifies via UI, or vice versa.
@@ -18,7 +18,7 @@ test.describe.configure({ mode: 'serial' });
 test.describe('Bidirectional proof - remaining services', () => {
   test.beforeAll(async () => { await ensureSignedIn(); });
 
-  // ── E2E-BI-3: app ──
+  // ── app ──
   test(
     'app: CLI creates listing → CLI list verifies',
     {
@@ -42,7 +42,7 @@ test.describe('Bidirectional proof - remaining services', () => {
     await assertCliDispatched(r2, 'app store list (bidirectional)');
   });
 
-  // ── E2E-BI-4: storage ──
+  // ── storage ──
   test(
     'storage: CLI object list → state verified',
     {
@@ -60,7 +60,7 @@ test.describe('Bidirectional proof - remaining services', () => {
     await assertCliDispatched(r, 'storage object list (bidirectional)');
   });
 
-  // ── E2E-BI-5: func ──
+  // ── func ──
   test(
     'func: CLI module list → state verified',
     {
@@ -75,7 +75,7 @@ test.describe('Bidirectional proof - remaining services', () => {
     await assertCliDispatched(r, 'func module list (bidirectional)');
   });
 
-  // ── E2E-BI-6: cron ──
+  // ── cron ──
   test(
     'cron: CLI schedule list → state verified',
     {
@@ -90,7 +90,7 @@ test.describe('Bidirectional proof - remaining services', () => {
     await assertCliDispatched(r, 'cron schedule list (bidirectional)');
   });
 
-  // ── E2E-BI-7: flow ──
+  // ── flow ──
   test(
     'flow: CLI workflow list → state verified',
     {
@@ -105,7 +105,7 @@ test.describe('Bidirectional proof - remaining services', () => {
     await assertCliDispatched(r, 'flow workflow list (bidirectional)');
   });
 
-  // ── E2E-BI-8: stat ──
+  // ── stat ──
   test(
     'stat: CLI property list → state verified',
     {
@@ -120,7 +120,7 @@ test.describe('Bidirectional proof - remaining services', () => {
     await assertCliDispatched(r, 'stat property list (bidirectional)');
   });
 
-  // ── E2E-BI-9: post ──
+  // ── post ──
   test(
     'post: CLI gateway list → state verified',
     {
@@ -135,7 +135,7 @@ test.describe('Bidirectional proof - remaining services', () => {
     await assertCliDispatched(r, 'post gateway list (bidirectional)');
   });
 
-  // ── E2E-BI-10: bus ──
+  // ── bus ──
   test(
     'bus: CLI stream list → state verified',
     {
@@ -150,7 +150,7 @@ test.describe('Bidirectional proof - remaining services', () => {
     await assertCliDispatched(r, 'bus stream list (bidirectional)');
   });
 
-  // ── E2E-BI-11: db ──
+  // ── db ──
   test(
     'db: CLI table list → state verified',
     {

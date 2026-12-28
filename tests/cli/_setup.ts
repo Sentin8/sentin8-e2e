@@ -28,7 +28,7 @@ const SYS_ENV = '00000000-0000-0000-0000-000000000002';
  * --print-registration --section=m2m_grants`, upserted by
  * `vertical enroll ../sentin8-cli`). Direct database access in fixtures is
  * banned by the suite's defining constraint (DESIGN.md §1) and the platform
- * DB has been certificate-identity-only since PGMTLS-1 (a password DSN
+ * DB has been certificate-identity-only since (a password DSN
  * cannot connect at all - the 2026-10-29 bidirectional-suite break).
  */
 export async function ensureSignedIn(): Promise<void> {

@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/ui/sys.spec.ts - E2E-UI-15: sys UI suite - full functional.
+// tests/ui/sys.spec.ts -: sys UI suite - full functional.
 //
 // Full lifecycle through the Dash UI:
 //   - Org home → render, list envs

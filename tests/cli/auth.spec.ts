@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/cli/auth.spec.ts - E2E-CLI-3: auth CLI suite - full functional E2E.
+// tests/cli/auth.spec.ts -: auth CLI suite - full functional E2E.
 //
 // Full lifecycle: user create→get→archive, role create→get→delete,
 // group create→get→delete, api-key create→revoke, application register→list,

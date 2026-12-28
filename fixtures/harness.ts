@@ -1390,7 +1390,7 @@ export async function signInToDash(page: Page, context: BrowserContext, email: s
     await page.locator('#submit').click();
   } else {
     await waitForFlutterSemantics(page, 2_000);
-    // Identifier-first two-step fill (IDFIRST-1): email → Continue →
+    // Identifier-first two-step fill email → Continue →
     // wait for the password field → password → Sign in.
     await typeFlutterField(page, 'Email', email);
     await page.waitForTimeout(300);
@@ -1568,7 +1568,7 @@ export async function signInOnAuth8(page: Page, email: string, password: string)
   clearAuthRateLimits(email);
   logStep(`[step] signInOnAuth8: signing in ${email}`);
   await waitForFlutterSemantics(page, 2_000);
-  // Identifier-first sign-in (IDFIRST-1): step 1 collects the email,
+  // Identifier-first sign-in step 1 collects the email,
   // then the credential step renders. Fill the email, submit, wait for
   // the password field, fill it, and submit again.
   await waitForFlutterText(page, 'Email', 2_000);

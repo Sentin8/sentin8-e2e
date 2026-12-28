@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/ui/stat.spec.ts - E2E-UI-12: stat UI suite - full functional.
+// tests/ui/stat.spec.ts -: stat UI suite - full functional.
 // Tests: overview render, properties render, events render, metrics render.
 
 import { test, expect } from '../../fixtures/index.js';

@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:E2E
 // SPDX-License-Identifier: Apache-2.0
 
-// tests/ui/func.spec.ts - E2E-UI-9: func UI suite - full functional.
+// tests/ui/func.spec.ts -: func UI suite - full functional.
 //
 // Full lifecycle: overview → render summary; versions → list modules.
 

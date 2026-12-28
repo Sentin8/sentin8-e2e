@@ -84,7 +84,7 @@ if [[ ${#ENROLL_PATHS[@]} -eq 0 ]]; then
 fi
 
 # Enrollment runs each service binary with --print-registration; the
-# binary path resolves from each fragment's own repo dir (BINPATH-1 -
+# binary path resolves from each fragment's own repo dir (-
 # enrollment records it under captain:binary:{service_type}; no env-var
 # search chain exists).
 echo "[reset-db] enrolling ${#ENROLL_PATHS[@]} service fragment(s) ..."
