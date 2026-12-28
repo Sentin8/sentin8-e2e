@@ -13,15 +13,16 @@ import { defineConfig, devices } from '@playwright/test';
 import { join } from 'node:path';
 // The shared loader resolves SENTIN8_DOMAIN from the tree-root `.env`
 // (no hardcoded fallback) - the same source the fleet boots from.
-import { platformDomain } from './fixtures/env.js';
+import { platformDomain, playwrightHeadless } from './fixtures/env.js';
 
 const STORAGE_STATE_PATH = join(process.cwd(), '.tmp', 'storage-state.json');
 
 const DOMAIN = platformDomain();
 const MAX_FAILURES = Number.parseInt(process.env.PLAYWRIGHT_MAX_FAILURES ?? '1', 10);
 // Headed mode: default to headed (visible browser) so failures are visible.
-// Override with PLAYWRIGHT_HEADLESS=true for CI.
-const HEADLESS = (process.env.PLAYWRIGHT_HEADLESS ?? 'false') === 'true';
+// Override with PLAYWRIGHT_HEADLESS=true for CI. The same resolver drives
+// the global setup and the CLI approval browser (DESIGN.md §4 invariant 14).
+const HEADLESS = playwrightHeadless();
 const WORKERS = Number.parseInt(process.env.PLAYWRIGHT_WORKERS ?? '1', 10);
 
 export default defineConfig({

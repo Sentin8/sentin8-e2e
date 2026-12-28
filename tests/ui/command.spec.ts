@@ -7,6 +7,12 @@
 
 import { test, expect } from '../../fixtures/index.js';
 import { URLs } from '../../fixtures/testdata.js';
+import {
+  clickFlutterButton,
+  typeFlutterField,
+  waitForFlutterSemantics,
+  waitForMainContent,
+} from '../../fixtures/harness.js';
 import { ensureSignedIn, getTestEnvId } from './_setup.js';
 import type { BrowserContext, Page } from '@playwright/test';
 import { join } from 'node:path';
@@ -36,6 +42,8 @@ test.describe('UI - Sentin8:Command shared client', () => {
     await page.goto(`${URLs.dash}/#/command?env=${envId}`, {
       waitUntil: 'domcontentloaded',
     });
+    await waitForFlutterSemantics(page, 10_000);
+    await waitForMainContent(page);
     await expect(page.getByText('Command Center', { exact: true })).toBeVisible();
     await expect(page.getByText('Session', { exact: true })).toBeVisible();
     await expect(page.getByText('Target', { exact: true })).toBeVisible();
@@ -43,7 +51,7 @@ test.describe('UI - Sentin8:Command shared client', () => {
     await expect(page.getByLabel('Conversation ID')).toBeVisible();
     await expect(page.getByLabel('Model')).toBeVisible();
 
-    await page.getByText('Start', { exact: true }).click();
+    await clickFlutterButton(page, 'Start', true);
     let id = '';
     const deadline = Date.now() + 5_000;
     while (!id && Date.now() < deadline) {
@@ -55,8 +63,10 @@ test.describe('UI - Sentin8:Command shared client', () => {
     expect(id).toMatch(/^[0-9a-f-]{36}$/);
 
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.getByLabel('Conversation ID').fill(id);
-    await page.getByText('Resume', { exact: true }).click();
+    await waitForFlutterSemantics(page, 10_000);
+    await waitForMainContent(page);
+    await typeFlutterField(page, 'Conversation ID', id);
+    await clickFlutterButton(page, 'Resume', true);
     await expect(page.getByText('Accepted blueprint · revision 0')).toBeVisible();
   });
 });

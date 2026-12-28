@@ -20,6 +20,7 @@ import { join, dirname } from 'node:path';
 import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { CLI_BIN, URLs, DOMAIN, Personas } from './testdata.js';
+import { playwrightHeadless } from './env.js';
 import { loadAllScopes } from './registry.js';
 import { clearAuthRateLimits } from './harness.js';
 import { logStep } from './log.js';
@@ -452,7 +453,7 @@ async function approveDeviceViaBrowser(
 
   const { chromium } = await import('@playwright/test');
   const browser = await chromium.launch({
-    headless: false,
+    headless: playwrightHeadless(),
     args: ['--ignore-certificate-errors', '--disable-features=DnsOverHttps'],
   });
   const context = await browser.newContext({ ignoreHTTPSErrors: true });

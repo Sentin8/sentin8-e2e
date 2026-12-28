@@ -36,5 +36,19 @@ export function treeRoot(): string {
   return engineTreeRoot();
 }
 
+/**
+ * Whether the suite hides its browsers.
+ *
+ * One resolution point for every browser launch: the Playwright project,
+ * the ad-hoc harness, the UI global setup, and the CLI device-flow
+ * approval all read this, so `PLAYWRIGHT_HEADLESS=true` hides the window
+ * everywhere and an unset value keeps it visible (failures observable).
+ *
+ * @returns True when the browser window must be hidden.
+ */
+export function playwrightHeadless(): boolean {
+  return (process.env.PLAYWRIGHT_HEADLESS ?? 'false') === 'true';
+}
+
 // Re-exported so a caller can reach the binary path and posture from one place.
 export { cliBin, fleetTls };

@@ -26,9 +26,17 @@ sentin8-e2e/
 
 ```bash
 pnpm install
-pnpm run test:ui            # headless run against a running fleet
+pnpm run test:ui            # UI journey run (visible browser)
+pnpm run test               # full run, CLI + UI
+PLAYWRIGHT_HEADLESS=true pnpm run test   # no browser window (CI)
 npx playwright show-report  # last run's report
 ```
+
+`PLAYWRIGHT_HEADLESS=true` hides every browser the suite launches - the
+Playwright project, the global setup, and the CLI device-flow approval
+alike (`playwrightHeadless()` in `fixtures/env.ts` is the single
+resolution point). The visible browser is the default so failures are
+observable.
 
 Requires a booted platform (captain fleet + infra; see the group
 Makefile and the root `Makefile`). The suite reads the tree-root
@@ -44,6 +52,12 @@ environment fails the run at startup - URLs are derived, never guessed.
 - No secrets in fixtures; credentials come from the environment.
 - All target URLs derive from `fixtures/testdata.ts` (`DOMAIN`);
   hard-coded hostname literals in specs are defects.
+- Dash widgets are driven through the Flutter helpers
+  (`typeFlutterField`, `clickFlutterButton`): raw `fill()` and
+  `getByText(...).click()` target the semantics mirror, not Flutter's
+  editing host or the `role=button` node, so the handler can return
+  early and the test then fails on a missing effect rather than an
+  obvious interaction error.
 
 ---
 

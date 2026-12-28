@@ -18,6 +18,7 @@
 import { type Page, type Browser, type BrowserContext, expect } from '@playwright/test';
 import { execSync } from 'child_process';
 import { URLs, DOMAIN, type Persona, bff8AppURL, app8RuntimeURL } from './testdata.js';
+import { playwrightHeadless } from './env.js';
 import { E2EState, updateState, loadState } from './state.js';
 import { logStep } from './log.js';
 
@@ -1202,8 +1203,9 @@ export async function newHarness(): Promise<Harness> {
   // (e.g. tests that want their own browser outside the runner).
   const { chromium } = await import('@playwright/test');
   const browser = await chromium.launch({
-    // Headed by default (visible browser) - PLAYWRIGHT_HEADLESS=true for CI.
-    headless: (process.env.PLAYWRIGHT_HEADLESS ?? 'false') === 'true',
+    // One posture for the whole suite - PLAYWRIGHT_HEADLESS=true hides it.
+    // DESIGN.md §4 invariant 14.
+    headless: playwrightHeadless(),
     args: [
       '--window-size=1280,800',
       '--force-dark-mode',

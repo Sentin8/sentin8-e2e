@@ -17,6 +17,7 @@ import '../../fixtures/run-id-writer.js';
 import { type Browser, type BrowserContext, type Page } from '@playwright/test';
 import { chromium } from '@playwright/test';
 import { URLs, Personas, RUN_ID } from '../../fixtures/testdata.js';
+import { playwrightHeadless } from '../../fixtures/env.js';
 import {
   signInToDash, signUpAs, waitForFlutterSemantics,
   createOrganizationViaUI, createEnvironmentViaUI,
@@ -49,7 +50,7 @@ export async function globalSetup(): Promise<void> {
   // OS level and Node runs with --use-openssl-ca (npm scripts). No
   // code-level verification bypass, ever.
 
-  const browser = await chromium.launch({ headless: false });
+  const browser = await chromium.launch({ headless: playwrightHeadless() });
   const context = await browser.newContext({
     baseURL: URLs.dash,
     ignoreHTTPSErrors: true,

@@ -132,6 +132,25 @@ graph TD
     cookie-only request is correctly refused with 401, so testing that surface
     means presenting the device's real credential (`cliAccessToken`), not the
     browser's.
+13. **Dash widgets are driven through the Flutter helpers** - a raw Playwright
+    `getByText(...).click()` resolves to a `flt-semantics` text leaf, not the
+    button node, and a raw `fill()` writes to the accessibility mirror instead
+    of Flutter's editing host; either can leave the bound controller unchanged
+    so the widget's handler returns early and no request is issued (the test
+    then fails on a missing post-action assertion while every log shows no
+    attempt). Dash specs therefore interact via `typeFlutterField` (focus the
+    editing host, insert the value) and `clickFlutterButton` (click the centre
+    of the `role=button` semantics node), never the raw input/click
+    equivalents. A spec that asserts a request effect after an interaction must
+    observe it through a post-action assertion, not the absence of an error.
+14. **One headless resolution for every browser launch** - the suite launches
+    browsers from four places: the Playwright project (`playwright.config.ts`),
+    the ad-hoc harness (`newHarness`), the UI global setup
+    (`tests/ui/global-setup.ts`), and the CLI device-flow approval
+    (`fixtures/cli.ts`). All four resolve the run posture through the same
+    `playwrightHeadless()` helper (`PLAYWRIGHT_HEADLESS=true` hides the
+    browser); a hard-coded `headless: false` at any one site shows a window in
+    a headless run and is a defect, not a local preference.
 
 ## 5. Testing Strategy (of this repo)
 

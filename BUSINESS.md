@@ -64,6 +64,13 @@ release gate's signal.
 5. **Point-at-booted target** - the suite's target domain comes from
    the fleet's own `.env`; a missing domain fails the run before any
    test starts (a suite pointed at nothing tests nothing).
+6. **Dash interactions use the Flutter helpers** - text entry focuses
+   the editing host and button activation targets the `role=button`
+   semantics node, so a click or fill that silently does nothing is a
+   spec defect, never an accepted outcome.
+7. **One headless posture** - `PLAYWRIGHT_HEADLESS=true` hides every
+   browser the suite launches (project, global setup, CLI approval);
+   a stray visible window in a headless run is a defect.
 
 ## 6. Target-User Roles & Use Cases
 
