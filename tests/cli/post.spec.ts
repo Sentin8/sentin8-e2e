@@ -11,12 +11,18 @@
 import { test, expect } from '../../fixtures/index.js';
 import { cliDo, cliListCommands, assertCliOk, assertCliDispatched, extractId } from '../../fixtures/cli.js';
 import { ensureSignedIn } from './_setup.js';
+import { getTestEnvId } from '../ui/_setup.js';
 import { RUN_ID } from '../../fixtures/testdata.js';
 
 test.describe.configure({ mode: 'serial' });
 
 test.describe('CLI - post (full functional)', () => {
-  test.beforeAll(async () => { await ensureSignedIn(); });
+  let envId: string;
+
+  test.beforeAll(async () => {
+    await ensureSignedIn();
+    envId = getTestEnvId();
+  });
 
   test(
 
@@ -61,15 +67,19 @@ test.describe('CLI - post (full functional)', () => {
     },
 
     async () => {
-    // 1. Create a real gateway
+    // 1. Create a real gateway in the run's own environment. The scope is
+    //    `env`: `sentin8-post/DESIGN.md` §4 gates sys/org-scope gateway
+    //    writes to the platform admin (sentin8:sys:admin), and the run's
+    //    operator is a tenant operator (DESIGN.md §4 invariant 16) - the
+    //    same `scope: Environment` choice the UI spec submits.
     const config = JSON.stringify({ gateway_url: 'https://relay.invalid/send' });
     const r1 = await cliDo('post', 'gateway', 'create', {
-      scope: 'sys',
+      scope: 'env',
       channel: 'email',
       provider: 'smtp_relay',
       config,
       is_enabled: 'true',
-    });
+    }, { env: envId });
     assertCliDispatched(r1, 'post gateway create');
     if (r1.exitCode !== 0) return;
 
@@ -81,16 +91,16 @@ test.describe('CLI - post (full functional)', () => {
     }
 
     // 2. List gateways → verify the gateway appears
-    const r2 = await cliDo('post', 'gateway', 'list');
+    const r2 = await cliDo('post', 'gateway', 'list', {}, { env: envId });
     assertCliDispatched(r2, 'post gateway list');
 
     if (gatewayId) {
       // 3. Delete the gateway
-      const r3 = await cliDo('post', 'gateway', 'delete', { id: gatewayId });
+      const r3 = await cliDo('post', 'gateway', 'delete', { id: gatewayId }, { env: envId });
       assertCliDispatched(r3, 'post gateway delete');
 
       // 4. List gateways → verify the gateway is gone
-      const r4 = await cliDo('post', 'gateway', 'list');
+      const r4 = await cliDo('post', 'gateway', 'list', {}, { env: envId });
       assertCliDispatched(r4, 'post gateway list (after delete)');
     }
   });
@@ -114,7 +124,7 @@ test.describe('CLI - post (full functional)', () => {
     },
 
     async () => {
-    const r = await cliDo('post', 'message', 'list');
+    const r = await cliDo('post', 'message', 'list', {}, { env: envId });
     assertCliDispatched(r, 'post message list');
   });
 });

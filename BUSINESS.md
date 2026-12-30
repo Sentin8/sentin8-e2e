@@ -71,6 +71,11 @@ release gate's signal.
 7. **One headless posture** - `PLAYWRIGHT_HEADLESS=true` hides every
    browser the suite launches (project, global setup, CLI approval);
    a stray visible window in a headless run is a defect.
+8. **Only operator-entitled operations** - the suite acts as a tenant
+   operator and never expects a platform-admin-only mutation to succeed;
+   a spec that does is corrected to the tenant's own surface (for example
+   an `env`-scope post gateway in the run's environment), never granted
+   extra authority.
 
 ## 6. Target-User Roles & Use Cases
 

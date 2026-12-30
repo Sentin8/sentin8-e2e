@@ -159,6 +159,17 @@ graph TD
     missing provisioning API is filed as a product story and never seeded with
     SQL or a direct DB write. This is the concrete form of invariant 1: a setup
     step the product cannot perform is a gap, not a workaround.
+16. **A CLI spec exercises only operations the run's operator is entitled to**
+    - the suite signs in as a per-run tenant operator (invariant 2:
+    authorization is earned like a user's, never injected), and the operator
+    boundary (`auth` hardening §3.23.1) keeps platform-operator authority out
+    of tenant roles. `post`'s `sys`/`org`-scope gateway write is
+    platform-admin-only (`sentin8-post/DESIGN.md` §4: sys/org gateway
+    creation requires `sentin8:sys:admin`), so the post CLI spec creates an
+    `env`-scope gateway in the run's own environment - the same `scope:
+    Environment` choice the UI spec submits - and targets that env with
+    `--env`. A spec that expects a platform-admin-only mutation from the
+    tenant operator is a spec defect, not a grant to add.
 
 ## 5. Testing Strategy (of this repo)
 
