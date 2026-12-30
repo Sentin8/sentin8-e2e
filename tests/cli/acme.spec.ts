@@ -30,7 +30,7 @@ import { homedir } from 'node:os';
  */
 function platformRootCaPath(): string {
   const base = process.env.SENTIN8_ACME_DATA_DIR ?? join(homedir(), '.sentin8', 'acme');
-  const mode = process.env.SENTIN8_TLS_PQ_MODE ?? 'classical';
+  const mode = process.env.SENTIN8_TLS_PQ_MODE ?? 'exclusive';
   return join(base, mode, 'ca', 'root-ca.crt');
 }
 
@@ -148,7 +148,7 @@ test.describe('CLI - acme (full functional)', () => {
       // skipped on every fleet instead of asserting anything.)
       throw new Error(
         `platform root CA missing at ${caPath} - run 'make ca-tls' in the ` +
-        `sentin8/ group (family: ${process.env.SENTIN8_TLS_PQ_MODE ?? 'classical'}).`,
+        `sentin8/ group (mode: ${process.env.SENTIN8_TLS_PQ_MODE ?? 'exclusive'}).`,
       );
     }
     expect(localCert).toContain('-----BEGIN CERTIFICATE-----');

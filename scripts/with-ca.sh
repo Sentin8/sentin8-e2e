@@ -54,7 +54,7 @@ for key in SENTIN8_ACME_DATA_DIR SENTIN8_TLS_PQ_MODE SENTIN8_CA_CERT; do
 done
 
 ACME_BASE="${SENTIN8_ACME_DATA_DIR:-${HOME}/.sentin8/acme}"
-ACME_MODE="${SENTIN8_TLS_PQ_MODE:-classical}"
+ACME_MODE="${SENTIN8_TLS_PQ_MODE:-exclusive}"
 
 ANCHOR_DIRS=()
 for d in /usr/local/share/ca-certificates /etc/pki/ca-trust/source/anchors; do
@@ -73,15 +73,26 @@ candidate_certs() {
     printf '%s\n' "$SENTIN8_CA_CERT"
     return 0
   fi
-  # 2. The fleet's ACTIVE family - root AND intermediate, because several
-  #    verifiers cannot build leaf -> intermediate -> root from a
-  #    root-only anchor.
+  # 2. The PUBLISHED combined bundle (PQ + edge chains, DESIGN 4.1d) - the
+  #    one anchor that verifies a leaf of either family. The transport mode
+  #    no longer names the CA store (the edge store is the `classical` dir,
+  #    the PQ store the `exclusive` dir), so the bundle is the stable path.
+  local secrets_dir="${SENTIN8_SECRETS_DIR:-${SENTIN8_STATE_DIR:-${HOME}/.sentin8}/secrets}"
+  printf '%s\n' "$secrets_dir/acme-ca/root-ca.crt"
+  # 3. The per-family store for the active transport mode - root AND
+  #    intermediate, because several verifiers cannot build leaf ->
+  #    intermediate -> root from a root-only anchor.
   printf '%s\n' \
     "$ACME_BASE/$ACME_MODE/ca/root-ca.crt" \
     "$ACME_BASE/$ACME_MODE/ca/intermediate-ca.crt"
-  # 3. Pre-PQCA-1 layout (no family segment).
+  #    The edge family's own store (the `classical` dir) - the family a
+  #    browser-reached hostname is minted under.
+  printf '%s\n' \
+    "$ACME_BASE/classical/ca/root-ca.crt" \
+    "$ACME_BASE/classical/ca/intermediate-ca.crt"
+  # 4. Pre-PQCA-1 layout (no family segment).
   printf '%s\n' "$ACME_BASE/ca/root-ca.crt" "$ACME_BASE/ca/intermediate-ca.crt"
-  # 4. System anchors: family-named first, then the legacy unnamespaced
+  # 5. System anchors: family-named first, then the legacy unnamespaced
   #    names an older boot-time install may have left behind.
   for dir in "${ANCHOR_DIRS[@]}"; do
     for name in \
