@@ -47,8 +47,7 @@ the business's release gate. The value it delivers:
 | Real-flow setup | Every prerequisite (orgs, envs, roles, features) is constructed through the product's own flows |
 | Fail-as-a-gap | Missing UI/API capability = filed backend story, never SQL workarounds |
 | Environment credentials | Test credentials come from configuration; no secrets in the repo |
-| Same-config-as-fleet targeting | The suite always tests the deployment the operator actually booted - its target domain is read from the same `.env` the fleet uses, never a built-in second opinion |
-
+| Same-config-as-fleet targeting | The suite always tests the deployment the operator actually booted - its target domain is read from the same `.env` the fleet uses, never a built-in second opinion || AI-driven journeys | The suite can drive real AI-backed product steps through the fleet's own runtime, asserting structured outcomes the product validates rather than fragile model prose |
 ## 4. Business Events (Outbound)
 
 None. Output surface: Playwright reports (HTML) + CI exit codes - the

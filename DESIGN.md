@@ -170,6 +170,17 @@ graph TD
     Environment` choice the UI spec submits - and targets that env with
     `--env`. A spec that expects a platform-admin-only mutation from the
     tenant operator is a spec defect, not a grant to add.
+17. **AI-driven journeys assert outcomes, not prose** - the AI-driven specs
+    drive a real product path whose model step runs on the fleet's own
+    runtime (`sentin8-infer` through Sentin8:AI's `infer` provider), and they
+    assert structured output the product already validates: a Command Center
+    turn's accepted draft revision, `open_questions` array, and preserved
+    blueprint target, or a Responses turn's `output_text` and usage. They
+    never match free-text model wording (prompt wording and sampling change
+    it), use the deterministic argmax path (`temperature` omitted/0), and
+    keep invariant 15's honest skip when no active model is enrolled - the
+    model-dependent assertions skip with the explicit reason while the
+    model-free registry/admin assertions still run.
 
 ## 5. Testing Strategy (of this repo)
 
