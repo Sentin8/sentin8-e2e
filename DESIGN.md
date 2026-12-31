@@ -180,8 +180,19 @@ graph TD
     it), use the deterministic argmax path (`temperature` omitted/0), and
     keep invariant 15's honest skip when no active model is enrolled - the
     model-dependent assertions skip with the explicit reason while the
-    model-free registry/admin assertions still run.
-
+    model-free registry/admin assertions still run.18. **A model-driven journey is the model choosing the steps, not the suite
+    scripting them** - the agent-driven spec drives the Sentin8:AI agent loop
+    (`POST /v1/conversations/{id}/turns` with an agent bound to the Command
+    pipeline tools) and lets the MODEL decide which tool to call and in what
+    order; the test asserts only the end state the product validates (the
+    accepted draft revision, the immutable plan digest, the run reaching
+    `verified`, the owner's service flag actually changed). It never asserts
+    the model's tool-call sequence or prose, never pre-scripts the order, and
+    keeps invariant 15's honest skip when no active chat model is enrolled
+    (the agent turn cannot run without one). Approval of the plan stays a
+    human decision even when the model proposes it: the suite supplies the
+    second authorized operator the product's separation-of-duties rule
+    requires, exactly as a user would.
 ## 5. Testing Strategy (of this repo)
 
 - This repo IS the top of the platform test pyramid; its own "tests are
