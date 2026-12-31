@@ -198,7 +198,9 @@ test.describe('UI - AI-driven (fleet runtime answers product steps)', () => {
       // Create a conversation bound to the run's environment, then submit a
       // turn naming the in-fleet model. The turn is a structured proposal:
       // a blueprint-changing answer advances the revision, a clarification
-      // keeps it - either is a valid outcome for a real model.
+      // keeps it - either is a valid outcome for a real model. The turn's
+      // reply is validated against the strict blueprint contract (a
+      // non-advancing turn carries a non-empty explanation instead).
       const chat = await assertCliOk(
         cliCall(
           'command',
@@ -250,6 +252,14 @@ test.describe('UI - AI-driven (fleet runtime answers product steps)', () => {
       // field, validated by the service) and the transcript recorded it.
       expect(typeof body['explanation']).toBe('string');
       expect(String(body['explanation']).trim().length).toBeGreaterThan(0);
+      // The accepted blueprint keeps its declared target - a proposal never
+      // rewrites the environment identity the conversation is bound to.
+      const accepted = chatAfter['blueprint'] as Json;
+      const target = accepted['target'] as Json;
+      expect(target['deployment']).toBe('main');
+      // The accepted draft always carries the open-questions array (empty
+      // when the model had no clarification to ask).
+      expect(Array.isArray(chatAfter['open_questions'])).toBe(true);
       const messages = (chatAfter['messages'] as Json[]) ?? [];
       expect(messages.length).toBeGreaterThanOrEqual(2);
       // The transcript stores the assistant reply as a role-tagged message.
