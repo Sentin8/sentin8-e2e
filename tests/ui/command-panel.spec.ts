@@ -63,11 +63,8 @@ test.describe('UI - Command Center panel (build by chatting on any page)', () =>
       await waitForFlutterSemantics(page, 10_000);
       await waitForMainContent(page);
 
-      // The collapsed rail affordance is on the right edge: the
-      // "Open Command Center" tooltip/button.
-      await clickFlutterButton(page, 'Open Command Center');
-
-      // The panel header names the surface and the chat input is reachable.
+      // The panel is OPEN by default (DESIGN.md §5.1): an operator sees the
+      // AI chat on the right without discovering a hidden control first.
       await expect(page.getByText('Command Center', { exact: true })).toBeVisible();
       await expect(
         page.getByText('Ask the fleet model to change this environment.'),
@@ -75,6 +72,41 @@ test.describe('UI - Command Center panel (build by chatting on any page)', () =>
       // The composer input and the send affordance are present.
       await expect(page.getByLabel('Describe the change...')).toBeVisible();
       await expect(page.getByRole('button', { name: 'Send to Command Center' })).toBeVisible();
+
+      // The panel is a resizable sidebar: the drag grip is on its left border,
+      // and the width is exposed to the test bridge (DESIGN.md §5.1).
+      const widthBefore = await page.evaluate(
+        () => (window as unknown as { sentin8TestGetCommandPanelWidth?: () => number })
+          .sentin8TestGetCommandPanelWidth?.() ?? 0,
+      );
+      expect(widthBefore).toBeGreaterThanOrEqual(300);
+      expect(widthBefore).toBeLessThanOrEqual(640);
+
+      // Drag the grip left: the panel widens and the page content reflows.
+      const vp = page.viewportSize()!;
+      const gripX = vp.width - widthBefore - 3; // the 6px grip on the left border
+      await page.mouse.move(gripX, vp.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(gripX - 80, vp.height / 2, { steps: 8 });
+      await page.mouse.up();
+      const widthAfter = await page.evaluate(
+        () => (window as unknown as { sentin8TestGetCommandPanelWidth?: () => number })
+          .sentin8TestGetCommandPanelWidth?.() ?? 0,
+      );
+      expect(
+        widthAfter,
+        'dragging the grip must resize the panel',
+      ).toBeGreaterThan(widthBefore);
+
+      // Collapse and re-open: the operator can close and open the sidebar.
+      await page
+        .getByRole('button', { name: 'Collapse Command Center panel' })
+        .click();
+      await expect(
+        page.getByRole('button', { name: 'Open Command Center' }),
+      ).toBeVisible();
+      await clickFlutterButton(page, 'Open Command Center');
+      await expect(page.getByText('Command Center', { exact: true })).toBeVisible();
 
       // The model is discovered, not typed: with active model(s) enrolled the
       // empty state carries no "no active model" warning; without one it says
