@@ -83,20 +83,50 @@ test.describe('UI - Command Center panel (build by chatting on any page)', () =>
       expect(widthBefore).toBeLessThanOrEqual(640);
 
       // Drag the grip left: the panel widens and the page content reflows.
-      const vp = page.viewportSize()!;
-      const gripX = vp.width - widthBefore - 3; // the 6px grip on the left border
-      await page.mouse.move(gripX, vp.height / 2);
-      await page.mouse.down();
-      await page.mouse.move(gripX - 80, vp.height / 2, { steps: 8 });
-      await page.mouse.up();
-      const widthAfter = await page.evaluate(
-        () => (window as unknown as { sentin8TestGetCommandPanelWidth?: () => number })
-          .sentin8TestGetCommandPanelWidth?.() ?? 0,
-      );
+      // The grip is semantics-labelled (role=button), so measure its real
+      // rect rather than guessing the border offset. A Flutter drag can race
+      // the first pointer events in a fast run, so the drag is retried until
+      // the width actually moves (a few attempts, then fail with the observed
+      // width).
+      const grip = page.getByRole('button', { name: 'Resize Command Center panel' });
+      await expect(grip).toBeVisible();
+      const readWidth = () =>
+        page.evaluate(
+          () =>
+            (window as unknown as { sentin8TestGetCommandPanelWidth?: () => number })
+              .sentin8TestGetCommandPanelWidth?.() ?? 0,
+        );
+      const dragGrip = async (dx: number): Promise<number> => {
+        const box = await grip.boundingBox();
+        expect(box, 'the resize grip must expose a draggable rect').not.toBeNull();
+        const gx = box!.x + box!.width / 2;
+        const gy = box!.y + box!.height / 2;
+        await page.mouse.move(gx, gy);
+        await page.mouse.down();
+        await page.mouse.move(gx + dx, gy, { steps: 12 });
+        await page.mouse.up();
+        await page.waitForTimeout(300);
+        return readWidth();
+      };
+
+      let widthAfter = widthBefore;
+      for (let attempt = 0; attempt < 3 && widthAfter <= widthBefore; attempt++) {
+        widthAfter = await dragGrip(-80); // drag LEFT -> wider
+      }
       expect(
         widthAfter,
         'dragging the grip must resize the panel',
       ).toBeGreaterThan(widthBefore);
+
+      // Drag the grip RIGHT: the panel narrows again.
+      let widthNarrower = widthAfter;
+      for (let attempt = 0; attempt < 3 && widthNarrower >= widthAfter; attempt++) {
+        widthNarrower = await dragGrip(40); // drag RIGHT -> narrower
+      }
+      expect(
+        widthNarrower,
+        'dragging the grip right must narrow the panel',
+      ).toBeLessThan(widthAfter);
 
       // Collapse and re-open: the operator can close and open the sidebar.
       await page
